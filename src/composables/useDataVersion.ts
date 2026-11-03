@@ -13,12 +13,14 @@ function formatSnapshotDate(value?: string): string {
 export function useDataVersion() {
   const version = ref('')
   const updatedAt = ref('')
+  const source = ref('')
 
   onMounted(() => {
     void dataVersions()
       .then((v) => {
         version.value = v.live
         updatedAt.value = formatSnapshotDate(v.generated)
+        source.value = v.source ?? ''
       })
       .catch(() => undefined)
   })
@@ -27,5 +29,5 @@ export function useDataVersion() {
     return version.value ? `${tag} ${version.value}` : ''
   }
 
-  return { version, updatedAt, versionLabel }
+  return { version, updatedAt, source, versionLabel }
 }

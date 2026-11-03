@@ -143,6 +143,7 @@ interface Manifest {
 export interface DataVersions {
   live: string
   generated?: string
+  source?: string
 }
 
 export function dataVersions(): Promise<DataVersions> {
@@ -152,6 +153,7 @@ export function dataVersions(): Promise<DataVersions> {
     return {
       live,
       generated: m.generated,
+      source: m.zzz?.source,
     }
   })
   return versionsPromise

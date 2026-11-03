@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useUiText } from '@/composables/useUiText'
 
 defineProps<{
@@ -14,12 +15,19 @@ const emit = defineEmits<{
   /** Ctrl/⌘+K 升级到全局检索（SearchField 自身只搜本名录） */
   (e: 'escalate'): void
 }>()
+
+const inputEl = ref<HTMLInputElement | null>(null)
+
+function focusInput(): void {
+  inputEl.value?.focus()
+}
 </script>
 
 <template>
-  <div class="search">
-    <span class="mono q-mark">⌕</span>
+  <div class="search" @click="focusInput">
+    <span class="mono q-mark" aria-hidden="true">⌕</span>
     <input
+      ref="inputEl"
       :value="modelValue"
       type="search"
       :placeholder="placeholder ?? t.search.shortPlaceholder"
@@ -42,6 +50,7 @@ const emit = defineEmits<{
   padding: 6px 12px;
   border-radius: 2px;
   min-width: 240px;
+  cursor: text;
 }
 /* 聚焦指示：整框转琥珀（与全站 :focus-visible 焦点环同语言）。
    原先只把边框从 --line-1(#2a3137) 提到 --line-2(#3d454c)——深底上几乎不可辨，
@@ -59,6 +68,7 @@ const emit = defineEmits<{
   border: none;
   outline: none;
   width: 100%;
+  min-height: 24px;
   font-size: var(--fs-md);
   color: var(--ink-0);
 }

@@ -887,13 +887,15 @@ a.rich-term:hover {
   --anchor-gap: 14px;
   --anchor-offset: calc(var(--masthead-h) + 13px);
   --tabbar-h: 0px;
+  --tabbar-rule: 0px;
   --tabbar-inset: 0px;
-  --tabbar-offset: calc(var(--tabbar-h) + var(--tabbar-inset));
+  --tabbar-offset: calc(var(--tabbar-h) + var(--tabbar-rule) + var(--tabbar-inset));
 }
 
 @media (max-width: 999px) {
   :root {
     --tabbar-h: 56px;
+    --tabbar-rule: 1px;
     --tabbar-inset: env(safe-area-inset-bottom, 0px);
   }
 }

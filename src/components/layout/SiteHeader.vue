@@ -33,9 +33,15 @@
              ⓐ 满足 WCAG 2.5.3 Label in Name，ⓑ 避开 axe label-content-name-mismatch
              （该规则只在名字来自 aria-label 时校验，且以视觉文本为基准）。
              放大镜字形由 CSS 生成内容提供，不进文本节点。 -->
-        <button type="button" class="search-toggle mono" @click="openSearch()">
+        <button
+          type="button"
+          class="search-toggle mono"
+          aria-haspopup="dialog"
+          :aria-expanded="searchOpen ? 'true' : 'false'"
+          @click="openSearch()"
+        >
           <span class="st-word">{{ t.header.search }}</span>
-          <kbd class="st-kbd">Ctrl K</kbd>
+          <kbd class="st-kbd">Ctrl+K</kbd>
         </button>
       </div>
     </div>
@@ -69,7 +75,8 @@ const isActive = (to: string) =>
 
 // 全局快速检索（Ctrl/⌘+K；按钮唤起）
 // 名录页唤起时把该页已输入的搜索词带入面板（?q= 参数）——同一目标换更强的工具继续找
-const { toggle: toggleSearch } = useQuickSearch()
+const { toggle: toggleSearch, phase: searchPhase } = useQuickSearch()
+const searchOpen = computed(() => searchPhase.value !== 'closed')
 function openSearch() {
   const q = typeof route.query.q === 'string' ? route.query.q : undefined
   toggleSearch(q)

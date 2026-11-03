@@ -30,6 +30,7 @@ router.isReady().then(() => {
 const { toggle: toggleSearch } = useQuickSearch()
 
 function onGlobalKeydown(e: KeyboardEvent): void {
+  if (e.repeat) return
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     const el = e.target as HTMLElement | null
     const tag = el?.tagName.toLowerCase()

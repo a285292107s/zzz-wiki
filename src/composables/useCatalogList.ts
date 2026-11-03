@@ -113,22 +113,42 @@ export function useCatalogList<T extends Record<string, unknown>>(
 
     // URL → 状态：初始读取 + 前进/后退/直接改地址时恢复
     watchEffect(() => {
+      const rawAttr = withAttrs ? route.query[keys.attr] : undefined
+      const rawProf = withProfs ? route.query[keys.prof] : undefined
+      const rawCamp = withCamps ? route.query[keys.camp] : undefined
       const q = String(route.query[keys.q] ?? '').trim()
       const a = withAttrs
-        ? parseFilter(String(route.query[keys.attr] ?? ''), ATTR_CODES)
+        ? parseFilter(String(rawAttr ?? ''), ATTR_CODES)
         : 'all'
       const p = withProfs
-        ? parseFilter(String(route.query[keys.prof] ?? ''), SPEC_CODES)
+        ? parseFilter(String(rawProf ?? ''), SPEC_CODES)
         : 'all'
       const c = withCamps
-        ? parseCampFilter(String(route.query[keys.camp] ?? ''))
+        ? parseCampFilter(String(rawCamp ?? ''))
         : 'all'
+      const unknownCamp =
+        withCamps &&
+        c !== 'all' &&
+        items.value.length > 0 &&
+        !items.value.some((i) => (i as { camp?: unknown }).camp === c)
       syncing = true
       if (q !== query.value) query.value = q
       if (a !== attrFilter.value) attrFilter.value = a as AttrFilter
       if (p !== profFilter.value) profFilter.value = p as ProfFilter
-      if (c !== campFilter.value) campFilter.value = c as CampFilter
+      if (unknownCamp) campFilter.value = 'all'
+      else if (c !== campFilter.value) campFilter.value = c as CampFilter
       syncing = false
+      const rejected = (raw: unknown, parsed: Filter): boolean =>
+        raw != null && raw !== '' && raw !== 'all' && parsed === 'all'
+      const stale = [
+        rejected(rawAttr, a) ? keys.attr : null,
+        rejected(rawProf, p) ? keys.prof : null,
+        unknownCamp ? keys.camp : null,
+      ].filter((k): k is string => k != null && k in route.query)
+      if (stale.length === 0) return
+      const nextQuery = { ...route.query }
+      for (const k of stale) delete nextQuery[k]
+      void router.replace({ query: nextQuery })
     })
   }
 

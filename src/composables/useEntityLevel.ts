@@ -55,8 +55,7 @@ export function useEntityLevel(opts: {
 
   const level = ref(fromQuery())
 
-  /** 写回 URL：默认值不入参（保持干净链接），其余用 replace 不增长历史 */
-  watch(level, (v) => {
+  function writeQuery(v: number): void {
     const cur = route.query[key]
     const next = { ...route.query }
     const same = v === initial
@@ -68,7 +67,13 @@ export function useEntityLevel(opts: {
       next[key] = String(v)
     }
     void router.replace({ query: next })
-  })
+  }
+
+  /** 写回 URL：默认值不入参（保持干净链接），其余用 replace 不增长历史 */
+  watch(level, writeQuery)
+
+  /** 地址栏里被夹取/取整的等级就地归一，免得「?lv=999 却显示 60」这种自相矛盾的深链 */
+  if (route.query[key] !== undefined) writeQuery(level.value)
 
   watch(id, () => {
     level.value = initial

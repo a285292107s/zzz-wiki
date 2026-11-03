@@ -4,7 +4,7 @@
       <div class="foot-col">
         <div class="foot-line">
           <p class="meta">
-            {{ t.footer.source }} <span class="mono">hakushin raw</span>
+            {{ t.footer.source }} <span class="mono">{{ source || 'hakushin raw' }}</span>
           </p>
           <p class="ver mono">{{ t.footer.dataVersion }} <span class="ver-key">{{ versionLabel('LIVE') || 'LIVE ···' }}</span></p>
           <p class="updated mono">{{ t.footer.updated }} · {{ updatedAt || '···' }}</p>
@@ -53,7 +53,7 @@ const infoLinks = computed(() =>
   })),
 )
 
-const { updatedAt, versionLabel } = useDataVersion()
+const { updatedAt, source, versionLabel } = useDataVersion()
 </script>
 
 <style scoped>

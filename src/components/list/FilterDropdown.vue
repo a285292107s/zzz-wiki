@@ -193,6 +193,13 @@ function onDocKeydown(e: KeyboardEvent) {
   }
 }
 
+function onRootFocusOut(e: FocusEvent): void {
+  if (!openGroup.value) return
+  const next = e.relatedTarget as Node | null
+  if (next && rootEl.value?.contains(next)) return
+  openGroup.value = null
+}
+
 onMounted(() => {
   document.addEventListener('mousedown', onDocMousedown)
   document.addEventListener('keydown', onDocKeydown)
@@ -204,7 +211,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="rootEl" class="filter-dropdown">
+  <div ref="rootEl" class="filter-dropdown" @focusout="onRootFocusOut">
     <div v-for="g in groups" :key="g.key" class="group">
       <button
         type="button"
@@ -213,6 +220,7 @@ onUnmounted(() => {
         :class="{ open: openGroup === g.key, active: g.current !== 'all' }"
         :aria-haspopup="'listbox'"
         :aria-expanded="openGroup === g.key"
+        :aria-label="`${g.label}：${currentLabel(g)}`"
         @click="toggle(g.key)"
         @keydown.arrow-down.prevent="openAndFocus(g.key)"
       >
@@ -220,7 +228,7 @@ onUnmounted(() => {
           v-if="currentOption(g)?.iconUrl"
           class="opt-ic"
           :src="currentOption(g)!.iconUrl!"
-          :alt="currentLabel(g)"
+          alt=""
           loading="lazy"
         />
         <svg

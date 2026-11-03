@@ -104,7 +104,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 .pg-hint {
   font-size: var(--fs-nano);
   letter-spacing: 0.18em;
-  color: var(--ink-3);
+  color: var(--ink-2);
   text-align: right;
   margin-bottom: 6px;
 }

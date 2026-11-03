@@ -104,6 +104,13 @@ function onDocPointerDown(e: PointerEvent): void {
   moreOpen.value = false
 }
 
+function onPanelFocusOut(e: FocusEvent): void {
+  if (!moreOpen.value) return
+  const next = e.relatedTarget as Node | null
+  if (next && barEl.value?.contains(next)) return
+  moreOpen.value = false
+}
+
 function onDocKeydown(e: KeyboardEvent): void {
   if (e.key === 'Escape' && moreOpen.value && !e.isComposing) {
     moreOpen.value = false
@@ -195,6 +202,7 @@ onBeforeUnmount(() => {
       class="more-panel"
       :aria-label="t.header.siteNav"
       @click="closeSheetOnLinkClick"
+      @focusout="onPanelFocusOut"
     >
       <RouterLink
         v-for="item in secondary"

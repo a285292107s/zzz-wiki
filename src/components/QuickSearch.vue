@@ -60,6 +60,7 @@ const groups = computed(() => {
       no: c.no,
       label,
       en: latinDecor(c.en, label),
+      headId: `qs-g-${c.path.slice(1)}`,
       items: byCat.get(c.path)!,
     }
   })
@@ -97,6 +98,14 @@ const movable = computed(
   () => flat.value.length + (query.value.trim() ? 0 : recent.value.length),
 )
 
+/** 结果行 id：与 flat 下标一一对应，供输入框 aria-activedescendant 指向当前高亮行。
+ *  空查询时列表不是 listbox（最近访问行按普通按钮走），故不声明任何 active option。 */
+const optionId = (i: number) => `qs-opt-${i}`
+
+const activeOptionId = computed(() =>
+  flat.value[active.value] ? optionId(active.value) : undefined,
+)
+
 watch(
   () => query.value,
   () => {
@@ -112,6 +121,7 @@ let opener: HTMLElement | null = null
  *  ⚠ Esc **不能**只挂在输入框上（旧写法）：Tab 走到结果行或 ESC 钮之后 Esc 就失效了——
  *  而 `aria-modal="true"` 的对话框本该随时可 Esc 关闭（实测旧写法下 3 / 4 个焦点位置关不掉）。 */
 function onDocKeydown(e: KeyboardEvent): void {
+  if (e.isComposing || e.keyCode === 229) return
   if (e.key === 'Escape') {
     e.preventDefault()
     close()
@@ -173,14 +183,15 @@ function move(delta: number): void {
   scrollActiveIntoView()
 }
 
-function go(): void {
-  // 键盘 Enter：负数索引命中 recent 区
-  if (active.value < 0) {
-    const r = recent.value[-1 - active.value]
+function go(index?: number): void {
+  const i = index ?? active.value
+  // 负数索引命中 recent 区
+  if (i < 0) {
+    const r = recent.value[-1 - i]
     if (r) goRecent(r)
     return
   }
-  const target = flat.value[active.value]
+  const target = flat.value[i]
   if (!target) return
   close()
   router.push(target.to)
@@ -195,6 +206,7 @@ function goRecent(r: { to: string }): void {
 /** 输入框上的按键：↑↓ 移动、Enter 直达。
  *  Esc 不在这里——它归 onDocKeydown（文档级），否则焦点一离开输入框就关不掉面板。 */
 function onKeydown(e: KeyboardEvent): void {
+  if (e.isComposing || e.keyCode === 229) return
   if (e.key === 'ArrowDown') {
     e.preventDefault()
     move(1)
@@ -217,7 +229,6 @@ function onKeydown(e: KeyboardEvent): void {
         role="dialog"
         aria-modal="true"
         :aria-label="t.search.quickSearch"
-        aria-controls="quick-search-listbox"
       >
         <div class="qs-bar">
           <span class="mono qs-mark">⌕</span>
@@ -226,6 +237,11 @@ function onKeydown(e: KeyboardEvent): void {
             v-model="query"
             type="text"
             class="qs-input"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-controls="quick-search-listbox"
+            :aria-expanded="flat.length ? 'true' : 'false'"
+            :aria-activedescendant="activeOptionId"
             :placeholder="t.search.placeholder"
             :aria-label="t.search.title"
             autocomplete="off"
@@ -255,8 +271,14 @@ function onKeydown(e: KeyboardEvent): void {
           :aria-label="flat.length ? t.search.results : undefined"
         >
           <template v-if="flat.length">
-            <div v-for="g in groups" :key="g.en" class="qs-group">
-              <p class="qs-group-head mono">
+            <div
+              v-for="g in groups"
+              :key="g.en"
+              class="qs-group"
+              role="group"
+              :aria-labelledby="g.headId"
+            >
+              <p :id="g.headId" class="qs-group-head mono">
                 <span class="g-no">{{ g.no }}</span>
                 <span class="g-label">{{ g.label }}</span>
                 <span v-if="g.en" class="g-en">{{ g.en }}</span>
@@ -268,10 +290,12 @@ function onKeydown(e: KeyboardEvent): void {
                 role="option"
                 class="qs-row"
                 :class="{ on: flat[active]?.to === r.to }"
+                :id="optionId(flat.indexOf(r))"
                 :data-idx="flat.indexOf(r)"
                 :aria-selected="flat[active]?.to === r.to"
                 @pointerenter="active = flat.indexOf(r)"
-                @click="go()"
+                @focus="active = flat.indexOf(r)"
+                @click="go(flat.indexOf(r))"
               >
                 <span class="qs-ic">
                   <!-- 图标是装饰：名称就在紧邻的 .qs-name 里，重复 alt 会让读屏念两遍
@@ -303,6 +327,7 @@ function onKeydown(e: KeyboardEvent): void {
                 :class="{ on: active === -1 - ri }"
                 :data-idx="-1 - ri"
                 @pointerenter="active = -1 - ri"
+                @focus="active = -1 - ri"
                 @click="goRecent(r)"
               >
                 <span class="qs-ic qs-ic-blank mono">↺</span>

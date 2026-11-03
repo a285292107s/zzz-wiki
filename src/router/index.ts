@@ -11,6 +11,10 @@ import { restoreScrollTo } from '@/composables/useScrollRestore'
 import HomeView from '@/views/HomeView.vue'
 import { catalogViews } from './views'
 
+function prefersReducedMotion(): boolean {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+}
+
 /** 路由标题是**四语 `Loc`**（决策记录 0011）：标签页标题在运行时按当前语言解析
  *  （见 usePageMeta）。类目/板块标题直接复用 catalog.ts 那一份，不另写一遍中文。 */
 type TitleLoc = Loc
@@ -70,7 +74,7 @@ export const router = createRouter({
           y += node.offsetTop
           node = node.offsetParent as HTMLElement | null
         }
-        return { top: y - resolveAnchorOffset(), behavior: 'smooth' }
+        return { top: y - resolveAnchorOffset(), behavior: prefersReducedMotion() ? 'auto' : 'smooth' }
       }
     }
     // 同路由、仅查询参数变化（名录筛选/搜索词、等级等经 URL 同步的状态）**不滚动**：
