@@ -200,6 +200,11 @@ function buildHtml(tpl, meta) {
   out = out.replace(/<meta property="og:image" content="[^"]*"[^>]*>/, `<meta property="og:image" content="${esc(meta.image)}">`)
   out = out.replace(/<meta property="og:image:width"[^>]*>/, meta.imageW ? `<meta property="og:image:width" content="${meta.imageW}">` : '')
   out = out.replace(/<meta property="og:image:height"[^>]*>/, meta.imageH ? `<meta property="og:image:height" content="${meta.imageH}">` : '')
+  const cardType = meta.imageW >= 600 ? 'summary_large_image' : 'summary'
+  out = out.replace(
+    /<meta name="twitter:card"[^>]*>/,
+    `<meta name="twitter:card" content="${cardType}" />`,
+  )
   // og:url 在模板中由客户端创建，静态文件里补一条（位于 og:image 之后）
   if (!out.includes('property="og:url"'))
     out = out.replace(/(<meta property="og:image:height"[^>]*>)/, `$1\n    <meta property="og:url" content="${esc(meta.url)}" />`)
@@ -258,6 +263,12 @@ async function main() {
       const icon = String(row?.icon ?? detail?.icon ?? '').split('/').pop()?.replace(/\.\w+$/, '') ?? ''
       const discPoster = `/data/img/disc-gif/poster/${seg[1]}.webp`
       const socialCard = `/og/agents/${seg[1]}.webp`
+      const bigArt =
+        cat.kind === 'weapon' && detail?.code_name
+          ? `/data/img/weapon-art/${detail.code_name}_GachaEF.webp`
+          : cat.kind === 'bangboo' && icon
+            ? `/data/img/bangboo-art/${icon}_GaChaEF.webp`
+            : ''
       const rel =
         cat.kind === 'agent'
           ? fs.existsSync(path.join(DIST, socialCard.replace(/^\//, '')))
@@ -265,9 +276,11 @@ async function main() {
             : `/data/img/hero/card/Mindscape_${seg[1]}_2.webp`
           : cat.kind === 'disk' && fs.existsSync(path.join(DIST, discPoster.replace(/^\//, '')))
             ? discPoster
-            : icon
-              ? `/data/img/${cat.dir}/thumb/${icon}.webp`
-              : SITE_FALLBACK_IMAGE
+            : bigArt && fs.existsSync(path.join(DIST, bigArt.replace(/^\//, '')))
+              ? bigArt
+              : icon
+                ? `/data/img/${cat.dir}/thumb/${icon}.webp`
+                : SITE_FALLBACK_IMAGE
       const meta = await imageMeta(rel)
       box.image = meta.url
       box.imageW = meta.w

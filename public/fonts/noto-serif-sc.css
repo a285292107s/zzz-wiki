@@ -1,7 +1,7 @@
 /* ============================================================
  * Noto Serif SC 自托管（scripts/build/subset-cjk-fonts.mjs 生成，勿手改）
  * Noto Serif SC 500 · 按站点字符集裁剪的 unicode-range 分片
- * 252 片 / 1228KB（同批源片 3093KB，缩减 60%）
+ * 251 片 / 1228KB（同批源片 3093KB，缩减 60%）
  * 浏览器按页面实际字形按需加载；运行时零外部请求。字符集全覆盖由
  * scripts/verify-cjk-fonts.mjs 门禁把守。
  * ============================================================ */
@@ -1725,14 +1725,6 @@
   font-display: swap;
   src: url('/fonts/noto-serif-sc/500-dca43e46d1.woff2') format('woff2');
   unicode-range: U+54CE,U+54FC,U+563F,U+56DA,U+5792,U+5815,U+5BE1,U+5C51,U+5C9A,U+5CFB,U+5F27,U+5F6A,U+609A,U+60DF;
-}
-@font-face {
-  font-family: 'Noto Serif SC';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/noto-serif-sc/500-dd36391508.woff2') format('woff2');
-  unicode-range: U+AC00-AC01,U+AC04,U+AC08,U+AC10-AC11,U+AC13-AC16,U+AC19,U+AC1C-AC1D,U+AC70-AC71,U+AC74,U+AC77-AC78,U+AC80-AC81,U+AC83,U+AC8C,U+AC90,U+AC9F-ACA0,U+ACA8-ACA9,U+ACAC,U+ACB0,U+ACBD,U+ACC1,U+ACC4,U+ACE0-ACE1,U+ACE4,U+ACE8,U+ACF3,U+ACF5,U+ACFC-ACFD,U+AD00,U+AD11,U+AD1C,U+AD34,U+AD50,U+AD6C,U+AD70,U+AD74,U+AD7F,U+AD81,U+AD8C,U+ADC0,U+ADDC,U+ADE0,U+ADF8-ADF9,U+ADFC,U+AE00,U+AE08-AE09,U+AE0B,U+AE30,U+AE34,U+AE38,U+AE40,U+AE4A,U+AE4C,U+AE54,U+AE68,U+AEBC,U+AED8,U+AF2C-AF2D;
 }
 @font-face {
   font-family: 'Noto Serif SC';

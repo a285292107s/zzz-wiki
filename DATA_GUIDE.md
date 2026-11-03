@@ -593,7 +593,10 @@ v1 主源，v2 起弃用（更新滞后：曾缺 1611/1621 与职业 7；字段�
   `pnpm run fonts:cjk` 并提交新清单**，否则新字静默回退系统字体。当前字符集规模以
   `scripts/build/cjk-fonts-manifest.json` 的 `charsetSize` 为准，本文不抄数值。
 - 韩文（한글）不在 Noto Serif SC 字形集内，按既有规则回退系统字体（`verify:fonts:cjk` 的「字体本就不含」那一路，
-  不是裁剪缺口）。
+  不是裁剪缺口）。⚠ 源分片的 `unicode-range` 声明不等于真实字形：某片声明了 U+AC00 段却一个谚文字形都没有时，
+  `subset-font` 会产出 glyf 零长度表的「空子集」，浏览器 OTS 直接拒绝加载（控制台报 network error，字形静默回退）。
+  `subset:fonts:cjk` 因此对每片先以必不存在码位（U+FFFE）裁一次取空基线，≤ 基线的片整段丢弃、其码点从清单
+  `supplyRange` 扣除；改这段逻辑时别只看 `unicode-range` 就断言覆盖。
 - ⚠ 分片内部名会误导诊断：CSS 交付的 family 内部名固定为 `Noto Serif SC ExtraLight…`，CDP
   `CSS.getPlatformFontsForNode` 报的就是它，**不代表实际字重**（现行片 OS/2 usWeightClass=500）。判据与复跑
   脚本 `scripts/audits/font-weight-calibration.js`。

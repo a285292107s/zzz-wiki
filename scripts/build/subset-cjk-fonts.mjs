@@ -65,17 +65,29 @@ async function main() {
   let rawBytes = 0
   let outBytes = 0
   let skipped = 0
+  let emptyPieces = 0
+
+  /** 源分片声明了 unicode-range、但实际不含该区字形时，subset-font 会产出 glyf 零长度表
+   *  （浏览器 OTS 直接拒绝加载）。以「必不存在的码位」裁剪结果作空基线，≤ 基线的片丢弃。 */
+  const noGlyph = new Set()
+  const emptySizeOf = async (buf) =>
+    (await subsetFont(buf, String.fromCodePoint(0xfffe), { targetFormat: 'woff2' })).length
 
   /** 递归细分：整片裁剪若超目标，按码位二分再裁，直到每片 ≤ TARGET（或字符太少） */
-  async function sliceFace(buf, chars, out, depth = 0) {
+  async function sliceFace(buf, chars, out, emptySize, depth = 0) {
     const sub = await subsetFont(buf, String.fromCodePoint(...chars), { targetFormat: 'woff2' })
+    if (sub.length <= emptySize) {
+      emptyPieces++
+      for (const p of chars) noGlyph.add(p)
+      return
+    }
     if (sub.length <= TARGET || chars.length < 24 || depth >= 5) {
       out.push({ chars, buf: sub })
       return
     }
     const mid = Math.ceil(chars.length / 2)
-    await sliceFace(buf, chars.slice(0, mid), out, depth + 1)
-    await sliceFace(buf, chars.slice(mid), out, depth + 1)
+    await sliceFace(buf, chars.slice(0, mid), out, emptySize, depth + 1)
+    await sliceFace(buf, chars.slice(mid), out, emptySize, depth + 1)
   }
 
   for (const face of faces) {
@@ -93,8 +105,9 @@ async function main() {
     }
     const buf = fs.readFileSync(src)
     rawBytes += buf.length
+    const emptySize = await emptySizeOf(buf)
     const pieces = []
-    await sliceFace(buf, covered, pieces)
+    await sliceFace(buf, covered, pieces, emptySize)
     for (const piece of pieces) {
       outBytes += piece.buf.length
       const hash = crypto.createHash('sha1').update(piece.buf).digest('hex').slice(0, 10)
@@ -125,6 +138,7 @@ async function main() {
   // 固化进清单，使门禁在离线 CI（无 .cache/）下依然有效。
   const supply = new Set()
   for (const face of faces) for (const p of parseUnicodeRange(face.range)) supply.add(p)
+  for (const p of noGlyph) supply.delete(p)
   const supplyRange = toUnicodeRange([...supply].sort((a, b) => a - b))
   const lines = [
     '/* ============================================================',
@@ -173,6 +187,11 @@ async function main() {
   console.log(
     `== CJK 分片裁剪 == 源片 ${faces.length}（空片跳过 ${skipped}）→ 输出 ${finalFaces.length} 片`,
   )
+  if (emptyPieces) {
+    console.log(
+      `   无字形子集 ${emptyPieces} 段 / ${noGlyph.size} 码点已丢弃（源分片不含该区字形，按预期回退系统字体）`,
+    )
+  }
   console.log(
     `   ${(rawBytes / 1024).toFixed(0)}KB → ${(outBytes / 1024).toFixed(0)}KB（缩减 ${ratio}%）· 字符集 ${points.length} 码点 · 清理旧文件 ${removed}`,
   )
