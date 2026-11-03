@@ -317,8 +317,8 @@ const gapCount = computed(() =>
       <div class="wide-cols">
         <p class="prose measure">
           游戏内容与界面文案都备了中文、English、日本語、한국어 四语，在
-          <RouterLink to="/settings" class="ext">设置</RouterLink>页选一种即刻生效。站内两篇人工撰写的
-          长文（本页与战斗公式）只有中文，进入时会先读到一条「本页仅中文」的说明。
+          <RouterLink to="/settings" class="ext">设置</RouterLink>页选一种即刻生效。站内三篇人工撰写的
+          长文（本页、战斗公式与项目架构）只有中文，进入时会先读到一条「本页仅中文」的说明。
         </p>
         <p class="prose measure">
           展示语言、佩洛伊斯立绘形态与代理人名录的陈列方式（卡片 / 表格）都是<strong>本机偏好</strong>：

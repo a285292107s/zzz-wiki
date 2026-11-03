@@ -783,7 +783,11 @@ export function buildBangbooSkills(
 ): BangbooSkillRow[] {
   if (!skill) return []
   const propMap = (skillProp ?? {}) as Record<string, Record<string, SkillParamEntry>>
-  return BANGBOO_SKILL_ORDER.filter((k) => skill[k] != null).map((k) => {
+  const hasLevels = (k: BangbooSkillKey): boolean => {
+    const level = (skill[k] as { level?: Record<string, unknown> } | null | undefined)?.level
+    return level != null && Object.keys(level).length > 0
+  }
+  return BANGBOO_SKILL_ORDER.filter(hasLevels).map((k) => {
     const levels = ((skill[k] as { level?: Record<string, unknown> })?.level ??
       {}) as Record<string, { name?: string; desc?: string; property?: string[]; param?: string }>
     const ordered = Object.keys(levels)

@@ -45,7 +45,7 @@ const bodyColumns = computed(() => props.columns.filter((c) => c.key !== 'idx'))
 const emptyText = computed(() => props.emptyText ?? t.value.noMatch.archives)
 const hasColumnWidths = computed(() => bodyColumns.value.some((c) => c.width))
 
-/* ---------- 移动端堆叠行（<721px）：主体列 + 尾列(右对齐列优先) + 其余列 meta 行 ---------- */
+/* ---------- 窄屏堆叠行（<901px）：主体列 + 尾列(右对齐列优先) + 其余列 meta 行 ---------- */
 
 /** 主体列 = 首个非 idx 列（各名录页均为名称列，作主显示格） */
 const mainColumn = computed(() => bodyColumns.value[0] ?? null)
@@ -180,7 +180,7 @@ function onHeadClick(c: CatalogColumn) {
   table-layout: fixed;
 }
 
-@media (min-width: 721px) {
+@media (min-width: 901px) {
   thead th {
     position: sticky;
     top: var(--masthead-h, 63px);
@@ -225,7 +225,7 @@ th.sortable {
   white-space: nowrap;
 }
 
-/* ---------- 移动端（<721px）：表格退化为「档案条目」 ----------
+/* ---------- 窄屏序（<901px）：表格退化为「档案条目」 ----------
    一条 = 两行：① 缩略图 · 名称 ······ 稀有度　② 属性 / 职业 / 阵营；
    收口线画在**条目末尾**，一条一格。
 
@@ -245,7 +245,7 @@ th.sortable {
   display: none;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .d-body,
   thead {
     display: none;

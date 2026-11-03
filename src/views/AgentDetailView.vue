@@ -217,6 +217,12 @@ const profileParas = computed<string[]>(() => {
 
 /* ---------- 档案详情 ---------- */
 
+/** 源数据生日既有 `02/20` 也有 `3/21`：统一补零为 `MM/DD`，同一张档案表内不混排 */
+function padBirthday(value: string): string {
+  const m = /^(\d{1,2})\s*\/\s*(\d{1,2})$/.exec(value.trim())
+  return m ? `${m[1].padStart(2, '0')}/${m[2].padStart(2, '0')}` : value
+}
+
 const dossier = computed(() => {
   const d = detail.value
   if (!d) return []
@@ -228,7 +234,7 @@ const dossier = computed(() => {
   const items: Array<{ k: string; v: string }> = []
   if (i?.full_name) items.push({ k: t.value.detail.fullName, v: i.full_name })
   if (i?.gender) items.push({ k: t.value.detail.gender, v: i.gender })
-  if (i?.birthday) items.push({ k: t.value.detail.birthday, v: i.birthday })
+  if (i?.birthday) items.push({ k: t.value.detail.birthday, v: padBirthday(i.birthday) })
   if (i?.stature) items.push({ k: t.value.detail.height, v: `${i.stature}cm` })
   if (camp) items.push({ k: t.value.detail.camp, v: camp })
   if (hitText.value) items.push({ k: t.value.detail.attackType, v: hitText.value })

@@ -143,7 +143,7 @@ function campIcon(row: CharacterListItem): string | null {
 
             <span class="plate">
               <span class="plate-top">
-                <span class="plate-name">{{ pickName(row, lang) }}</span>
+                <span class="plate-name" :title="pickName(row, lang)">{{ pickName(row, lang) }}</span>
                 <!-- 阵营位：长名放不进签条，改用本地图标（原色原图、不套外框）；名字靠 title + 读屏文字兜住 -->
                 <span
                   v-if="row.camp_name || row.camp != null"

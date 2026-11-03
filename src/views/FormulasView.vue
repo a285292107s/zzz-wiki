@@ -31,7 +31,7 @@ const nav = computed(() => parts.map((p) => ({ id: p.id, no: p.no, label: p.titl
 const { activeSection, activate } = useDetailNavigation()
 const { navEl, scrollRight, ensureActiveVisible } = useNavScrollable()
 
-watch(activeSection, () => ensureActiveVisible())
+watch(activeSection, () => ensureActiveVisible(), { flush: 'post' })
 onMounted(() => activate(parts.map((p) => p.id)))
 
 const { version, updatedAt, versionLabel } = useDataVersion()
@@ -163,9 +163,8 @@ const { version, updatedAt, versionLabel } = useDataVersion()
               </thead>
               <tbody>
                 <tr v-for="(row, ri) in block.rows" :key="ri">
-                  <th v-for="(cell, ci) in row" :key="ci" :scope="ci === 0 ? 'row' : undefined">
-                    {{ cell }}
-                  </th>
+                  <th scope="row">{{ row[0] }}</th>
+                  <td v-for="(cell, ci) in row.slice(1)" :key="ci">{{ cell }}</td>
                 </tr>
               </tbody>
             </table>
@@ -528,8 +527,34 @@ const { version, updatedAt, versionLabel } = useDataVersion()
 }
 
 .table-wrap {
+  --table-fade: 28px;
   position: relative;
   overflow-x: auto;
+}
+
+.table-wrap[data-scrollable] {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0,
+    #000 calc(100% - var(--table-fade)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 0,
+    #000 calc(100% - var(--table-fade)),
+    transparent 100%
+  );
+}
+
+.table-wrap[data-scrollable][data-at-end] {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.table-wrap[data-scrollable][data-at-end]:not([data-at-start]) {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--table-fade), #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--table-fade), #000 100%);
 }
 
 .table-wrap table {

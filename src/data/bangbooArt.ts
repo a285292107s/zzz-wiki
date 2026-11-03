@@ -6,18 +6,18 @@ const ART_ICONS = new Set<string>(artIcons as string[])
 
 export const BANGBOO_ART_RATIO = '5 / 4'
 
-function isBangbooArt(icon?: string | null): icon is string {
-  return !!icon && ART_ICONS.has(icon)
+function artKey(icon?: string | null): string {
+  const last = (icon ?? '').split('/').pop() ?? ''
+  return last.replace(/\.[a-z0-9]+$/i, '')
 }
 
 export function bangbooArtSource(icon?: string | null): string {
-  return isBangbooArt(icon) ? `${LOCAL_BANGBOO_ART}/${icon}_GaChaEF.webp` : ''
+  const key = artKey(icon)
+  return ART_ICONS.has(key) ? `${LOCAL_BANGBOO_ART}/${key}_GaChaEF.webp` : ''
 }
 
 export function bangbooArtCardSources(icon?: string | null): string[] {
-  if (!isBangbooArt(icon)) return []
-  return [
-    `${LOCAL_BANGBOO_ART}/card/${icon}_GaChaEF.webp`,
-    `${LOCAL_BANGBOO_ART}/${icon}_GaChaEF.webp`,
-  ]
+  const key = artKey(icon)
+  if (!ART_ICONS.has(key)) return []
+  return [`${LOCAL_BANGBOO_ART}/card/${key}_GaChaEF.webp`, `${LOCAL_BANGBOO_ART}/${key}_GaChaEF.webp`]
 }

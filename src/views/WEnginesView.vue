@@ -165,7 +165,7 @@ function specNoteOf(r: WEngineListItem): string {
             </span>
 
             <span class="card-title">
-              <span class="card-name">{{ pickName(r, lang) }}</span>
+              <span class="card-name" :title="pickName(r, lang)">{{ pickName(r, lang) }}</span>
               <span class="card-meta">
                 <Rarity :rank="r.rank" />
                 <Tags :specialty="r.type" />

@@ -62,7 +62,7 @@ withDefaults(
 }
 
 /* 移动端：只留窄屏形状，条块尺寸与 CatalogTable 的堆叠条目逐一对应 */
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .skel-d,
   .skel thead {
     display: none;

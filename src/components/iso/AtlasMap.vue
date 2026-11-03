@@ -461,6 +461,7 @@ const labelBoxes = computed(() => {
   const fitK = Math.min(1, Math.max(0.6, scale.value * 1.12))
   const lane = layout.value.lane
   const zoomed = scale.value >= 0.9
+  const withEn = tier.value !== 'far'
   const offsets: [number, number][] = []
   for (const du of [0, 18, -18, 36, -36, 54, -54, 72, -72]) {
     for (const row of [0, 1]) {
@@ -472,8 +473,8 @@ const labelBoxes = computed(() => {
   }
   for (const cube of layout.value.cubes) {
     const module = moduleOf(cube.id)
-    const width = Math.max(module.zh.length * 13 * fitK + 10, zoomed ? module.en.length * 6.6 * fitK + 10 : 0)
-    const height = (zoomed ? 30 : 18) * Math.min(1, fitK + 0.18)
+    const width = Math.max(module.zh.length * 13 * fitK + 10, withEn ? module.en.length * 6.6 * fitK + 10 : 0)
+    const height = (withEn ? 30 : 18) * Math.min(1, fitK + 0.18)
     let placedY = cube.label.y
     let placedX = cube.label.x
     for (const [dx, dy] of offsets) {

@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { detailFor } from '@/data/resources'
 import { iconSources } from '@/data/icons'
+import { bangbooArtSource, BANGBOO_ART_RATIO } from '@/data/bangbooArt'
 import { stripRichText } from '@/utils/text'
 import { pickName } from '@/utils/names'
 import { useLocale } from '@/composables/useLocale'
@@ -49,9 +50,15 @@ usePageMeta(
   },
 )
 
-const portraitSrcs = computed(() =>
-  iconSources({ Id: id.value, icon: detail.value?.icon }, 'bangboo'),
-)
+const artSrc = computed(() => bangbooArtSource(detail.value?.icon))
+
+const portraitSrcs = computed(() => {
+  const icons = iconSources({ Id: id.value, icon: detail.value?.icon }, 'bangboo')
+  return artSrc.value ? [artSrc.value, ...icons] : icons
+})
+
+const portraitRatio = computed(() => (artSrc.value ? BANGBOO_ART_RATIO : '1 / 1'))
+const portraitFit = computed<'cover' | 'contain'>(() => (artSrc.value ? 'contain' : 'cover'))
 
 /* ---------- 基础属性：等级滑条（默认满级；切换邦布时重置） ---------- */
 
@@ -145,7 +152,7 @@ const backTo = computed(() => (detail.value ? undefined : '/bangboos'))
     :recent="{ entry: catBangboos, id: () => String(id), label: () => detail?.name ?? '' }"
   >
     <template #skeleton>
-      <DetailSkeleton variant="compact" />
+      <DetailSkeleton variant="compact" :ratio="BANGBOO_ART_RATIO" wide />
     </template>
 
     <template v-if="detail">
@@ -155,8 +162,10 @@ const backTo = computed(() => (detail.value ? undefined : '/bangboos'))
         :portrait-srcs="portraitSrcs"
         alt=""
         :fallback="detail.name ?? '—'"
-        position="top"
-        ratio="1 / 1"
+        :position="artSrc ? 'center' : 'top'"
+        :ratio="portraitRatio"
+        :fit="portraitFit"
+        :wide="!!artSrc"
       >
         <template #meta>
           <Rarity :rank="detail.rarity" />
