@@ -13,8 +13,8 @@
  *   15  法厄同 → 已补图（IconCampPhaethon，解包同名）
  *   17  达识结社 → 已补图（IconCampCovenantOfDayar，本地徽标；解包版本未收录）
  *   201 燎源 → 已补图（IconGenesisFlare，源站同名）
- *   16  罗斯凯利法 → 父级无图（名录已细分至 105-107，码保留作未细分角色兜底）
- *   18  未明界域 → 源站与解包均无徽标（3.4 新增原生阵营）
+ *   16  罗斯凯利法 → 已补徽标（IconCampRoscaelifer，本项目导入官方阵营 logo）
+ *   18  未明界域 → 已补徽标（IconCampUnknownRealm，本项目导入官方阵营 logo）
  *   101-107 阵营细分 → 101 复用 IconCampObols；102-107 为本地徽标（解包版本未收录，源站也无此文件）
  * ============================================================ */
 
@@ -30,7 +30,7 @@ export const ELEMENT_ICONS = raw.elements as Partial<Record<AttrCode, string>>
 /** 有真实素材图的职业（1-7 全量）；新增职业若无素材返回 null → 文字占位 */
 export const PROFESSION_ICONS = raw.professions as Partial<Record<SpecCode, string>>
 
-/** 有真实素材图的阵营；新阵营 16 暂无 → SVG 占位 */
+/** 有真实素材图的阵营；未登记的码返回 null → SVG 占位 */
 export const CAMP_ICONS = raw.camps as Partial<Record<number, string>>
 
 /** 有真实素材图的稀有度档（B/A/S）；无则返回 null → 文字占位 */

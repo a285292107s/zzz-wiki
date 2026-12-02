@@ -195,12 +195,12 @@ nanoka 命名 = 游戏资源路径的**裸文件名** + `.webp`：
   特殊属性 4 枚 ← `IconGeneralBuff/Packer/Icon{Frost|AuricInk|HonedEdge|GenesisFlare}`（仅角色带
   `special_element_type` 时启用，现覆盖 烈霜/玄墨/凛刃/燎源）。
 - 资产清单单一事实源 `src/data/filter-assets.json`（构建期 `icon-inventory.mjs` 读同一份下载/导入）。当前属性 7/7、
-  职业 7/7、稀有度 3/3、特殊属性 4/4、阵营 22 个码有图；16 号（罗斯凯利法父级）与 18 号（未明界域）无图
-  （源站与解包都没有这份美术），名录细分码为 101–107。无专用图的码返回 `null`，前端用文字/SVG 占位。
+  职业 7/7、稀有度 3/3、特殊属性 4/4、阵营 24 个码有图（含 16 罗斯凯利法=挽昼、18 未明界域=知更鸟，本项目导入官方
+  阵营 logo）。名录细分码为 101–107。无专用图的码返回 `null`，前端用文字/SVG 占位。
 - 其中一部分是**纯本地资产**（源站无此文件，`download:icons` 补不到、远程审计按「本地已兜住」降级告警）：
-  `IconLumen`、`IconArmorer`、`IconRole{S|A|B}Small`、`Icon{Frost|AuricInk|HonedEdge}` 与 8 个阵营徽标
-  （法厄同/达识结社/白银小队/刑侦特勤组/都市秩序部/外务筹策局/空域巡戍局/弗林特工坊）。清空 `img/` 或换机器后
-  须从解包导入或从备份恢复（8 个阵营徽标不在解包里）。
+  `IconLumen`、`IconArmorer`、`IconRole{S|A|B}Small`、`Icon{Frost|AuricInk|HonedEdge}` 与 10 个阵营徽标
+  （法厄同/达识结社/白银小队/刑侦特勤组/都市秩序部/外务筹策局/空域巡戍局/弗林特工坊/罗斯凯利法-挽昼/未明界域-知更鸟）。
+  清空 `img/` 或换机器后须从解包导入或从备份恢复（10 个阵营徽标不在解包里）。
 - `skill`/`filter` 两类按基名可能撞不同美术（实测 `IconAttack` 与解包同名文件像素差 119/255），导入时做相似度
   校验，不合的跳过并打印，不盲替。
 

@@ -142,7 +142,8 @@ const SKILL_ASSET_ALIAS = {
  * IconLumen、IconArmorer、IconRole*Small、IconFrost/IconAuricInk/IconHonedEdge，
  * 及阵营图标 IconCampPhaethon / IconCampCovenantOfDayar /
  * IconCampSilverSquad / IconCampCriminalInvestigation / IconCampUrbanOrder /
- * IconCampForeignAffairs / IconCampSkyPatrol / IconCampFlintWorkshop。
+ * IconCampForeignAffairs / IconCampSkyPatrol / IconCampFlintWorkshop /
+ * IconCampRoscaelifer / IconCampUnknownRealm。
  */
 const FILTER_ASSETS = (() => {
   const p = path.resolve('src/data/filter-assets.json')

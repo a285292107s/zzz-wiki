@@ -1,5 +1,5 @@
 {
-  "_comment": "界面小图标（属性/职业/阵营/稀有度/特殊属性）code → 资产名单一事实源。前端 src/domain/filterIcons.ts 由此派生映射；构建期 scripts/build/icon-inventory.mjs 读取 values 作为下载清单（落地 /data/img/filter/）。新增图标只改本文件。rarities 的键是稀有度 rank（4=S / 3=A / 2=B）；specialElements 的键是**基础属性码**，只在角色带 special_element_type 时启用（202 冰→烈霜、205 以太→玄墨、200 物理→凛刃、201 火→燎源）。camps 的 101–107 是本项目细分码（见 src/data/camp-supplement.json）；16（罗斯凯利法父级）与 18（未明界域）源站与解包均无徽标，故不在此登记，前端回落 SVG 占位。",
+  "_comment": "界面小图标（属性/职业/阵营/稀有度/特殊属性）code → 资产名单一事实源。前端 src/domain/filterIcons.ts 由此派生映射；构建期 scripts/build/icon-inventory.mjs 读取 values 作为下载清单（落地 /data/img/filter/）。新增图标只改本文件。rarities 的键是稀有度 rank（4=S / 3=A / 2=B）；specialElements 的键是**基础属性码**，只在角色带 special_element_type 时启用（202 冰→烈霜、205 以太→玄墨、200 物理→凛刃、201 火→燎源）。camps 的 101–107 是本项目细分码（见 src/data/camp-supplement.json）；16（罗斯凯利法父级，挽昼阵营）与 18（未明界域，知更鸟阵营）源站与解包均无徽标，本项目补入官方阵营 logo 作为本地徽标。",
   "elements": {
     "200": "IconPhysical",
     "201": "IconFire",
@@ -44,7 +44,9 @@
     "12": "IconCampBlackRoot",
     "13": "IconCampAngelsOfDelusion",
     "15": "IconCampPhaethon",
+    "16": "IconCampRoscaelifer",
     "17": "IconCampCovenantOfDayar",
+    "18": "IconCampUnknownRealm",
     "101": "IconCampObols",
     "102": "IconCampSilverSquad",
     "103": "IconCampCriminalInvestigation",
