@@ -227,12 +227,11 @@ describe('heroSources · 首页头图的派生档（档位交给浏览器按 DPR
 })
 
 describe('deckSizes · 头图 sizes 定档（纯 px，预热探针与真实 <img> 必须同值）', () => {
-  it('桌面按「取景框宽」定档：min(视口宽, 1180px)', () => {
+  it('桌面按「取景框宽」定档：min(视口宽, 1463px)（首页牌堆高度上限 620px × 2.36）', () => {
     expect(deckSizes(861)).toBe('861px')
     expect(deckSizes(1180)).toBe('1180px')
-    expect(deckSizes(1280)).toBe('1180px')
-    expect(deckSizes(1920)).toBe('1180px')
-    expect(deckSizes(2560)).toBe('1180px')
+    expect(deckSizes(1920)).toBe('1463px')
+    expect(deckSizes(2560)).toBe('1463px')
   })
 
   it('手机（≤860）走竖幅等效源宽：固定 520px，不随视口缩到 350', () => {
@@ -374,4 +373,3 @@ describe('buildFeaturedCards · 生日标记（isBirthday）', () => {
     expect(buildFeaturedCards(s, l, undefined, 'female', formBd).map((c) => c.isBirthday)).toEqual([true, true])
   })
 })
-

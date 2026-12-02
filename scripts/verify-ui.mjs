@@ -6,7 +6,7 @@ const DEFAULT_WIDTHS = [1440, 768, 390]
 const OUT_DIR = 'temp/verify-ui'
 const DEV_ORIGIN = 'http://localhost:5173'
 const AXE_PATH = path.resolve('node_modules/axe-core/axe.min.js')
-const ROUTE_MIN_MAIN_TEXT = { '/404': 40 }
+const ROUTE_MIN_MAIN_TEXT = { '/404': 40, '/': 60 }
 
 const read = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '')
 
@@ -171,6 +171,20 @@ function buildRunner(config) {
         .catch(() => {})
       await page
         .waitForFunction(() => document.fonts && document.fonts.status === 'loaded', null, { timeout: 15000 })
+        .catch(() => {})
+      await page
+        .waitForFunction(
+          () => {
+            const running = (document.getAnimations ? document.getAnimations() : []).filter((a) => {
+              const timing = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null
+              if (!timing || timing.endTime === Infinity) return false
+              return a.playState === 'running' || a.playState === 'pending'
+            })
+            return running.length === 0
+          },
+          null,
+          { timeout: 5000 },
+        )
         .catch(() => {})
       await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))
       await page.waitForTimeout(150)

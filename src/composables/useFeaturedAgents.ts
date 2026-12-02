@@ -50,9 +50,10 @@ export interface FeaturedCard {
 /** 本地 hero 头图根（download:icons 落地 public/data/img/hero，运行时零外部请求）。 */
 const LOCAL_HERO = `${import.meta.env.BASE_URL ?? '/'}data/img/hero`
 
-/** 首页头图取景框的 CSS 宽度上界（px）：高度上限 clamp(240px,44vh,500px) × 2.36 = 1180px
- *  （见 FeaturedDeck.vue 的 .deck-frame；改了那里就要同步这里）。 */
-export const DECK_MAX_WIDTH = 1180
+/** 首页头图取景框的 CSS 宽度上界（px）：HomeView 把牌堆高度上限覆写为
+ *  clamp(220px, calc(100dvh − 506px), 620px)，取景框宽 = 高度 × 2.36，上界 620 × 2.36 = 1463
+ *  （见 .deck-frame 的 width: min(100%, --deck-max-h × 2.36)；改任一处要同改另一处）。 */
+export const DECK_MAX_WIDTH = 1463
 
 /** 手机（≤860，与 FeaturedDeck 的竖幅断点同一个数）竖框的「等效源宽」。
  *  竖幅（4:5）会把超宽源图放大取中段，故**布局宽不足以表达需求**；实测口径（屏 390、框 350×437）：

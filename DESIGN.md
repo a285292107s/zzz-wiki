@@ -90,7 +90,7 @@ utils（纯函数：text / rich / names / contrast / cameraRect —— 目标是
 
 - **`domain/` 是单一事实源**：枚举（`enums.ts`）、4 类目元信息（`catalog.ts`）、zod 契约（`schema.ts`）。
   `data/types.ts` **只做再导出**，不新增定义（见 §5.2）——这条曾经漂移过（上游职业只到 6，前端已有 7 锋御），所以固定下来。
-- **`catalog.ts` 驱动导航 / 首页目录 / 路由定义 / 列表页**：改类目顺序只改这一处。
+- **`catalog.ts` 驱动站头导航（含窄屏底部栏）/ 路由定义 / 列表页**：改类目顺序只改这一处。
 - **`domain/devRoutes.ts`** 登记 dev-only 页面（`/style`、`/calibrate`）；生产构建整块摇树移除（§6.4）。
 - **`utils/` 目标是纯函数**，唯一例外是 `utils/viewTransition/`（有状态、依赖 Vue 的编排层）——
   例外已登记在 [`docs/architecture.md`](./docs/architecture.md) §4，**迁出与否尚未拍板**。
@@ -120,7 +120,8 @@ utils（纯函数：text / rich / names / contrast / cameraRect —— 目标是
 
 src/domain/catalog.ts 定义 4 类目（代理人/音擎/邦布/驱动盘）唯一事实源：
 路由路径、编号、中文名、英文名、描述、图标候选、list 文件名、detail 目录、schema 类型引用。
-→ App.vue 导航、HomeView 目录、路由定义、列表页全部由 catalog.ts 派生，删除手写双份。
+→ 站头导航（含底部栏）、路由定义、列表页全部由 catalog.ts 派生，删除手写双份。
+  首页不列目录（[0030](./docs/decisions/0030-homepage-as-a-single-screen.md)），入口只在导航与页脚。
 
 ## 6. 前端模块设计
 
@@ -202,7 +203,7 @@ src/domain/catalog.ts 定义 4 类目（代理人/音擎/邦布/驱动盘）唯�
 - 新增设计系统文档路由（/style；见 §9）。
 - 新增战斗公式页（/formulas，FormulasView + FormulaEq 组件 + formulaGuide.ts 单一事实源）。
 - 新增设置页（/settings，SettingsView）：本机偏好——佩洛伊斯立绘形态与**展示语言**。
-  **入口在导航第 06 位（桌面主排 / 窄屏「更多」面板）与首页目录**
+  **入口在导航第 06 位（桌面主排 / 窄屏「更多」面板）**
   （导航入口数受 ADR 0004 约束，故替换掉原先占位的档案图谱）；
   **不进 sitemap，也不参与按路由预载**（`generate-route-html.mjs` 的 `VIEW_OF`/`STATIC_META` 无此页）。
 - 新增项目架构页（/architecture，ArchitectureView + `AtlasMap` / `AtlasDetail`）：一张**可缩放的等距分层地图**——
@@ -210,8 +211,9 @@ src/domain/catalog.ts 定义 4 类目（代理人/音擎/邦布/驱动盘）唯�
   楼层数 = 接入的连线数，楼上有屋顶女儿墙与楼层窗带、占地够宽的叠一层塔冠（**只靠明暗分档，不画投影**）；
   四类连线（装配调用 / 读取本地 / 站外取源 / 构建产出）用颜色与粗细区分；核心那层是三列并排的栏架；
   可平移、缩放、按类筛线、按层过滤、按名检索，点一格在面板里看路径与上下游。窄屏（<1024）不画地图，
-  改成六层模块清单并在行内展开详情。**入口只有页脚**（首页目录只列游戏内容与本机偏好，
-  导航不加，ADR 0004；见[决策记录 0028](./docs/decisions/0028-chinese-only-pages-and-footer-entries.md)）；
+  改成六层模块清单并在行内展开详情。**入口只有页脚**（导航不加，ADR 0004；
+  首页也不列目录，见[决策记录 0030](./docs/decisions/0030-homepage-as-a-single-screen.md)；
+  说明页与页脚的分工见[决策记录 0028](./docs/decisions/0028-chinese-only-pages-and-footer-entries.md)）；
   模块与连线的事实单一事实源是 `domain/atlas.ts`，几何在 `utils/isoAtlas.ts`，图上的读数全部动态取。
   为什么是一张交互地图而不是静物图 / 3D 库 / 构建期扫描，见
   [决策记录 0027](./docs/decisions/0027-architecture-page-as-zoomable-atlas.md)（取代了

@@ -175,14 +175,15 @@ transform: scale({zoom}) scaleX({flipH ? -1 : 1})
   ref + localStorage，切换入口在**设置页** `/settings`）——即 `heroFileForForm(id, heroForm)`。非双形态角色回落
   裸名 `Mindscape_{id}_2`。卡片与降落端同图，共享元素飞行不会出现「卡片上的女性版溶解成男性版」。形态只在设置页
   可改，回首页/名录必是重新挂载，故首屏预热取到的就是正确形态。
-- **比例与高度上限不打架**：装裱宽度取 `min(栏宽, clamp(240px,44vh,500px) × 2.36)` 并居中。直接铺满栏宽会把
-  2.36 压成 2.7:1（上下被裁）；宽度不定死又会被 `aspect-ratio + min-height` 以高反推宽（320 视口横向溢出 20px，
-  违反 WCAG 1.4.10，`reflow-spacing` 审计在盯）。
+- **比例与高度上限不打架**：装裱宽度取 `min(栏宽, 高度上限 × 2.36)`，高度上限由消费方覆写——首页现在是
+  `clamp(220px, calc(100dvh − 506px), 620px)`（短视口另有一档），详情页无关。直接铺满栏宽会把 2.36 压成 2.7:1
+  （上下被裁）；宽度不定死又会被 `aspect-ratio + min-height` 以高反推宽（320 视口横向溢出 20px，违反
+  WCAG 1.4.10，`reflow-spacing` 审计在盯）。
 - **居中不需要任何测量**：一次只展示一张，槽位绝对定位在 `left: s·100%`，轨道只平移 `−active·100%`。
-- **头图档位交给 srcset**：桌面取景框最宽 1180 CSS px（500 × 2.36）× 逐图 `zoom`（1.05–1.49）⇒ 绘制宽约
-  1240–1760 CSS px，候选链 `hero/card(800w) + hero/wide(1600w) + 原图` → CDN 兜底。手机竖幅会把超宽源图放大
-  取中段，故 `sizes` 用「等效源宽」520px 而非布局宽（350px）：DPR1 → card、DPR2/3 → wide，避免落回 ~350KB 原图
-  （见 `useFeaturedAgents.deckSizes`）。不走 `mobile/`（那是详情页窄屏专用）。
+- **头图档位交给 srcset**：桌面取景框最宽 1463 CSS px（620 × 2.36，即 `DECK_MAX_WIDTH`）× 逐图 `zoom`
+  （1.05–1.49）⇒ 绘制宽约 1536–2180 CSS px，候选链 `hero/card(800w) + hero/wide(1600w) + 原图` → CDN 兜底。
+  手机竖幅会把超宽源图放大取中段，故 `sizes` 用「等效源宽」520px 而非布局宽（350px）：DPR1 → card、
+  DPR2/3 → wide，避免落回 ~350KB 原图（见 `useFeaturedAgents.deckSizes`）。不走 `mobile/`（那是详情页窄屏专用）。
 - **切卡动效克制**：轨道平移 `--t-med`；图下标本签按 `:key="active"` 重挂、`--t-fast` 轻淡入（reduced-motion 由
   base.css 的全局规则压成 0.01ms）。
 - **生日飘带**是「信息在图下、不压画面」的**唯一例外**，三条保障缺一不可（定义处：`FeaturedDeck` 的 `.deck-ribbon`）：
@@ -303,10 +304,10 @@ transform: scale({zoom}) scaleX({flipH ? -1 : 1})
 - **`card`（≤800px / q68）**：窄屏取景框 100vw（390 宽 → 350 CSS px）× 逐图 `zoom` ≤1.49 ⇒ 绘制 ≤448 CSS px，
   DPR2 需求 ~897px（留余量）；同日兼作详情页 `og:image`（800px 的 16:9 派生图天然适合卡片，见
   `generate-route-html.mjs`）。
-- **`wide`（≤1600px / q72）**：桌面取景框最宽 = 高度上限 500px × 2.36 = **1180 CSS px**，乘逐图 `zoom`
-  （1.05–1.49）⇒ 绘制宽 1239–1758 CSS px（上界场景）；1920×1080 桌面实际取景框 1121、该场景 `zoom` ≈1.28
-  ⇒ 需求约 1435，1600 留余量。两档规格由 `scripts/build/hero-cards.mjs` 的头注推导（**档位规格是展示格的函数，
-  改布局必须重算**）。
+- **`wide`（≤1600px / q72）**：桌面取景框最宽 = 高度上限 620px × 2.36 = **1463 CSS px**，乘逐图 `zoom`
+  （1.05–1.49）⇒ 绘制宽 1536–2180 CSS px（上界场景）；1920×1080 桌面实际取景框 1355、该场景 `zoom` ≈1.28
+  ⇒ 需求约 1734，1600 略欠、浏览器在该档会落回原图（1920w 起）。两档规格由 `scripts/build/hero-cards.mjs`
+  的头注推导（**档位规格是展示格的函数，改布局必须重算**）。
 - **`mobile`（≤1400px / q62）**：详情页 hero 在手机上可见窗仅 ~350 CSS px（cover 缩放后等效需求 ~1300px），原图
   超采 2–4 倍。前端按视口选路（`AgentHead.vue` + `useMediaQuery('(max-width: 860px)')`，setup 期同步求值以免
   「先请求原图再切分支」的双下载），候选 `hero/mobile → 原图 → CDN`。

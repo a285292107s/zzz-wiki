@@ -702,6 +702,10 @@ onBeforeUnmount(() => {
   .featured-deck:has(.deck-item:hover) .deck-frame {
     border-color: var(--line-2);
   }
+
+  .featured-deck:has(.deck-item:hover) .deck-label .no {
+    color: var(--amber);
+  }
 }
 
 /* ---------- 共享元素（首页卡 → 代理人详情页头图） ----------
@@ -969,6 +973,7 @@ onBeforeUnmount(() => {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--ink-2);
+  white-space: nowrap;
 }
 
 /* 名字占位条（名录未就绪时）：与真值行盒同高，交换不跳变 */
@@ -1094,9 +1099,13 @@ onBeforeUnmount(() => {
     row-gap: 2px;
   }
 
-  .deck-label .name,
+  .deck-label .name {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
   .deck-label .en {
-    flex: 1 0 100%;
+    flex: 0 0 auto;
   }
 
   .deck-pager {
@@ -1104,6 +1113,3 @@ onBeforeUnmount(() => {
   }
 }
 </style>
-
-
-
