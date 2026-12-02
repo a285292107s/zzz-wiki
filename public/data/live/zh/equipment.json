@@ -718,5 +718,53 @@
    "desc4": "装備者の与ダメージ+15%。装備者の開幕防御力が1000Pt/1800Pt以上の時、会心率+8%/16%。"
   },
   "Id": 34200
+ },
+ "34300": {
+  "icon": "SuitMonumentoftheStar",
+  "en": {
+   "name": "Monument of the Star",
+   "desc2": "DEF +16%",
+   "desc4": "The equipper's CRIT Rate increases by 12%. When the equipper deals <color=#FF5521>Fire Sharp DMG</color>, they ignore 20% of the enemy's DEF."
+  },
+  "ko": {
+   "name": "별의 비석",
+   "desc2": "방어력+16%",
+   "desc4": "착용자의 치명타 확률이 12% 증가하고, 착용자가 <color=#FF5521>불 속성 예리 피해</color>를 줄 때 적의 방어력 20%를 무시한다."
+  },
+  "zh": {
+   "name": "星之碑",
+   "desc2": "防御力+16%。",
+   "desc4": "装备者的暴击率提升12%，装备者造成<color=#FF5521>火属性锐化伤害</color>时，无视敌人20%防御力。"
+  },
+  "ja": {
+   "name": "星の碑",
+   "desc2": "防御力+16%。",
+   "desc4": "装備者の会心率+12%。装備者が<color=#FF5521>炎属性鋭撃ダメージ</color>を与えた時、敵の防御力を20%無視する。"
+  },
+  "Id": 34300
+ },
+ "34400": {
+  "icon": "SuitBloodwingNocturne",
+  "en": {
+   "name": "Bloodwing Nocturne",
+   "desc2": "Energy Regen +20%",
+   "desc4": "The equipper's CRIT DMG increases by 30%, and Daze dealt by attacks increases by 5%. If the equipper is a Stun character, using an<color=#FFFFFF> EX Special Attack</color> or <color=#FFFFFF>Chain Attack</color> while their CRIT Rate is greater than or equal to 50% increases all squad members' Sharp DMG dealt by 8% for 25s. Repeated triggers reset the duration. Only one instance of this effect can exist in the same squad."
+  },
+  "ko": {
+   "name": "붉은 날개의 야상곡",
+   "desc2": "에너지 자동 회복+20%",
+   "desc4": "착용자의 치명타 피해가 30% 증가하고, 공격으로 주는 그로기 수치가 5% 증가한다. 착용자가 [격파] 캐릭터일 때, <color=#FFFFFF>[강화 특수 스킬]</color> 혹은 <color=#FFFFFF>[콤보 스킬]</color> 시전 시 자신의 치명타 확률이 50% 이상이면 파티 내 모든 캐릭터가 주는 예리 피해가 8% 증가한다. 지속 시간: 25초, 중복 발동 시 지속 시간이 갱신되며, 해당 효과는 전체 파티에서 하나만 유효하다."
+  },
+  "zh": {
+   "name": "赤翼夜曲",
+   "desc2": "能量自动回复+20%。",
+   "desc4": "装备者暴击伤害提升30%，攻击造成的失衡值提升5%。装备者为[击破]角色时，发动<color=#FFFFFF>[强化特殊技]</color>或<color=#FFFFFF>[连携技]</color>时若自身暴击率大于等于50%，会使全队角色造成的锐化伤害提升8%，持续25秒，重复触发时刷新持续时间，该效果全队唯一。"
+  },
+  "ja": {
+   "name": "紅き翼の夜想曲",
+   "desc2": "エネルギー自動回復+20%。",
+   "desc4": "装備者の会心ダメージ+30%、攻撃が与えるブレイク値+5%。装備者が[撃破]メンバー、かつ<color=#FFFFFF>『強化特殊スキル』</color>または<color=#FFFFFF>『連携スキル』</color>を発動時、自身の会心率が50%以上の場合、メンバー全員が与える鋭撃ダメージ+8%、継続時間25秒、重複して発動すると継続時間が更新される。該当効果はチーム内でひとつしか有効にならない。"
+  },
+  "Id": 34400
  }
 }

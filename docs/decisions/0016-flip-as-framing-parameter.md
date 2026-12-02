@@ -50,5 +50,5 @@ Class: feature
 
 ## 关联
 
-- 取景架构（按画幅分开、hero 只平移）：[决策记录 0013](./0013-multi-aspect-framing.md)。
+- 取景架构（按画幅分开、hero 单独画幅）：[决策记录 0013](./0013-multi-aspect-framing.md)。
 - 语义、公式与核验流程：[`IMG_GUIDE.md`](../../IMG_GUIDE.md)「取景校准」。

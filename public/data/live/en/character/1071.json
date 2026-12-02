@@ -1431,6 +1431,11 @@
      "potential": []
     },
     {
+     "name": "Counter Assist: Bastion Suppression",
+     "desc": "When Caesar or the on-field character is about to be hit by certain enemies' Control Skills, press <IconMap:Icon_Switch> to activate:\nEngages the enemy in a power struggle. Win the struggle to neutralize the enemy's Control Skill and deal <color=#F0D12B>Physical DMG</color>.\nCharacter is invulnerable while using this skill.\nAfter using this skill, press <IconMap:Icon_Normal> to immediately launch <color=#FFFFFF>Assist Follow-Up: Aiding Blade</color>.",
+     "potential": []
+    },
+    {
      "name": "Quick Assist: Lane Change",
      "param": [
       {
@@ -1629,6 +1634,64 @@
       }
      ],
      "potential": []
+    },
+    {
+     "name": "Counter Assist: Bastion Suppression",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1071025, Prop:1001}",
+       "param": {
+        "1071025": {
+         "main": 92620,
+         "growth": 8420,
+         "format": "%",
+         "damage_percentage": 92620,
+         "damage_percentage_growth": 8420,
+         "stun_ratio": 72440,
+         "stun_ratio_growth": 3300,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2324850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 70523,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 37837
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1071025, Prop:1002}",
+       "param": {
+        "1071025": {
+         "main": 72440,
+         "growth": 3300,
+         "format": "%",
+         "damage_percentage": 92620,
+         "damage_percentage_growth": 8420,
+         "stun_ratio": 72440,
+         "stun_ratio_growth": 3300,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2324850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 70523,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 37837
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
     }
    ],
    "material": {
@@ -1685,7 +1748,7 @@
   "1": {
    "level": 1,
    "name": "Spearhead Advance",
-   "desc": "When Caesar becomes the active character in combat, she instantly buffs all squad members with a <color=#FFFFFF>Radiant Aegis</color> shield. This effect can trigger once every 300s. While <color=#FFFFFF>Radiant Aegis</color> is active, enemies within a 5m radius of the shield bearer suffer a 15% All-Attribute RES reduction.",
+   "desc": "When Caesar becomes the active character in combat, she instantly buffs all squad members with a <color=#FFFFFF>Radiant Aegis</color> shield. This effect can trigger once every 300s. While <color=#FFFFFF>Radiant Aegis</color> is active, enemies within a 5m radius of the shield bearer suffer a 15% All-Attribute DMG RES reduction.",
    "desc2": "\"Big Daddy taught me that this is when you form a spearheaded formation with overwhelming force and strike at the enemy's weakest point—\"\n\"And I'll be leading the charge, of course!\""
   },
   "2": {
@@ -1955,6 +2018,13 @@
    "desc": "<IconMap:Icon_Normal> (After Defensive Assist)",
    "element_type": 200,
    "hit_type": 102,
+   "potential": []
+  },
+  "1071015": {
+   "name": "Counter Assist: Brute Suppression",
+   "desc": "<IconMap:Icon_Switch> (When Triggering Counter Assist)",
+   "element_type": 0,
+   "hit_type": 0,
    "potential": []
   }
  },

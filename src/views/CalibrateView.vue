@@ -7,6 +7,7 @@ import {
   deriveFraming,
   deriveHeroFraming,
   framingFromRect,
+  framingOriginX,
   framingTransform,
   modeAspect,
   rectFromFraming,
@@ -78,11 +79,13 @@ const rect = computed<CameraRect | null>(() =>
 const isFlipped = computed(() => params.value.flipH === true)
 
 function normalizeFraming(f: Framing): Framing {
+  const originX = f.originX === undefined ? undefined : Math.round(f.originX * 10) / 10
   return {
     pos: f.pos,
     posY: f.posY,
     zoom: f.zoom,
     originY: f.originY,
+    ...(originX !== undefined && originX !== 50 ? { originX } : {}),
     ...(f.flipH === true ? { flipH: true } : {}),
   }
 }
@@ -99,7 +102,7 @@ const displayRect = computed<CameraRect | null>(() => {
 
 const previewStyle = computed<Record<string, string>>(() => ({
   objectPosition: `${params.value.pos} ${params.value.posY}`,
-  transformOrigin: `50% ${params.value.originY}%`,
+  transformOrigin: `${framingOriginX(params.value)}% ${params.value.originY}%`,
   transform: framingTransform(params.value),
 }))
 
@@ -237,7 +240,7 @@ async function masterFraming(id: number): Promise<Framing | null> {
   return explicit ?? (await autoInit(id))
 }
 
-/** 任意画幅取景：显式校准优先；否则由 9:16 母版派生（hero 画幅用只平移的派生）。 */
+/** 任意画幅取景：显式校准优先；否则由 9:16 母版派生（hero 的派生起点只平移，之后可继续缩放）。 */
 async function framingFor(id: number, m: FramingMode): Promise<{ framing: Framing; derived: boolean }> {
   const explicit = pool.value.calibrated[String(id)]?.modes?.[m]
   if (explicit) return { framing: { ...explicit }, derived: false }
@@ -314,6 +317,7 @@ function derivePool(cal: Record<string, CalibratedEntry>): PoolItem[] {
         pos: f.pos,
         zoom: f.zoom,
         originY: f.originY,
+        ...(f.originX !== undefined && f.originX !== 50 ? { originX: f.originX } : {}),
         ...(f.flipH === true ? { flipH: true } : {}),
       }
     })
@@ -409,7 +413,7 @@ function thumbStyle(id: number): Record<string, string> | undefined {
   if (!f) return undefined
   return {
     objectPosition: `${f.pos} ${f.posY}`,
-    transformOrigin: `50% ${f.originY}%`,
+    transformOrigin: `${framingOriginX(f)}% ${f.originY}%`,
     transform: framingTransform(f),
   }
 }
@@ -427,7 +431,7 @@ function modeExplicit(m: FramingMode): boolean {
 
 const hint = computed(() =>
   isHero.value
-    ? '六个画幅各存一组取景 · 拖动取景框平移（hero 画幅由版式定死，只平移不缩放）· 成品可左右翻转'
+    ? '六个画幅各存一组取景 · hero 画幅比由版式定死（2.8:1）；拖框平移、拖右下角手柄缩放（源图窄于画幅时，放大后才有横向余量）· 成品可左右翻转'
     : '六个画幅各存一组取景 · 拖动取景框移动，拖右下角手柄缩放 · 成品可左右翻转',
 )
 
@@ -542,7 +546,7 @@ onUnmounted(() => {
               }"
               @pointerdown="onPointerDown($event, 'move')"
             >
-              <span v-if="!isHero" class="cam-handle" @pointerdown.stop="onPointerDown($event, 'resize')" />
+              <span class="cam-handle" @pointerdown.stop="onPointerDown($event, 'resize')" />
             </div>
           </div>
 

@@ -88,7 +88,11 @@ describe('AgentHead hero 底图候选链', () => {
     const style = mount(AgentHead, { props: { detail }, ...mountOptions }).find('.hero-bg img').attributes('style') ?? ''
     expect(style).toContain('--hero-wide-pos: 50%')
     expect(style).toContain('--hero-wide-posY: 28%')
+    expect(style).toContain('--hero-wide-origin-x: 50%')
+    expect(style).toContain('--hero-wide-origin-y: 50%')
+    expect(style).toContain('--hero-wide-transform: scale(1) scaleX(-1)')
     expect(style).toContain('--hero-pos: 12%')
+    expect(style).toContain('--hero-origin-x: 50%')
   })
 })
 

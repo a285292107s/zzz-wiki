@@ -19,8 +19,9 @@
  *   4. 收尾干净：结束后 html 上不留 vt-active / vt-landing / vt-landed
  *   5. 回程落回起飞的那张卡（否则 A 的画会飞进 B 的框里）
  *   6. 起飞前编排：退场启动且错峰、取景在起飞前变形到目的地
- *      —— 第 6 项的变形量是 |zoom − 1|，故采样前会先切到「四卡里 zoom 偏离 1 最大」的那张：
- *      首卡 zoom≈1 时「已变形」与「没变形」不可区分，属采样前提不成立（详见第 6 节注释）。
+ *      —— 变形量是 |卡片 zoom − hero zoom|（hero zoom 由牌堆的 data-vt-hero-zoom 读出），
+ *      故采样前会先切到两者差值最大的那张：差值太小时「已变形」与「没变形」不可区分，
+ *      属采样前提不成立（详见第 6 节注释）。
  *   7. 起飞端不在屏上时**不飞**（第 9/10 项）：详情页滚到底部再返回，头图位于视口上方
  *      近万像素，飞行 91% 的路程在屏幕外、67% 的时间画面完全不可见 —— 观感是「一张画从
  *      视口上缘凭空滑进来」。故此时只做页面交叉溶解、不做几何飞行。
@@ -196,14 +197,14 @@ async page => {
   //   把整段循环塞进一个 evaluate 会撞上「Execution context was destroyed」（实测）。
   await home()
 
-  // —— 采样前提：把活动卡换到「取景明显偏离 1」的那一张 ——
-  // 本项判据是「变形在起飞前落定」，而变形量 = |zoom − 1|（zoom 来自 featured-pool.json）。
-  // 活动卡恰好 zoom≈1 时，「已变形到 1」与「从未变形」在几何上**不可区分** ——
-  // 那是采样前提不成立，不该报成实现失败。池内 zoom 跨 1.05–1.49，
-  // 实测 730 天里有 30 天（4.1%）首卡落在 zoom≤1.08（1201 / 1511 / 1611），
-  // 这一项于是会**按日期偶发误报**（2026-01-17 即其一，首卡 1201 的 zoom=1.05）。
-  // 四张卡的 <img> 都在 DOM 里且各带自己的 scale，故直接读、挑偏离最大的一张来采样：
-  // 实测每天至少有一张 |zoom−1| > 0.1（730/730），采样因此变成确定性的。
+  // —— 采样前提：把活动卡换到「卡片取景与目的地差得最远」的那一张 ——
+  // 本项判据是「变形在起飞前落定」，而变形量 = |卡片 zoom − hero zoom|：前者是 featured-pool.json
+  // 的 9:16 母版（卡片常态的内联 transform），后者写在牌堆的 data-vt-hero-zoom 上（与飞行目的地
+  // 用同一个 getHeroFraming 值）。两者接近时，「已变形」与「未变形」在几何上**不可区分** ——
+  // 那是采样前提不成立，不该报成实现失败。hero 已放开缩放，目的地不再恒为 1
+  // （1601 / 1631 / 1641 有 1.0575–1.104 的缩放），故不能再用「偏离 1」当代理。
+  // 四张卡的 <img> 都在 DOM 里且各带自己的 scale，故直接读、按差值挑最大的一张来采样；
+  // 若某天四张都恰好与目的地同尺度，本项退化为「离场尺度 = 目的地」的等值校验。
   const zoomPick = await page.evaluate(() => {
     const scaleOf = (img) => {
       const t = img ? getComputedStyle(img).transform : ''
@@ -212,12 +213,18 @@ async page => {
     }
     const slides = Array.from(document.querySelectorAll('.deck-slide'))
     const scales = slides.map((s) => scaleOf(s.querySelector('img')))
+    const destScales = slides.map((s) => {
+      const raw = s.querySelector('.deck-item')?.getAttribute('data-vt-hero-zoom')
+      const n = Number(raw)
+      return raw != null && Number.isFinite(n) ? n : 1
+    })
+    const gaps = scales.map((v, i) => Math.abs(v - destScales[i]))
     let best = 0
-    for (let i = 1; i < scales.length; i++) {
-      if (Math.abs(scales[i] - 1) > Math.abs(scales[best] - 1)) best = i
-    }
+    for (let i = 1; i < gaps.length; i++) if (gaps[i] > gaps[best]) best = i
     return {
       scales,
+      destScales,
+      gaps,
       best,
       active: slides.findIndex((s) => s.querySelector('[data-vt-shared]')),
     }
@@ -271,13 +278,25 @@ async page => {
     const m = /matrix\(([^)]+)\)/.exec(lastDeckMorph)
     return m ? Math.abs(parseFloat(m[1].split(',')[0])) : lastDeckMorph === 'none' ? 1 : 0
   })()
+  const destScale = await page.evaluate(() => {
+    const img = document.querySelector('[data-vt-shared="hero"] img')
+    const m = /matrix\(([^)]+)\)/.exec(img ? getComputedStyle(img).transform : '')
+    return m ? Math.abs(parseFloat(m[1].split(',')[0])) : null
+  })
+  const premise = zoomPick.gaps.some((g) => g > 0.1)
   check('起飞前：整页退场启动', exitSeen && pre0.blocks >= 5, `blocks=${pre0.blocks} exitSeen=${exitSeen}`)
   check('起飞前：退场是错峰级联（不是同时消失）', cascade > 0.2, `opacity 极差峰值=${cascade.toFixed(2)}`)
   check(
-    '起飞前：取景已变形到目的地（离场前 img 尺度回到 1）',
-    Math.abs(startScale - endScale) > 0.1 && Math.abs(endScale - 1) < 0.02,
+    '起飞前：取景已变形到目的地（离场前 img 尺度 = 详情页 hero 取景）',
+    destScale != null &&
+      Math.abs(endScale - destScale) < 0.02 &&
+      (!premise || Math.abs(startScale - destScale) > 0.1),
     `起手 scale=${startScale.toFixed(3)} → 离场前 ${endScale.toFixed(3)}（末次 transform=${lastDeckMorph || 'n/a'}）` +
-      ` · 采样卡 #${zoomPick.best + 1}，四卡 zoom=[${zoomPick.scales.map((s) => s.toFixed(3)).join(', ')}]`,
+      ` · 目的地 scale=${destScale == null ? 'n/a' : destScale.toFixed(3)}` +
+      ` · 采样卡 #${zoomPick.best + 1}，四卡 zoom=[${zoomPick.scales.map((s) => s.toFixed(3)).join(', ')}]` +
+      ` 目的地=[${zoomPick.destScales.map((s) => s.toFixed(3)).join(', ')}]` +
+      ` gap=[${zoomPick.gaps.map((s) => s.toFixed(3)).join(', ')}]` +
+      (premise ? '' : ' · 四卡与目的地同尺度，本项退化为等值校验'),
   )
 
   // 7. 修饰键（⌘/Ctrl 点击「新标签打开」）：必须放行、不接管、不做编排

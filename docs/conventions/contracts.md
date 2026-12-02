@@ -76,6 +76,13 @@ src/data/types.ts      ← 类型别名 + 对外 import 面（**只再导出，�
   `cameraRect.framingTransform()` 生成，`scale` 与 `scaleX` 两个函数必须同时在场——牌堆起飞前变形在
   `transform` 上过渡，手写单函数 transform 会退化成矩阵插值（旋转/压扁）；反过来 `/calibrate` 在翻转时
   必须镜像全景与取景框，否则「校准所见即页面所见」不成立。
+  **翻转时的 X 原点必须经 `cameraRect.framingOriginX()` 换算**（它是 originX + zoom 的函数，zoom=1 时恒 50）：
+  直接把源侧的 `originX` 写进 `transform-origin`，平移过的画面会被翻到框外（实测整张图跑到右侧）。
+  社交卡脚本是 `.mjs` 不能引 TS，内联同一公式——改换算公式必须同时改 `og-cards.mjs`。
+- **hero 的 `zoom / originX / originY` 必须同时进飞行目的地**（`FeaturedDeck` → `AgentHead`）：`deckFraming` 的
+  `DeckDestination` 要带这三项，且与 `AgentHead` 桌面横幅用同一个 `framingTransform()` 生成 transform、
+  同一条 `transform-origin`（`originX` 缺省 50）。只改一边时，飞行交接处会按缩放倍数跳一下或横向错位，
+  类型检查、单测与页面渲染都不会报错。
 - **等级滑条的滑钮尺寸只许写在 `.level-slider` 上**（`LevelSlider` 的 `--thumb-size`）：`.mark`
   刻度位置用同一变量算行程（刻度中心 = 滑钮中心），一旦把变量改写在 `input.level-range` 上，
   刻度仍按外层旧值定中心，触屏两端刻度会各偏半个差值（18px 时代实测偏 3.5px）。

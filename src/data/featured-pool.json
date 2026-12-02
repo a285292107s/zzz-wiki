@@ -343,6 +343,12 @@
       "originY": 0
     },
     {
+      "id": 1601,
+      "pos": "27%",
+      "zoom": 1.3575,
+      "originY": 44.8
+    },
+    {
       "id": 1611,
       "pos": "38%",
       "zoom": 1.2163,
@@ -350,21 +356,33 @@
     },
     {
       "id": 1621,
-      "pos": "29%",
+      "pos": "31%",
       "zoom": 1.0557,
-      "originY": 0
+      "originY": 3.1
     },
     {
       "id": 1631,
-      "pos": "88%",
-      "zoom": 1.3349516887398774,
-      "originY": 3.8
+      "pos": "86%",
+      "zoom": 1.335,
+      "originY": 6.5
     },
     {
       "id": 1641,
-      "pos": "16%",
-      "zoom": 1.24,
-      "originY": 55.5
+      "pos": "17%",
+      "zoom": 1.138,
+      "originY": 52.6
+    },
+    {
+      "id": 1651,
+      "pos": "42%",
+      "zoom": 1.2473,
+      "originY": 48.6
+    },
+    {
+      "id": 1661,
+      "pos": "18%",
+      "zoom": 1.2385,
+      "originY": 34.5
     }
   ],
   "calibrated": {
@@ -2758,9 +2776,34 @@
         },
         "hero": {
           "pos": "50%",
-          "posY": "36%",
+          "posY": "0%",
           "zoom": 1,
           "originY": 50
+        }
+      }
+    },
+    "1601": {
+      "inPool": true,
+      "modes": {
+        "9:16": {
+          "pos": "27%",
+          "posY": "50%",
+          "zoom": 1.3575,
+          "originY": 44.8
+        },
+        "16:9": {
+          "pos": "16%",
+          "posY": "50%",
+          "zoom": 1.3575,
+          "originY": 42.9
+        },
+        "hero": {
+          "pos": "50%",
+          "posY": "49%",
+          "zoom": 1.104,
+          "originY": 50,
+          "originX": 5.5,
+          "flipH": true
         }
       }
     },
@@ -2810,10 +2853,10 @@
       "inPool": true,
       "modes": {
         "9:16": {
-          "pos": "29%",
+          "pos": "31%",
           "posY": "50%",
           "zoom": 1.0557,
-          "originY": 0
+          "originY": 3.1
         },
         "3:4": {
           "pos": "27%",
@@ -2852,10 +2895,10 @@
       "inPool": true,
       "modes": {
         "9:16": {
-          "pos": "88%",
+          "pos": "86%",
           "posY": "50%",
-          "zoom": 1.3349516887398774,
-          "originY": 3.8
+          "zoom": 1.335,
+          "originY": 6.5
         },
         "3:4": {
           "pos": "93%",
@@ -2884,8 +2927,9 @@
         "hero": {
           "pos": "50%",
           "posY": "0%",
-          "zoom": 1,
-          "originY": 50
+          "zoom": 1.0575,
+          "originY": 50,
+          "originX": 100
         }
       }
     },
@@ -2893,10 +2937,10 @@
       "inPool": true,
       "modes": {
         "9:16": {
-          "pos": "16%",
+          "pos": "17%",
           "posY": "50%",
-          "zoom": 1.24,
-          "originY": 55.5
+          "zoom": 1.138,
+          "originY": 52.6
         },
         "3:4": {
           "pos": "12%",
@@ -2924,10 +2968,39 @@
         },
         "hero": {
           "pos": "50%",
-          "posY": "85%",
-          "zoom": 1,
+          "posY": "0%",
+          "zoom": 1.09,
           "originY": 50,
+          "originX": 27.4,
           "flipH": true
+        }
+      }
+    },
+    "1651": {
+      "inPool": true,
+      "modes": {
+        "9:16": {
+          "pos": "42%",
+          "posY": "50%",
+          "zoom": 1.2473,
+          "originY": 48.6
+        },
+        "hero": {
+          "pos": "50%",
+          "posY": "35%",
+          "zoom": 1,
+          "originY": 50
+        }
+      }
+    },
+    "1661": {
+      "inPool": true,
+      "modes": {
+        "9:16": {
+          "pos": "18%",
+          "posY": "50%",
+          "zoom": 1.2385,
+          "originY": 34.5
         }
       }
     }

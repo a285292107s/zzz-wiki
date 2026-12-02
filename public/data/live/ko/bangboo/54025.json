@@ -1,0 +1,448 @@
+{
+ "id": 54025,
+ "code_name": "Pom-Pom",
+ "name": "「폼폼」",
+ "desc": "북슬북슬한 신비한 생물",
+ "rarity": 3,
+ "icon": "UI/Sprite/A1DynamicLoad/BangbooModGarage/UnPacker/BangbooRole/BangbooGarageRole50.png",
+ "stats": {
+  "endurance": 180,
+  "hp_max": 360,
+  "hpupgrade": 428397,
+  "attack": 53,
+  "attack_upgrade": 267156,
+  "break_stun": 94,
+  "element_abnormal_power": 100,
+  "defence": 32,
+  "def_upgrade": 92587,
+  "crit": 500,
+  "pen_ratio": 0,
+  "crit_dmg": 5000
+ },
+ "level": {
+  "1": {
+   "hp_max": 0,
+   "attack": 0,
+   "defence": 0,
+   "level_max": 10,
+   "level_min": 0,
+   "materials": {
+    "10": 15000,
+    "102010": 4
+   },
+   "extra": {
+    "20101": {
+     "prop": 20101,
+     "name": "치명타 확률",
+     "format": "{0:0.#%}",
+     "value": 0
+    },
+    "21101": {
+     "prop": 21101,
+     "name": "치명타 피해",
+     "format": "{0:0.#%}",
+     "value": 0
+    }
+   }
+  },
+  "2": {
+   "hp_max": 188,
+   "attack": 49,
+   "defence": 41,
+   "level_max": 20,
+   "level_min": 10,
+   "materials": {
+    "10": 35000,
+    "102020": 12
+   },
+   "extra": {
+    "20101": {
+     "prop": 20101,
+     "name": "치명타 확률",
+     "format": "{0:0.#%}",
+     "value": 450
+    },
+    "21101": {
+     "prop": 21101,
+     "name": "치명타 피해",
+     "format": "{0:0.#%}",
+     "value": 0
+    }
+   }
+  },
+  "3": {
+   "hp_max": 376,
+   "attack": 247,
+   "defence": 81,
+   "level_max": 30,
+   "level_min": 20,
+   "materials": {
+    "10": 75000,
+    "102020": 20
+   },
+   "extra": {
+    "20101": {
+     "prop": 20101,
+     "name": "치명타 확률",
+     "format": "{0:0.#%}",
+     "value": 2250
+    },
+    "21101": {
+     "prop": 21101,
+     "name": "치명타 피해",
+     "format": "{0:0.#%}",
+     "value": 0
+    }
+   }
+  },
+  "4": {
+   "hp_max": 564,
+   "attack": 741,
+   "defence": 122,
+   "level_max": 40,
+   "level_min": 30,
+   "materials": {
+    "10": 125000,
+    "102030": 10
+   },
+   "extra": {
+    "20101": {
+     "prop": 20101,
+     "name": "치명타 확률",
+     "format": "{0:0.#%}",
+     "value": 2250
+    },
+    "21101": {
+     "prop": 21101,
+     "name": "치명타 피해",
+     "format": "{0:0.#%}",
+     "value": 2500
+    }
+   }
+  },
+  "5": {
+   "hp_max": 752,
+   "attack": 1976,
+   "defence": 163,
+   "level_max": 50,
+   "level_min": 40,
+   "materials": {
+    "10": 250000,
+    "102030": 20
+   },
+   "extra": {
+    "20101": {
+     "prop": 20101,
+     "name": "치명타 확률",
+     "format": "{0:0.#%}",
+     "value": 4500
+    },
+    "21101": {
+     "prop": 21101,
+     "name": "치명타 피해",
+     "format": "{0:0.#%}",
+     "value": 2500
+    }
+   }
+  },
+  "6": {
+   "hp_max": 940,
+   "attack": 4941,
+   "defence": 203,
+   "level_max": 60,
+   "level_min": 50,
+   "materials": {},
+   "extra": {
+    "20101": {
+     "prop": 20101,
+     "name": "치명타 확률",
+     "format": "{0:0.#%}",
+     "value": 4500
+    },
+    "21101": {
+     "prop": 21101,
+     "name": "치명타 피해",
+     "format": "{0:0.#%}",
+     "value": 5000
+    }
+   }
+  }
+ },
+ "skill": {
+  "a": {
+   "level": {
+    "1": {
+     "name": "빈틈없는 대청소",
+     "desc": "<color=#FFFFFF>[액티브 스킬]</color>\n스킬 시전 시 적을 향해 돌진한다. 타깃에게 명중하면 폭발을 일으켜 범위 내 적에게 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율",
+      "재사용 대기시간"
+     ],
+     "param": "{Skill:5402501, Prop:1001}|{Skill:5402501, Prop:1002}|24초"
+    },
+    "2": {
+     "name": "빈틈없는 대청소",
+     "desc": "<color=#FFFFFF>[액티브 스킬]</color>\n스킬 시전 시 적을 향해 돌진한다. 타깃에게 명중하면 폭발을 일으켜 범위 내 적에게 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율",
+      "재사용 대기시간"
+     ],
+     "param": "{Skill:5402501, Prop:1001}|{Skill:5402501, Prop:1002}|24초"
+    },
+    "3": {
+     "name": "빈틈없는 대청소",
+     "desc": "<color=#FFFFFF>[액티브 스킬]</color>\n스킬 시전 시 적을 향해 돌진한다. 타깃에게 명중하면 폭발을 일으켜 범위 내 적에게 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율",
+      "재사용 대기시간"
+     ],
+     "param": "{Skill:5402501, Prop:1001}|{Skill:5402501, Prop:1002}|24초"
+    },
+    "4": {
+     "name": "빈틈없는 대청소",
+     "desc": "<color=#FFFFFF>[액티브 스킬]</color>\n스킬 시전 시 적을 향해 돌진한다. 타깃에게 명중하면 폭발을 일으켜 범위 내 적에게 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율",
+      "재사용 대기시간"
+     ],
+     "param": "{Skill:5402501, Prop:1001}|{Skill:5402501, Prop:1002}|24초"
+    },
+    "5": {
+     "name": "빈틈없는 대청소",
+     "desc": "<color=#FFFFFF>[액티브 스킬]</color>\n스킬 시전 시 적을 향해 돌진한다. 타깃에게 명중하면 폭발을 일으켜 범위 내 적에게 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율",
+      "재사용 대기시간"
+     ],
+     "param": "{Skill:5402501, Prop:1001}|{Skill:5402501, Prop:1002}|24초"
+    },
+    "6": {
+     "name": "빈틈없는 대청소",
+     "desc": "<color=#FFFFFF>[액티브 스킬]</color>\n스킬 시전 시 적을 향해 돌진한다. 타깃에게 명중하면 폭발을 일으켜 범위 내 적에게 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율",
+      "재사용 대기시간"
+     ],
+     "param": "{Skill:5402501, Prop:1001}|{Skill:5402501, Prop:1002}|24초"
+    },
+    "7": {
+     "name": "빈틈없는 대청소",
+     "desc": "<color=#FFFFFF>[액티브 스킬]</color>\n스킬 시전 시 적을 향해 돌진한다. 타깃에게 명중하면 폭발을 일으켜 범위 내 적에게 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율",
+      "재사용 대기시간"
+     ],
+     "param": "{Skill:5402501, Prop:1001}|{Skill:5402501, Prop:1002}|24초"
+    },
+    "8": {
+     "name": "빈틈없는 대청소",
+     "desc": "<color=#FFFFFF>[액티브 스킬]</color>\n스킬 시전 시 적을 향해 돌진한다. 타깃에게 명중하면 폭발을 일으켜 범위 내 적에게 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율",
+      "재사용 대기시간"
+     ],
+     "param": "{Skill:5402501, Prop:1001}|{Skill:5402501, Prop:1002}|24초"
+    },
+    "9": {
+     "name": "빈틈없는 대청소",
+     "desc": "<color=#FFFFFF>[액티브 스킬]</color>\n스킬 시전 시 적을 향해 돌진한다. 타깃에게 명중하면 폭발을 일으켜 범위 내 적에게 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율",
+      "재사용 대기시간"
+     ],
+     "param": "{Skill:5402501, Prop:1001}|{Skill:5402501, Prop:1002}|24초"
+    },
+    "10": {
+     "name": "빈틈없는 대청소",
+     "desc": "<color=#FFFFFF>[액티브 스킬]</color>\n스킬 시전 시 적을 향해 돌진한다. 타깃에게 명중하면 폭발을 일으켜 범위 내 적에게 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율",
+      "재사용 대기시간"
+     ],
+     "param": "{Skill:5402501, Prop:1001}|{Skill:5402501, Prop:1002}|24초"
+    }
+   }
+  },
+  "b": {
+   "level": {
+    "1": {
+     "name": "대분석가",
+     "desc": "<color=#FFFFFF>[추가 능력]</color>\n파티에 <color=#FFFFFF>[카프카]</color> 혹은 <color=#FFFFFF>[로빈]</color> 존재 시 발동: 「폼폼」이 파티의 <color=#FFFFFF>[카프카]</color>와 <color=#FFFFFF>[로빈]</color>에게 <color=#FFFFFF>[Bangboo의 힘]</color> 상태를 부여하며, <color=#FFFFFF>[Bangboo의 힘]</color> 상태에서 캐릭터가 주는 모든 피해가 1% 증가한다(해당 피해 보너스 효과는 독립적으로 계산된다). <color=#FFFFFF>[액티브 스킬]</color>로 주는 속성 이상 축적치가 40% 증가한다.",
+     "property": [
+      "[Bangboo의 힘] 상태 피해 증가",
+      "속성 이상 축적치 증가"
+     ],
+     "param": "1%|40%"
+    },
+    "2": {
+     "name": "대분석가",
+     "desc": "<color=#FFFFFF>[추가 능력]</color>\n파티에 <color=#FFFFFF>[카프카]</color> 혹은 <color=#FFFFFF>[로빈]</color> 존재 시 발동: 「폼폼」이 파티의 <color=#FFFFFF>[카프카]</color>와 <color=#FFFFFF>[로빈]</color>에게 <color=#FFFFFF>[Bangboo의 힘]</color> 상태를 부여하며, <color=#FFFFFF>[Bangboo의 힘]</color> 상태에서 캐릭터가 주는 모든 피해가 1.2% 증가한다(해당 피해 보너스 효과는 독립적으로 계산된다). <color=#FFFFFF>[액티브 스킬]</color>로 주는 속성 이상 축적치가 50% 증가한다.",
+     "property": [
+      "[Bangboo의 힘] 상태 피해 증가",
+      "속성 이상 축적치 증가"
+     ],
+     "param": "1.2%|50%"
+    },
+    "3": {
+     "name": "대분석가",
+     "desc": "<color=#FFFFFF>[추가 능력]</color>\n파티에 <color=#FFFFFF>[카프카]</color> 혹은 <color=#FFFFFF>[로빈]</color> 존재 시 발동: 「폼폼」이 파티의 <color=#FFFFFF>[카프카]</color>와 <color=#FFFFFF>[로빈]</color>에게 <color=#FFFFFF>[Bangboo의 힘]</color> 상태를 부여하며, <color=#FFFFFF>[Bangboo의 힘]</color> 상태에서 캐릭터가 주는 모든 피해가 1.4% 증가한다(해당 피해 보너스 효과는 독립적으로 계산된다). <color=#FFFFFF>[액티브 스킬]</color>로 주는 속성 이상 축적치가 60% 증가한다.",
+     "property": [
+      "[Bangboo의 힘] 상태 피해 증가",
+      "속성 이상 축적치 증가"
+     ],
+     "param": "1.4%|60%"
+    },
+    "4": {
+     "name": "대분석가",
+     "desc": "<color=#FFFFFF>[추가 능력]</color>\n파티에 <color=#FFFFFF>[카프카]</color> 혹은 <color=#FFFFFF>[로빈]</color> 존재 시 발동: 「폼폼」이 파티의 <color=#FFFFFF>[카프카]</color>와 <color=#FFFFFF>[로빈]</color>에게 <color=#FFFFFF>[Bangboo의 힘]</color> 상태를 부여하며, <color=#FFFFFF>[Bangboo의 힘]</color> 상태에서 캐릭터가 주는 모든 피해가 1.6% 증가한다(해당 피해 보너스 효과는 독립적으로 계산된다). <color=#FFFFFF>[액티브 스킬]</color>로 주는 속성 이상 축적치가 70% 증가한다.",
+     "property": [
+      "[Bangboo의 힘] 상태 피해 증가",
+      "속성 이상 축적치 증가"
+     ],
+     "param": "1.6%|70%"
+    },
+    "5": {
+     "name": "대분석가",
+     "desc": "<color=#FFFFFF>[추가 능력]</color>\n파티에 <color=#FFFFFF>[카프카]</color> 혹은 <color=#FFFFFF>[로빈]</color> 존재 시 발동: 「폼폼」이 파티의 <color=#FFFFFF>[카프카]</color>와 <color=#FFFFFF>[로빈]</color>에게 <color=#FFFFFF>[Bangboo의 힘]</color> 상태를 부여하며, <color=#FFFFFF>[Bangboo의 힘]</color> 상태에서 캐릭터가 주는 모든 피해가 2% 증가한다(해당 피해 보너스 효과는 독립적으로 계산된다). <color=#FFFFFF>[액티브 스킬]</color>로 주는 속성 이상 축적치가 80% 증가한다.",
+     "property": [
+      "[Bangboo의 힘] 상태 피해 증가",
+      "속성 이상 축적치 증가"
+     ],
+     "param": "2%|80%"
+    }
+   }
+  },
+  "c": {
+   "level": {
+    "1": {
+     "name": "먼지 제거 연타",
+     "desc": "<color=#FFFFFF>[「Bangboo」 콤보 스킬]</color>\n스킬 시전 시 빗자루로 적을 연속으로 때려 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율"
+     ],
+     "param": "{Skill:5402502, Prop:1001}|{Skill:5402502, Prop:1002}"
+    },
+    "2": {
+     "name": "먼지 제거 연타",
+     "desc": "<color=#FFFFFF>[「Bangboo」 콤보 스킬]</color>\n스킬 시전 시 빗자루로 적을 연속으로 때려 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율"
+     ],
+     "param": "{Skill:5402502, Prop:1001}|{Skill:5402502, Prop:1002}"
+    },
+    "3": {
+     "name": "먼지 제거 연타",
+     "desc": "<color=#FFFFFF>[「Bangboo」 콤보 스킬]</color>\n스킬 시전 시 빗자루로 적을 연속으로 때려 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율"
+     ],
+     "param": "{Skill:5402502, Prop:1001}|{Skill:5402502, Prop:1002}"
+    },
+    "4": {
+     "name": "먼지 제거 연타",
+     "desc": "<color=#FFFFFF>[「Bangboo」 콤보 스킬]</color>\n스킬 시전 시 빗자루로 적을 연속으로 때려 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율"
+     ],
+     "param": "{Skill:5402502, Prop:1001}|{Skill:5402502, Prop:1002}"
+    },
+    "5": {
+     "name": "먼지 제거 연타",
+     "desc": "<color=#FFFFFF>[「Bangboo」 콤보 스킬]</color>\n스킬 시전 시 빗자루로 적을 연속으로 때려 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율"
+     ],
+     "param": "{Skill:5402502, Prop:1001}|{Skill:5402502, Prop:1002}"
+    },
+    "6": {
+     "name": "먼지 제거 연타",
+     "desc": "<color=#FFFFFF>[「Bangboo」 콤보 스킬]</color>\n스킬 시전 시 빗자루로 적을 연속으로 때려 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율"
+     ],
+     "param": "{Skill:5402502, Prop:1001}|{Skill:5402502, Prop:1002}"
+    },
+    "7": {
+     "name": "먼지 제거 연타",
+     "desc": "<color=#FFFFFF>[「Bangboo」 콤보 스킬]</color>\n스킬 시전 시 빗자루로 적을 연속으로 때려 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율"
+     ],
+     "param": "{Skill:5402502, Prop:1001}|{Skill:5402502, Prop:1002}"
+    },
+    "8": {
+     "name": "먼지 제거 연타",
+     "desc": "<color=#FFFFFF>[「Bangboo」 콤보 스킬]</color>\n스킬 시전 시 빗자루로 적을 연속으로 때려 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율"
+     ],
+     "param": "{Skill:5402502, Prop:1001}|{Skill:5402502, Prop:1002}"
+    },
+    "9": {
+     "name": "먼지 제거 연타",
+     "desc": "<color=#FFFFFF>[「Bangboo」 콤보 스킬]</color>\n스킬 시전 시 빗자루로 적을 연속으로 때려 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율"
+     ],
+     "param": "{Skill:5402502, Prop:1001}|{Skill:5402502, Prop:1002}"
+    },
+    "10": {
+     "name": "먼지 제거 연타",
+     "desc": "<color=#FFFFFF>[「Bangboo」 콤보 스킬]</color>\n스킬 시전 시 빗자루로 적을 연속으로 때려 <color=#F0D12B>물리 피해</color>를 주고, <color=#F0D12B>물리 속성 이상 축적치</color>를 누적한다.",
+     "property": [
+      "피해 배율",
+      "그로기 배율"
+     ],
+     "param": "{Skill:5402502, Prop:1001}|{Skill:5402502, Prop:1002}"
+    }
+   }
+  }
+ },
+ "skill_prop": {
+  "5402501": {
+   "1001": {
+    "main": 48000,
+    "growth": 4800,
+    "format": "%"
+   },
+   "1002": {
+    "main": 28100,
+    "growth": 2810,
+    "format": "%"
+   },
+   "element_accumulation_value": 36000
+  },
+  "5402502": {
+   "1001": {
+    "main": 88700,
+    "growth": 8870,
+    "format": "%"
+   },
+   "1002": {
+    "main": 12700,
+    "growth": 1270,
+    "format": "%"
+   },
+   "element_accumulation_value": 38000
+  }
+ }
+}

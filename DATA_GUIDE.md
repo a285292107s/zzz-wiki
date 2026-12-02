@@ -67,10 +67,11 @@
   前端 `Tags` 展示属性时优先特殊名，无则退回当前语言的基础属性标签（四语取源站官方译名，站内只对中文保留
   「火/冰/电/风」短式）。
 - **阵营细分**：源 `camp` 是粗粒度阵营，构建期按 `src/data/camp-supplement.json` 把已知角色细分到下属组织
-  （15 角色 → 7 子阵营，码 18 起），由 `domains.ts` 的 `applyCampSupplement()` 注入。只覆写名录 `camp`/`camp_name`，
+  （15 角色 → 7 子阵营，码 **101** 起），由 `domains.ts` 的 `applyCampSupplement()` 注入。只覆写名录 `camp`/`camp_name`，
   详情 `camp` 保持源数据；上游原生提供细分后删对应条目即回归。**只对中文生效**：该表是中文策展，源站对细分阵营
   没有四语名——套到非中文会得到「英文条目混中文阵营名」，只借数字码再配粗粒度名又会让多个细分码同名（筛选下拉
-  重复），故非中文走源站粗粒度阵营。
+  重复），故非中文走源站粗粒度阵营。**细分码必须避开源站码段（1–100）**：3.4 源站原生引入 `18 未明界域`，
+  旧方案「从 18 起」会与之撞码——两批角色落到同一 `camp`，筛选被合并、徽标按码张冠李戴，且不会报错。
 - **名词表**：`{lang}/noun.json` 全量下沉为 `live/{lang}/noun.json`；术语名规整为带括号风格（如 `[虚曜]`）注入
   该语言名录/详情；desc 经 `resolveTerms` 解析（`<Term:N>` 保留 ID 外壳，前端渲染为术语锚点）。**逐语言解析**：
   中文术语名不得出现在英文正文里。
@@ -98,7 +99,7 @@ public/data/
   `useFeaturedAgents` 按**当天日期**确定性取 4 张（同日恒定、跨日换批，当天生日者排最前）。生日由详情
   `partner_info.birthday` 在构建期派生到 `src/data/featured-birthdays.json`；特殊形态缺生日按
   `src/data/birthday-supplement.json` 继承本体（如 星徽·比利 → 比利）。取景、画幅与档位见 IMG_GUIDE。
-- 名录/详情数量随版本增长，**核对时直接数文件**；2026-10 实测值见 §8。
+- 名录/详情数量随版本增长，**核对时直接数文件**；2026-12 实测值见 §8。
 
 ### 名录字段
 
@@ -131,8 +132,8 @@ public/data/
   （PFN=1），走 `special_element_type`。
 - **职业**：`1强攻 2击破 3异常 4支援 5防护 6命破 7锋御（Armorer）`
 - **阵营**：`1狡兔屋 2维多利亚家政 3白祇重工 4卡吕冬之子 5新艾利都防卫军 6对空洞特别行动部第六课 7新艾利都治安局
-  8天琴座 9反舌鸟 10云岿山 11怪啖屋 12坎卜斯黑枝 13妄想天使 14未使用 15法厄同 16罗斯凯利法 17达识结社`；
-  防卫军/治安局/罗斯凯利法在名录中细分为 18–24（§2），父级码保留作未来新角色兜底。
+  8天琴座 9反舌鸟 10云岿山 11怪啖屋 12坎卜斯黑枝 13妄想天使 14未使用 15法厄同 16罗斯凯利法 17达识结社
+  18未明界域`；防卫军/治安局/罗斯凯利法在名录中细分为 101–107（§2），父级码保留作未细分角色兜底。
 - **稀有度**：角色/邦布 `3=A 4=S`；音擎 `2=B 3=A 4=S`。
 - **攻击类型**：`101斩 102击 103刺`
 
@@ -191,11 +192,11 @@ nanoka 命名 = 游戏资源路径的**裸文件名** + `.webp`：
   故在 `import-assets.mjs` 的 `SOURCE_OVERRIDES.filter` 里逐条写死，不靠裸名猜。
 - 例：`IconPhysical ← IconBuff_Chaos`、`IconIce ← IconRamenType/IconIce`、`IconLumen ← IconBuff_Lumiflux`、
   职业 7 枚 ← `Role/IconClass/Packer/`、稀有度 3 枚 ← `IconRoleRarity/Packer/IconRole{S|A|B}Small`、
-  特殊属性 3 枚 ← `IconGeneralBuff/Packer/Icon{Frost|AuricInk|HonedEdge}`（仅角色带 `special_element_type` 时启用，
-  现覆盖 烈霜/玄墨/凛刃）。
+  特殊属性 4 枚 ← `IconGeneralBuff/Packer/Icon{Frost|AuricInk|HonedEdge|GenesisFlare}`（仅角色带
+  `special_element_type` 时启用，现覆盖 烈霜/玄墨/凛刃/燎源）。
 - 资产清单单一事实源 `src/data/filter-assets.json`（构建期 `icon-inventory.mjs` 读同一份下载/导入）。当前属性 7/7、
-  职业 7/7、稀有度 3/3、特殊属性 3/3、阵营 22 个码有图；16 号（罗斯凯利法父级）无图，名录已细分到 22–24。
-  无专用图的码返回 `null`，前端用文字/SVG 占位。
+  职业 7/7、稀有度 3/3、特殊属性 4/4、阵营 22 个码有图；16 号（罗斯凯利法父级）与 18 号（未明界域）无图
+  （源站与解包都没有这份美术），名录细分码为 101–107。无专用图的码返回 `null`，前端用文字/SVG 占位。
 - 其中一部分是**纯本地资产**（源站无此文件，`download:icons` 补不到、远程审计按「本地已兜住」降级告警）：
   `IconLumen`、`IconArmorer`、`IconRole{S|A|B}Small`、`Icon{Frost|AuricInk|HonedEdge}` 与 8 个阵营徽标
   （法厄同/达识结社/白银小队/刑侦特勤组/都市秩序部/外务筹策局/空域巡戍局/弗林特工坊）。清空 `img/` 或换机器后
@@ -205,7 +206,7 @@ nanoka 命名 = 游戏资源路径的**裸文件名** + `.webp`：
 
 ### 5.4 hero 头图
 
-- `public/data/img/hero/Mindscape_{id}_2.webp`（2026-10 实测 63 张：62 角色 + 1551 双形态多一张；宽 1326–2580、
+- `public/data/img/hero/Mindscape_{id}_2.webp`（2026-12 实测 66 张：65 角色 + 1551 双形态多一张；宽 1326–2580、
   高 834–1080）。同时供详情页 `AgentHead` 与首页「今日角色」。
 - 前端本地优先 → nanoka CDN → `--bg-0` 底色；下载脚本遇缺仅告警，两级皆缺也不破版。
 - **双形态**：1551 佩洛伊斯源站无裸名，按性别后缀分 `Mindscape_1551_Female_2` / `_Male_2`。单一事实源
@@ -221,7 +222,8 @@ nanoka 命名 = 游戏资源路径的**裸文件名** + `.webp`：
 
 - `AvatarSpecialAwakenBg_{image}` → `public/data/img/awaken/`，q88、最长边 ≤1600；当前 11 张共 1.18MB
   （1596–2112×1080）。文件名后缀取自详情 `potential_detail[*].image`（如 `Nekomiya`），与解包同名，不手写映射；
-  只有持有 `potential_detail` 的角色才有这张图——潜能影像是给老角色补强的系统，多数角色尚未实装。
+  只有持有 `potential_detail` 的角色才有这张图——潜能影像是给老角色补强的系统，多数角色尚未实装
+  （3.4 起 13 个角色持有该字段，薇薇安 `Vivian` 与橘福福 `Jufufu` 两张待解包导入）。
 - 该类**只能从解包导入**（nanoka 没有这个资产族）：清单条目带 `dumpOnly`，下载器不进队、远程审计不探测
   （否则每张都会记成「源站缺口」噪音）。本地缺失按**可容忍缺口**告警（新角色先有数据、解包资料后到时不该阻断
   部署），补跑 `import-assets.mjs --only awaken` 即可。
@@ -242,8 +244,9 @@ nanoka 命名 = 游戏资源路径的**裸文件名** + `.webp`：
 - **只能从解包导入**（nanoka 对 `_GachaEF` 一族 404），且是必须项：清单 `src/data/weapon-art.json` 是一串
   `code_name`，前端 `src/data/weaponArt.ts` 与 `icon-inventory.mjs` 共读。换素材 = 导一张 + 登记一行，缺一不可
   （只有文件没登记 → 页面静默用回图标；只有登记没文件 → `verify:icons --local` 失败）。
-- 覆盖 S 级 **42/49**。缺的 7 把不是漏导：`1021/1041/1101/1141/1181/1211` 解包只有图标与立绘，公共池
-  `Weapon_S_Common_04` 本来就没有抽卡大图。清单外回落名录图标，**不做 404 探测**。
+- 覆盖 S 级 **42/52**。缺的 10 把不是漏导：`14102/14104/14110/14114/14118/14121/14155` 解包只有图标与立绘，
+  公共池 `Weapon_S_Common_04` 本来就没有抽卡大图；3.4 新增的 `14160/14165/14166` 同理，等解包导入。
+  清单外回落名录图标，**不做 404 探测**。
 - 单独占 `weapon-art/` 而不并进 `weapon/`：后者会被 `icon-thumbs.mjs` 全量派生 38×38 小图，产品大图用不上、
   还会留下死文件。
 - 列表档 `weapon-art/card/{同名}.webp`（≤800px / q72）由 `product-art-cards.mjs` 生成，`sync` 调用（单一写入者）：
@@ -266,7 +269,8 @@ nanoka 命名 = 游戏资源路径的**裸文件名** + `.webp`：
 - 解包 `BangbooGarageRole{NN}_GaChaEF.png` → `public/data/img/bangboo-art/{icon}_GaChaEF.webp`，q85。清单
   `src/data/bangboo-art.json` 存名录 `icon` 基名，前端 `src/data/bangbooArt.ts` 与 `icon-inventory.mjs` 共读，
   同样是 `dumpOnly` 必须项、只从解包导入。
-- 覆盖恰好 S 级 **21/21**；A 级 21 把没有这一族素材（GaChaEF 只画抽卡产出的 S 级邦布），故名录卡必然两种态并存
+- 覆盖 S 级 **21/22**（3.4 新增 `54024 梦游布` 待解包导入）；A 级 22 把没有这一族素材（GaChaEF 只画抽卡产出的
+  S 级邦布），故名录卡必然两种态并存
   （有图 5:4，无图回落到同一个盒子里的图标）。列表档与音擎共用生成器，前端候选链 `bangbooArtCardSources`。
 
 ### 5.7 驱动盘套装动画
@@ -277,7 +281,7 @@ nanoka 命名 = 游戏资源路径的**裸文件名** + `.webp`：
 - **不直连**（单条可达 7.7MB，且运行时零外部请求）：`pnpm run download:disc-gifs`（`scripts/build/disc-gifs.mjs`）
   把原片缓存到 `.cache/disc-gifs/`，重编码为 `public/data/img/disc-gif/{Id}.webp`（**先保帧率**：目标 20fps / q58，
   超 1600KB 按 20fps/q50 → 15 → 12 → 10 → 8fps 逐档降，最长边 420）与 `poster/{Id}.webp`（取梯度最高帧、q80；
-  个别套用 `POSTER_FRAME_OVERRIDES`）。当前 30 套动画约 34.6MB。
+  个别套用 `POSTER_FRAME_OVERRIDES`）。当前 30 套动画约 34.6MB（驱动盘共 32 套，3.4 新增 `34300/34400` 未登记）。
 - **动画必须逐帧关键帧**，不能交给 libwebp 做帧间预测：慢速旋转攒到 200 帧后，平坦区（如白色内页）会漂成 8×8
   马赛克；这不是质量档不够（q90 照样复现）。故 `animated-webp.mjs` 逐帧编 still、自封装 RIFF/ANMF，体积与帧间版
   几乎相同。该模块另提供 `sampleFrames`（按目标 fps 在源时间轴均匀取帧，不是整除数跳帧）与 `downscale`，
@@ -297,7 +301,8 @@ nanoka 命名 = 游戏资源路径的**裸文件名** + `.webp`：
 - `pnpm run download:wengine-gifs`（`scripts/build/wengine-gifs.mjs`，`--jobs=N` 并发）缓存到 `.cache/wengine-gifs/`，重编码为
   `public/data/img/wengine-gif/{Id}.webp`（目标 = 源帧率，超 1900KB 按 30 → 20 → 15 → 12 → 10 → 8 → 6fps 逐档降、
   q55，末两档 q50；最长边 **440**，在 280 CSS px 头图盒上仍是 DPR2 的 0.79×）与 `poster/{Id}.webp`。
-  当前 102 台动画约 151.5MB。本地 103 台音擎里 `14163 禁罪囚笼` 在绳网情报站尚无词条、未登记。
+  当前 102 台动画约 151.5MB。本地 106 台音擎里 `14163 禁罪囚笼` 在绳网情报站尚无词条，3.4 新增的
+  `14160/14165/14166` 亦未登记。
 - 编码器与驱动盘共用 `animated-webp.mjs`（逐帧关键帧）。一次性本地导入，不挂构建链；新增音擎 = 加一条 JSON →
   跑命令 → 提交产物与 `scripts/build/wengine-gifs-import.json`；未登记静默回落产品图/图标。
 - 头图优先级 **动画 > 解包产品图 > 图标**；动画与图标是 1:1、产品图 5:4，有动画时右栏不再放宽。播放/暂停与
@@ -308,9 +313,9 @@ nanoka 命名 = 游戏资源路径的**裸文件名** + `.webp`：
 
 - 描述里的 `<IconMap:Icon_XXX>` 由 `src/utils/rich.ts` 的 `richDesc()` 渲染为 `<img>`，候选 URL 由
   `src/data/icons.ts` 的 `skillAssetSources()` 生成：本地 → nanoka CDN → 文字占位。
-- 两端皆缺的资产清单在 `src/data/known-missing-assets.json`（当前 1 条：`Icon_SpecialReady_Ep`，影响克拉蕾技能描述
-  3 处），前端与 `verify-icons.mjs` 共读：前端直接渲染文字键位（`.rich-keylabel`，如「EP」），不发请求、不留虚线
-  空洞；门禁记为「已记录缺口」而非失败，仍逐条打印。
+- 两端皆缺的资产清单在 `src/data/known-missing-assets.json`（当前 1 条：`Icon_SpecialReady_Ep`，克拉蕾与挽昼的
+  技能描述均引用），前端与 `verify-icons.mjs` 共读：前端直接渲染文字键位（`.rich-keylabel`，如「EP」），不发请求、
+  不留虚线空洞；门禁记为「已记录缺口」而非失败，仍逐条打印。
   新增条目必须写明依据（实测时间、探测过的 URL 与状态码、本地是否存在）——这是记录事实，不是「缺失就忽略」的抽屉。
 
 ### 5.10 皮肤立绘
@@ -379,7 +384,7 @@ pnpm run verify:fonts:cjk     # CJK 分片完整性 + 字符集覆盖
 pnpm run build:ci             # 部署入口（完整链路以 package.json 为准）：资产门禁 → 数据 → 类型 → 构建 → sitemap/路由 HTML/预算/缓存头
 pnpm run sitemap              # 生成 dist/sitemap.xml；域名取 VITE_SITE_ORIGIN，部署环境缺该变量直接失败
 pnpm run route-html           # 逐路由静态 HTML（build:ci 内紧随 sitemap）
-pnpm run og:cards             # 62 张代理人社交卡 → public/og/agents/（需全局 playwright-cli，产物入库）
+pnpm run og:cards             # 每个代理人一张社交卡 → public/og/agents/（需全局 playwright-cli，产物入库）
 pnpm run verify:budget        # 体积预算 + sitemap origin 一致性 + 路由 HTML 数量
 pnpm run verify:vercel        # 缓存策略与安全响应头不变量
 pnpm run dev                  # http://localhost:5173
@@ -393,15 +398,15 @@ pnpm run preview              # 预演产物
 
 ## 8. 已知缺口与失效信号
 
-### 现状（2026-10 实测）
+### 现状（2026-12 实测）
 
 | 项 | 值 |
 |---|---|
 | live 版本 | 读 `public/data/manifest.json` 的 `zzz.live`（不写死） |
-| 名录 | 每语 62 角色 / 103 音擎 / 42 邦布 / 30 驱动盘；四语详情共 948 份 |
-| 产品图 | 音擎 42/49 个 S 级；邦布 21/21 个 S 级 |
-| 动画 | 驱动盘 30 套；音擎 102 台 |
-| 头图 | hero 63 张（含 1551 双形态） |
+| 名录 | 每语 65 角色 / 106 音擎 / 44 邦布 / 32 驱动盘；四语详情共 988 份 |
+| 产品图 | 音擎 42/52 个 S 级；邦布 21/22 个 S 级 |
+| 动画 | 驱动盘 30/32 套；音擎 102/106 台 |
+| 头图 | hero 66 张（含 1551 双形态） |
 
 - **名录不含主角 2011/2021**（与 hakushin 名录口径一致，前端零引用，不影响页面）。
 - **伊埃斯（55098）不入邦布名录展示**：它是绳匠专属的 H.D.D. 搭档，非可获取收藏型号（源站名录即空 icon/占位 desc

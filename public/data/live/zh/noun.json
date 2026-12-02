@@ -215,6 +215,18 @@
   "desc": "赛维里安每次极限闪避都能获得一层<color=#FFFFFF>[凭风]</color>效果，当赛维里安拥有<color=#FFFFFF>[凭风]</color>效果时，切换至赛维里安或赛维里安通过快速支援入场时会消耗此效果自动发动<color=#FFFFFF>[登场技]</color>。",
   "skill": "核心被动：风回无终"
  },
+ "1000044": {
+  "name": "[即兴宣奏]",
+  "title": "即兴宣奏",
+  "desc": "卡芙卡发动<color=#FFFFFF>[强化特殊技]</color>时获得<color=#FFFFFF>[即兴宣奏]</color>；\n<color=#FFFFFF>[即兴宣奏]</color>最多储存120点，达到90点时可长按 <IconMap:Icon_Normal> 消耗90点资源发动<color=#FFFFFF>[普通攻击：失序回响]</color>。",
+  "skill": "核心被动：终焉奏鸣"
+ },
+ "1000045": {
+  "name": "[狩猎序曲]",
+  "title": "狩猎序曲",
+  "desc": "发动<color=#FFFFFF>[特殊技：暮夜猎曲]</color>后，卡芙卡进入<color=#FFFFFF>[狩猎序曲]</color>。\n点按 <IconMap:Icon_Normal> 发动<color=#FFFFFF>[强化特殊技：暮夜猎曲·宣叙]</color>；\n点按 <IconMap:Icon_SpecialReady> 发动<color=#FFFFFF>[强化特殊技：暮夜猎曲·咏叹]</color>；\n点按 <IconMap:Icon_Evade> 退出姿态。",
+  "skill": "特殊技：暮夜猎曲·狂想"
+ },
  "1000046": {
   "name": "[燃烧攻击]",
   "title": "燃烧攻击",
@@ -238,6 +250,102 @@
   "title": "升变",
   "desc": "发动[强化特殊技：坠阳]会获得1点[升变]，菲欧妮最多拥有1点[升变]，拥有[升变]时，可以点按 <IconMap:Icon_Special> 发动<color=#FFFFFF>[强化特殊技：燎斩]</color>。",
   "skill": "强化特殊技：坠阳"
+ },
+ "1000050": {
+  "name": "[掣电]",
+  "title": "掣电",
+  "desc": "<color=#FFFFFF>[普通攻击]</color>第四段或<color=#FFFFFF>[强化特殊技：暮夜猎曲·宣叙]</color>的最后一击命中处于属性异常状态下的敌人，或处于属性异常状态下的敌人发动攻击时，触发<color=#FFFFFF>[掣电]</color>。\n<color=#FFFFFF>[掣电]</color>造成附加卡芙卡异常精通倍率的<color=#FFFFFF>[紊乱]</color>伤害，可向周围敌人弹射最多3次，伤害逐次衰减。",
+  "skill": "核心被动：终焉奏鸣"
+ },
+ "1000051": {
+  "name": "[幕后协奏]",
+  "title": "幕后协奏",
+  "desc": "主动发动[特殊技：万籁与我同歌]期间将其他角色换入前场或留场自动发动[特殊技：万籁与我同歌]时，知更鸟进入[幕后协奏]状态，持续80秒，重复触发刷新持续时间，同时为全队角色提供相当于自身最大初始生命值2%的[和鸣护盾]，持续15秒；\n当知更鸟处于[幕后协奏]状态时，无法通过[登场技：星耀时刻]、[连携技：强音重拍]、[反制支援：不息和鸣]和[连携招架]之外的方式主动换入，被换入时退出[幕后协奏]状态；\n[幕后协奏]状态期间全队角色获得<Term:1000054><color=#FFFFFF>[守护咏叹]</color></Term>效果，该效果在知更鸟结束[幕后协奏]状态后仍保留15秒。",
+  "skill": "特殊技：万籁与我同歌"
+ },
+ "1000052": {
+  "name": "[星耀值]",
+  "title": "星耀值",
+  "desc": "[幕后协奏]状态下，队伍中其他当前操作角色攻击命中敌人时，知更鸟将发动[追加攻击]并获得[星耀值]，[星耀值]最多可以拥有160点；\n当[星耀值]大于等于120点时，解锁普通换入，此时，若处于接战状态，知更鸟可以通过普通换入的方式发动[登场技：星耀时刻]，发动时消耗120点[星耀值]，并退出<Term:1000051><color=#FFFFFF>[幕后协奏]</color></Term>状态。",
+  "skill": "核心被动：复调共鸣"
+ },
+ "1000053": {
+  "name": "[重音节拍]",
+  "title": "重音节拍",
+  "desc": "发动[登场技：星耀时刻]、[终结技：星辰协奏曲]、[反制支援：不息和鸣]和[连携招架]时获得1点[重音节拍]，[重音节拍]最多持有1点；\n进入[幕后协奏]状态时，若拥有[重音节拍]，则消耗1点[重音节拍]使<Term:1000054><color=#FFFFFF>[守护咏叹]</color></Term>状态下提供的防御力提升效果及其上限额外提升25%。",
+  "skill": "核心被动：复调共鸣"
+ },
+ "1000054": {
+  "name": "[守护咏叹]",
+  "title": "守护咏叹",
+  "desc": "<Term:1000051><color=#FFFFFF>[幕后协奏]</color></Term>状态期间全队角色获得[守护咏叹]效果，该效果在知更鸟结束[幕后协奏]状态后仍保留15秒；\n[守护咏叹]状态期间防御力基于知更鸟最大初始生命值提升，当知更鸟的初始最大生命值达到26000点时，上述防御力提升效果达到最大值。",
+  "skill": "特殊技：万籁与我同歌"
+ },
+ "1000055": {
+  "name": "[激昂咏叹]",
+  "title": "激昂咏叹",
+  "desc": "全队角色每次获得<Term:1000056><color=#FFFFFF>[和鸣护盾]</color></Term>时进入[激昂咏叹]状态，造成的伤害提升，持续20秒，重复触发刷新持续时间。",
+  "skill": "核心被动：复调共鸣"
+ },
+ "1000056": {
+  "name": "[和鸣护盾]",
+  "title": "和鸣护盾",
+  "desc": "知更鸟发动部分招式时，会为全队角色提供基于知更鸟初始最大生命值不同数额的护盾[和鸣护盾]，持续15秒，角色重复获得[和鸣护盾]时可以累积盾量并延长[和鸣护盾]的持续时间，持续时间最多可延长至60秒，持有盾量最多不超过知更鸟初始最大生命值的12%，每名角色的[和鸣护盾]盾量和持续时间独立计算。",
+  "skill": "核心被动：复调共鸣"
+ },
+ "1000057": {
+  "name": "[愿火]",
+  "title": "愿火",
+  "desc": "全队代理人触发<Term:3000039><color=#FFFFFF>[毁伤]</color></Term>时，挽昼可获得<color=#FFFFFF>[愿火]</color>；持有<Term:3000038><color=#FFFFFF>[残痕]</color></Term>的敌人被击败时，挽昼根据目标持有的<color=#FFFFFF>[残痕]</color>层数回复<color=#FFFFFF>[愿火]</color>；\n<color=#FFFFFF>[愿火]</color>最多获得160点；<color=#FFFFFF>[愿火]</color>不少于120点，且未持有<Term:1000058><color=#FFFFFF>[链齿]</color></Term>、<Term:1000059><color=#FFFFFF>[旗令]</color></Term>、<Term:1000060><color=#FFFFFF>[愿核]</color></Term>时，可长按 <IconMap:Icon_Normal> 消耗120点<color=#FFFFFF>[愿火]</color>发动<color=#FFFFFF>[普通攻击：执旌·聚锋]</color>。",
+  "skill": "核心被动：梦现=源质重构"
+ },
+ "1000058": {
+  "name": "[链齿]",
+  "title": "链齿",
+  "desc": "挽昼发动<color=#FFFFFF>[普通攻击：执旌·聚锋]</color>后获得<color=#FFFFFF>[链齿]</color>；\n拥有<color=#FFFFFF>[链齿]</color>时，点按 <IconMap:Icon_SpecialReady_Sunbringer> 可消耗<color=#FFFFFF>[链齿]</color>发动<color=#FFFFFF>[强化特殊技：焚夜·长暗终焉]</color>。",
+  "skill": "强化特殊技：焚夜·长暗终焉"
+ },
+ "1000059": {
+  "name": "[旗令]",
+  "title": "旗令",
+  "desc": "挽昼发动<color=#FFFFFF>[普通攻击：执旌·聚锋]</color>后获得<color=#FFFFFF>[旗令]</color>；\n拥有<color=#FFFFFF>[旗令]</color>时，点按 <IconMap:Icon_SpecialReady_Sunbringer> 可消耗<color=#FFFFFF>[旗令]</color>发动<color=#FFFFFF>[强化特殊技：燃灯·永昼之炬]</color>；\n发动<color=#FFFFFF>[终结技：「此行，共赴前路」]</color>时，可消耗<color=#FFFFFF>[旗令]</color>转化为<Term:1000060><color=#FFFFFF>[愿核]</color></Term>。",
+  "skill": "强化特殊技：燃灯·永昼之炬"
+ },
+ "1000060": {
+  "name": "[愿核]",
+  "title": "愿核",
+  "desc": "挽昼发动<color=#FFFFFF>[终结技：「此行，共赴前路」]</color>时，可消耗<Term:1000059><color=#FFFFFF>[旗令]</color></Term>转化为<color=#FFFFFF>[愿核]</color>；\n拥有<color=#FFFFFF>[愿核]</color>时，点按 <IconMap:Icon_Ult_Sunbringer> 可发动<color=#FFFFFF>[终结技：「此愿，重塑万象」]</color>；\n<color=#FFFFFF>[愿核]</color>与[喧响值]同时足够时，优先释放该招式。",
+  "skill": "终结技：「此愿，重塑万象」"
+ },
+ "1000061": {
+  "name": "[烬痕]",
+  "title": "烬痕",
+  "desc": "挽昼的部分招式和全队代理人造成的<Term:3000039><color=#FFFFFF>[毁伤]</color></Term>伤害可使敌人积攒<color=#FFFFFF>[烬痕]</color>；\n消除<color=#FFFFFF>[烬痕]</color>可触发<Term:1000062><color=#FFFFFF>[烬灭]</color></Term>，直接扣除等量生命值；\n挽昼攻击命中普通或精英敌人时，或发动<color=#FFFFFF>[强化特殊技]</color>、<color=#FFFFFF>[连携技]</color>的重击命中首领级敌人时，若目标持有的<color=#FFFFFF>[烬痕]</color>已覆盖其全部剩余生命值，则直接击溃目标。",
+  "skill": "核心被动：梦现=源质重构"
+ },
+ "1000062": {
+  "name": "[烬灭]",
+  "title": "烬灭",
+  "desc": "艾尔妲发动<color=#FFFFFF>[强化特殊技：燃灯·永昼之炬]</color>、<color=#FFFFFF>[终结技：「此愿，重塑万象」]</color>的终结一击命中敌人时，可消除目标持有的所有<Term:1000061><color=#FFFFFF>[烬痕]</color></Term>并触发1次<color=#FFFFFF>[烬灭]</color>，直接扣除等量生命值。",
+  "skill": "核心被动：梦现=源质重构"
+ },
+ "1000063": {
+  "name": "[极昼]",
+  "title": "极昼",
+  "desc": "进入接战状态时，挽昼获得<color=#FFFFFF>[极昼]</color>效果，暴击率提升，造成伤害时无视目标部分防御力；\n挽昼发动任意<color=#FFFFFF>[强化特殊技]</color>或<color=#FFFFFF>[普通攻击：执旌·聚锋]</color>时重新获得<color=#FFFFFF>[极昼]</color>；\n主控德蕾琪娜或队伍中其他角色成为操作中代理人时，<color=#FFFFFF>[极昼]</color>持续时间不会减少。",
+  "skill": "核心被动：梦现=源质重构"
+ },
+ "1000064": {
+  "name": "[众愿一心]",
+  "title": "众愿一心",
+  "desc": "挽昼触发<color=#FFFFFF>[额外能力：领袖之证]</color>时，全队<color=#FFFFFF>[锋御]</color>代理人进入<color=#FFFFFF>[众愿一心]</color>状态；\n<color=#FFFFFF>[众愿一心]</color>状态下，<Term:3000015><color=#FFFFFF>锐暴伤害</color></Term>提升，重复进入时刷新持续时间。",
+  "skill": "额外能力：领袖之证"
+ },
+ "1000065": {
+  "name": "[整备]",
+  "title": "整备",
+  "desc": "挽昼发动<color=#FFFFFF>[终结技：「此行，共赴前路」]</color>命中处于失衡状态下的敌人时，若此时未持有<Term:1000059><color=#FFFFFF>[旗令]</color></Term>，将获得<color=#FFFFFF>[整备]</color>效果；\n挽昼拥有<color=#FFFFFF>[整备]</color>效果时，下一次获得<color=#FFFFFF>[旗令]</color>时消耗<color=#FFFFFF>[整备]</color>效果，将<color=#FFFFFF>[旗令]</color>转化为<Term:1000060><color=#FFFFFF>[愿核]</color></Term>，该效果不可叠加。",
+  "skill": "终结技：「此行，共赴前路」"
  },
  "2000001": {
   "name": "[侵蚀壁垒]",
@@ -513,6 +621,30 @@
   "name": "[锐能]",
   "title": "锐能",
   "desc": "<IconMap:Icon_AvatarClass_Armorer>锋御职业的专属能量。\n锋御职业代理人发动[强化特殊技]需要消耗[锐能]，发动[普通攻击]、[闪避反击]等招式命中敌人时，能够获得[锐能]；\n[锐能]能量槽显示在血量下方，[强化特殊技]所需的能量值会以红色游标的形式显示于能量槽上。",
+  "skill": ""
+ },
+ "3000041": {
+  "name": "[霜寒]",
+  "title": "霜寒",
+  "desc": "星见雅累积<color=#98EFF0>烈霜异常积蓄值</color>时，<color=#FFAF2C>具有独立的属性异常积蓄槽</color>，随之触发的<color=#98EFF0>[冻结]</color>、<color=#98EFF0>[碎冰]</color>和<color=#98EFF0>[霜寒]</color>效果，可以与包括<color=#98EFF0>冰属性异常效果</color>在内的其他属性异常效果互相结算<Term:3000003><color=#FFFFFF>[紊乱]</color></Term>。",
+  "skill": ""
+ },
+ "3000042": {
+  "name": "[玄墨值]",
+  "title": "玄墨值",
+  "desc": "仪玄的专属战斗资源。\n发动[终结技：符法千重]后，仪玄会获得<color=#FFAF2C>1点</color>[玄墨值]。拥有[玄墨值]时，仪玄可在[闪避：清霄同游]期间进入[轻身]状态，并发动[普通攻击：玄墨极阵]；发动[终结技：青溟云影]后，若[玄墨值]足够，也可快速衔接[普通攻击：玄墨极阵]。",
+  "skill": ""
+ },
+ "3000043": {
+  "name": "[剑仪]",
+  "title": "剑仪",
+  "desc": "爱丽丝的专属战斗资源。\n爱丽丝攻击命中敌人或通过属性异常积蓄触发<Term:3000006><color=#FFFFFF>[强击]</color></Term>时，可积累[剑仪]。拥有<color=#FFAF2C>至少1格</color>[剑仪]后，可长按<IconMap:Icon_Normal>发动[普通攻击：星芒圆舞曲]；持续<color=#FFAF2C>长按</color>蓄力会消耗[剑仪]，<color=#FFAF2C>最多消耗3格</color>，蓄力段数越高，最终斩击的效果越强。",
+  "skill": ""
+ },
+ "3000044": {
+  "name": "[极性强击]",
+  "title": "极性强击",
+  "desc": "特殊的<Term:3000006><color=#FFFFFF>[强击]</color></Term>效果。\n触发时无视属性积蓄进度造成一次原本<Term:3000006><color=#FFFFFF>[强击]</color></Term>效果<color=#FFAF2C>100%</color>的伤害，并可以与包括<color=#F0D12B>物理属性异常效果</color>在内的其他属性异常效果互相结算<Term:3000003><color=#FFFFFF>[紊乱]</color></Term>。",
   "skill": ""
  },
  "4000001": {
@@ -837,6 +969,36 @@
   "name": "燎原之火",
   "title": "燎原之火",
   "desc": "火球流需要通过频繁合成其他卡牌来获得这张「<Term:4000054><color=#FFFFFF>燎原之火</color></Term>」\n这张卡牌的1星版本效果为：每打出过1张「<Term:4000054><color=#FFFFFF>燎原之火</color></Term>」，本卡牌伤害+100%",
+  "skill": ""
+ },
+ "4000055": {
+  "name": "阵营",
+  "title": "阵营",
+  "desc": "代理人所属的组织或势力。编入符合要求的阵营的代理人，可激活对应的阵营羁绊。",
+  "skill": ""
+ },
+ "4000056": {
+  "name": "职业",
+  "title": "职业",
+  "desc": "代理人的战斗定位。编入符合要求的职业的代理人，可激活对应的羁绊。",
+  "skill": ""
+ },
+ "4000057": {
+  "name": "羁绊上阵人数",
+  "title": "羁绊上阵人数",
+  "desc": "羁绊效果需要上阵代理人的数量达标才能触发，两个队伍共享羁绊上阵人数",
+  "skill": ""
+ },
+ "4000058": {
+  "name": "特性",
+  "title": "特性",
+  "desc": "不同代理人的战斗方式有较大差异，可被总结归纳的一些战斗特征被称之为特性",
+  "skill": ""
+ },
+ "4000059": {
+  "name": "群英",
+  "title": "群英",
+  "desc": "新艾利都的代理人之间存在各式各样的社交关系，拥有共同经历或羁绊的代理人被称之为群英。",
   "skill": ""
  },
  "10000081": {

@@ -116,6 +116,7 @@ const SKILL_ASSET_ALIAS = {
   Icon_GeneralBuff_DungeonBuffEther: 'IconDungeonBuffEther',
   Icon_GeneralBuff_Wind: 'IconWind',
   Icon_GeneralBuff_Lumiflux: 'IconLumiflux',
+  Icon_GeneralBuff_GenesisFlare: 'IconGenesisFlare',
   Icon_AvatarClass_Attack: 'IconAttack',
   Icon_AvatarClass_Stun: 'IconStun',
   Icon_AvatarClass_Anomaly: 'IconAnomaly',
@@ -126,6 +127,11 @@ const SKILL_ASSET_ALIAS = {
   // 1551 佩洛伊斯「支援突击：重睹天目」的源站标记 Icon_Pyroisl 为占位/拼写名（CDN 无此文件），
   // 语义上即通用招架键 Icon_Switch（同招式另两个槽位 快速支援/招架支援 亦用之）→ 按此映射兜底
   Icon_Pyroisl: 'Icon_Switch',
+  // 1601 挽昼（3.4）引用了角色专属键位图 Icon_SpecialReady_Sunbringer / Icon_Ult_Sunbringer，
+  // 源站未发布（含 IconRoleSkillKeySpecialV3_01–20 / UltimeateV3 全族均 404）。二者语义就是
+  // 「强化特殊技就绪键」「终结技键」本身，故落到同语义的通用键位图，避免运行时多发 404 请求。
+  Icon_SpecialReady_Sunbringer: 'Icon_SpecialReady',
+  Icon_Ult_Sunbringer: 'Icon_UltimateReady',
 }
 
 /**

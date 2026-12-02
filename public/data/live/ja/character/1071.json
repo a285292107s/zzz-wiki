@@ -1431,6 +1431,11 @@
      "potential": []
     },
     {
+     "name": "カウンター支援：剛勇の覇道",
+     "desc": "自身または出場中のメンバーが一部の敵の「封殺スキル」を受ける直前に、 <IconMap:Icon_Switch> を押して発動：\n敵と「競り合い」状態に突入する。「競り合い」に成功すると、敵の「封殺スキル」を無効化し、<color=#F0D12B>物理属性ダメージ</color>を与える。\nスキル発動中、無敵効果を得る。\nスキル発動後に <IconMap:Icon_Normal> を押すと、<color=#FFFFFF>『支援突撃：支える剣』</color>を直接発動できる。",
+     "potential": []
+    },
+    {
      "name": "クイック支援：車線変更",
      "param": [
       {
@@ -1623,6 +1628,64 @@
          "rp_recovery": 0,
          "rp_recovery_growth": 0,
          "ether_purify": 18500
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "カウンター支援：剛勇の覇道",
+     "param": [
+      {
+       "name": "ダメージ倍率",
+       "desc": "{Skill:1071025, Prop:1001}",
+       "param": {
+        "1071025": {
+         "main": 92620,
+         "growth": 8420,
+         "format": "%",
+         "damage_percentage": 92620,
+         "damage_percentage_growth": 8420,
+         "stun_ratio": 72440,
+         "stun_ratio_growth": 3300,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2324850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 70523,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 37837
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "ブレイク倍率",
+       "desc": "{Skill:1071025, Prop:1002}",
+       "param": {
+        "1071025": {
+         "main": 72440,
+         "growth": 3300,
+         "format": "%",
+         "damage_percentage": 92620,
+         "damage_percentage_growth": 8420,
+         "stun_ratio": 72440,
+         "stun_ratio_growth": 3300,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2324850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 70523,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 37837
         }
        },
        "potential": []
@@ -1955,6 +2018,13 @@
    "desc": "<IconMap:Icon_Normal>（パリィ支援を発動した後に）",
    "element_type": 200,
    "hit_type": 102,
+   "potential": []
+  },
+  "1071015": {
+   "name": "カウンター支援：剛勇の覇道",
+   "desc": "<IconMap:Icon_Switch>（カウンター支援の発動条件を満たした時）",
+   "element_type": 0,
+   "hit_type": 0,
    "potential": []
   }
  },

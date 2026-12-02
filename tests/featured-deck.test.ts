@@ -5,6 +5,7 @@ import { mount } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
 import FeaturedDeck from '@/components/home/FeaturedDeck.vue'
 import type { FeaturedCard } from '@/composables/useFeaturedAgents'
+import { getHeroFraming } from '@/data/heroCalibration'
 
 /** 造 N 张卡（结构同 buildFeaturedCards 的输出，只留测试关心的字段）
  *  `birthdayIdx` 指定哪几张是「今天生日」（默认都不是），用于生日飘带用例；
@@ -123,6 +124,14 @@ describe('FeaturedDeck 结构与无障碍', () => {
       expect.stringContaining('--slot-index: 2'),
       expect.stringContaining('--slot-index: 3'),
     ])
+  })
+
+  it('每张卡广播目的地 hero 的 zoom（hero-flight 审计按它选采样卡）', async () => {
+    stubLayout()
+    const card = { ...cards(1)[0]!, id: 1601, to: '/agents/1601' }
+    const wrapper = mount(FeaturedDeck, { props: { cards: [card] }, global })
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('a').attributes('data-vt-hero-zoom')).toBe(String(getHeroFraming(1601)!.zoom))
   })
 
   it('slide 语义按 APG 补齐：role=group + aria-roledescription + 可访问名；链接名自带可见文本', async () => {

@@ -12,6 +12,7 @@ import { heroFileForForm } from '@/data/heroGenderVariants'
 import { heroDetailSources } from '@/data/heroImageSources'
 import { getCardFraming, getHeroFraming } from '@/data/heroCalibration'
 import type { Framing } from '@/domain/featuredPool'
+import { framingOriginX, framingTransform } from '@/utils/cameraRect'
 import { useHeroForm } from '@/composables/useHeroForm'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useLocale } from '@/composables/useLocale'
@@ -136,7 +137,7 @@ const heroSrcs = computed(() =>
 
 /** 取景校准（featured-pool.json calibrated 表，按画幅分开存）：
  *  · 桌面满栏横幅 → hero 画幅（2.8:1）：源图画幅与版式画幅对不上，各家裁切位置不同，
- *    只用 object-position 双轴平移把头部放进画面（hero 模式不缩放，见 IMG_GUIDE.md）。
+ *    按 pos / posY / zoom / originX / originY 把头部放进画面（与校准页同一套公式，见 IMG_GUIDE.md）。
  *  · 移动端 4:5 / 高定画幅 → 9:16 母版（getCardFraming）：与名录卡片同一套相对构图，
  *    水平脸对焦 + 放大消透明边；未校准回落居中。
  *  双形态角色（如 1551）按默认（女性）版校准，两形态共用同一套参数。 */
@@ -148,7 +149,9 @@ const heroWideStyle = computed<Record<string, string> | undefined>(() =>
     ? {
         '--hero-wide-pos': heroCal.value.pos,
         '--hero-wide-posY': heroCal.value.posY,
-        '--hero-wide-flip': heroCal.value.flipH ? '-1' : '1',
+        '--hero-wide-origin-x': `${framingOriginX(heroCal.value)}%`,
+        '--hero-wide-origin-y': `${heroCal.value.originY}%`,
+        '--hero-wide-transform': framingTransform(heroCal.value),
       }
     : undefined,
 )
@@ -159,6 +162,7 @@ const heroCalStyle = computed<Record<string, string> | undefined>(() => {
   if (c) {
     style['--hero-pos'] = c.pos
     style['--hero-zoom'] = String(c.zoom)
+    style['--hero-origin-x'] = `${framingOriginX(c)}%`
     style['--hero-originY'] = `${c.originY}%`
     style['--hero-flip'] = c.flipH ? '-1' : '1'
   }
@@ -274,11 +278,12 @@ const heroCalStyle = computed<Record<string, string> | undefined>(() => {
   height: 100%;
   display: block;
   object-fit: cover;
-  /* 桌面：hero 画幅（2.8:1）只做平移 —— 源图规格不一（1.58–2.99:1），
-     各家在横幅里该露哪一段不同，校准值是 object-position 双轴百分比（见 IMG_GUIDE.md）。
+  /* 桌面：hero 画幅（2.8:1）按 pos/posY/zoom/originX/originY 取景 —— 源图规格不一（1.58–2.99:1），
+     各家在横幅里该露哪一段不同；校准值与 /calibrate 成品预览同源（见 IMG_GUIDE.md）。
      未校准回落居中。 */
   object-position: var(--hero-wide-pos, 50%) var(--hero-wide-posY, 50%);
-  transform: scaleX(var(--hero-wide-flip, 1));
+  transform-origin: var(--hero-wide-origin-x, 50%) var(--hero-wide-origin-y, 50%);
+  transform: var(--hero-wide-transform, scale(1) scaleX(1));
 }
 
 /* ---------- 存档面：与主页同一向纵向曝光｜顶部透出场景，底部深掩埋保障可读 ----------
@@ -424,7 +429,7 @@ const heroCalStyle = computed<Record<string, string> | undefined>(() => {
      与 9:16 卡同一套相对构参数（见 IMG_GUIDE.md）；未校准（--hero-* 缺失）回落居中取景 */
   .hero-bg img {
     object-position: var(--hero-pos, center);
-    transform-origin: 50% var(--hero-originY, 50%);
+    transform-origin: var(--hero-origin-x, 50%) var(--hero-originY, 50%);
     transform: scale(var(--hero-zoom, 1)) scaleX(var(--hero-flip, 1));
   }
 

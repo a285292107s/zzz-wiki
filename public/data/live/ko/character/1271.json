@@ -1091,6 +1091,11 @@
      "potential": []
     },
     {
+     "name": "반격 지원: 우렁찬 폭동 진압",
+     "desc": "자신 혹은 출전 캐릭터가 일부 적의 제어 스킬 공격을 받기 직전에 <IconMap:Icon_Switch>을 짧게 탭하여 시전:\n몬스터와 힘겨루기 후 성공 시, 적의 제어 스킬을 무력화하고 <color=#2EB6FF>전기 속성 피해</color>를 준다.\n스킬을 시전하는 동안 무적 효과를 보유한다.\n스킬 시전 후 <IconMap:Icon_Normal>을 짧게 탭하면 <color=#FFFFFF>[지원 돌격: 치안 판결]</color>을 바로 시전할 수 있다.",
+     "potential": []
+    },
+    {
      "name": "빠른 지원: 무력 지원",
      "param": [
       {
@@ -1283,6 +1288,64 @@
          "rp_recovery": 0,
          "rp_recovery_growth": 0,
          "ether_purify": 22667
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "반격 지원: 우렁찬 폭동 진압",
+     "param": [
+      {
+       "name": "피해 배율",
+       "desc": "{Skill:1271020, Prop:1001}",
+       "param": {
+        "1271020": {
+         "main": 84200,
+         "growth": 7660,
+         "format": "%",
+         "damage_percentage": 84200,
+         "damage_percentage_growth": 7660,
+         "stun_ratio": 65860,
+         "stun_ratio_growth": 3000,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2324850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 70523,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 37837
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "그로기 배율",
+       "desc": "{Skill:1271020, Prop:1002}",
+       "param": {
+        "1271020": {
+         "main": 65860,
+         "growth": 3000,
+         "format": "%",
+         "damage_percentage": 84200,
+         "damage_percentage_growth": 7660,
+         "stun_ratio": 65860,
+         "stun_ratio_growth": 3000,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2324850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 70523,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 37837
         }
        },
        "potential": []
@@ -1594,6 +1657,13 @@
    "desc": "<IconMap:Icon_Normal>(패링 지원 시전 후)",
    "element_type": 203,
    "hit_type": 101,
+   "potential": []
+  },
+  "1271012": {
+   "name": "반격 지원: 우렁찬 폭동 진압",
+   "desc": "<IconMap:Icon_Switch>(반격 지원 발동 시)",
+   "element_type": 0,
+   "hit_type": 0,
    "potential": []
   }
  },

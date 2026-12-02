@@ -1,0 +1,2262 @@
+{
+ "id": 1651,
+ "icon": "IconRole1651",
+ "name": "カフカ",
+ "code_name": "Kafka",
+ "rarity": 4,
+ "weapon_type": {
+  "3": "Anomaly"
+ },
+ "element_type": {
+  "203": "Electric"
+ },
+ "hit_type": {
+  "101": "Slash"
+ },
+ "camp": {
+  "18": "未知なる境域"
+ },
+ "gender": 2,
+ "partner_info": {
+  "birthday": "",
+  "full_name": "カフカ",
+  "gender": "",
+  "icon_path": "UI/Sprite/A1DynamicLoad/IconRoleCircle/UnPacker/IconRoleCircle1651.png",
+  "inter_knot_icon": "Assets/NapResources/UI/Sprite/A1DynamicLoad/InterKnot/UnPacker/IconInterknotAvatar/IconInterKnotRole1651.png",
+  "impression_f": "ボンプたちって、カフカさんに会うとみんなぶるぶる震えだすんだよね…\nでもなぜか体はナデナデを欲して近寄っていくっていう…ふしぎ。",
+  "impression_m": "カフカさんの、底知れない魅力…\nそのひとつということにしておこう。",
+  "impressions": [],
+  "profile_desc": "カフカ。謎めいた「ハンター」にして、常に微笑を浮かべる麗しき殺し屋です。\n\n多種多様な武器を使いこなし、中でも刀剣、銃器の扱いに長け\n複数の敵を同時に相手取ることを得意とします。さらに彼女は、\n人の心を操る「言霊」と呼ばれる力を持つとされ、蜘蛛の巣のように獲物を絡めとるその指先から\n逃れられる者はほとんどいません。\n\n神秘的で底知れず、優雅にして冷酷。そうした言葉は、まるでカフカのために誂えられたかのようです。\nたとえ初対面であっても、人々は彼女が危険な存在であることに気付くことができます。\nしかし、それはカフカという存在の魅力をなんら損なうものではなく、どこへ行こうと、\n彼女はいとも容易くすべての視線を集めます——人心を弄んでいると評する者もいれば、\nそれこそが「ハンター」が獲物を網へ誘い込む手口なのだと考える者もいます。",
+  "role_icon": "IconRole/UnPacker/IconRole1651",
+  "stature": "",
+  "unlock_condition": [
+   "エージェント招集",
+   "メインストーリー シーズン3・第五章をクリアする",
+   "依頼「アンビーの当惑」を達成する"
+  ],
+  "trust_lv": {}
+ },
+ "stats": {
+  "armor": 0,
+  "armor_growth": 0,
+  "attack": 126,
+  "attack_growth": 75860,
+  "avatar_piece_id": 5651,
+  "break_stun": 86,
+  "crit": 500,
+  "crit_damage": 5000,
+  "crit_dmg_res": 0,
+  "crit_res": 0,
+  "defence": 49,
+  "defence_growth": 66882,
+  "element_abnormal_power": 112,
+  "element_mystery": 114,
+  "endurance": 0,
+  "hp_growth": 849779,
+  "hp_max": 626,
+  "pen_delta": 0,
+  "pen_rate": 0,
+  "rbl": 1,
+  "rbl_correction_factor": 10000,
+  "rbl_probability": 0,
+  "shield": 0,
+  "shield_growth": 0,
+  "sp_bar_point": 120,
+  "sp_recover": 120,
+  "stun": 0,
+  "tags": [
+   "Kafka",
+   "Cut",
+   "Electric",
+   "Female",
+   "Camp18",
+   "Size3",
+   "AidTypeParry",
+   "Kafka",
+   "EtherEyesSize3"
+  ],
+  "rp_max": 0,
+  "rp_recover": 0,
+  "ep_max": 0,
+  "ep_recover": 0,
+  "sharp_critical_damage": 0
+ },
+ "skill": {
+  "basic": {
+   "description": [
+    {
+     "name": "通常攻撃：<ruby><rt>さいな</rt>苛</ruby>み",
+     "desc": "<IconMap:Icon_Normal> を押して発動：\n前方に最大4段の攻撃を繰り出し、<color=#2EB6FF>電気属性ダメージ</color>を与える。\n4段目の最後の一撃が状態異常にある敵に命中した時、<Term:1000050>「紫電」</Term>が1回発動し、元の<color=#FFFFFF>「混沌」</color>効果1%分のダメージを与えると同時に、カフカの異常マスタリー<color=#2BAD00>{CAL:110+AvatarSkillLevel(0)*10,1,2}%</color>分のダメージを追加で与える。\n3段目・4段目の攻撃中、中断耐性レベルがアップする。",
+     "potential": []
+    },
+    {
+     "name": "通常攻撃：無秩序のエコー",
+     "desc": "<Term:1000044>「即興演奏」</Term>が90Pt以上の時、 <IconMap:Icon_Normal> を長押しして<color=#FFFFFF>「即興演奏」</color>を90Pt消費して発動：\n前方範囲内の敵に<color=#2EB6FF>電気属性ダメージ</color>を大量に与える。\n最後の一撃が<color=#2EB6FF>電気属性状態異常</color>にある敵に命中しても、状態異常効果は発生せず、<color=#2EB6FF>電気属性状態異常</color>の継続時間を3秒延長する。最大10秒まで延長可能。\nスキルの最後の一撃が状態異常にある敵に命中した時、特殊な<color=#FFFFFF>「混沌」</color>効果——<color=#FFFFFF>「極性混沌」</color>が発動し、元の<color=#FFFFFF>「混沌」</color>効果25%分のダメージを与えると同時に、カフカの異常マスタリー<color=#2BAD00>{CAL:14.2+AvatarSkillLevel(0)*1.15,100,2}%</color>分のダメージを追加で与える。<color=#FFFFFF>「極性混沌」</color>が発動する際、ターゲットの状態異常は打ち消されない。\nスキル発動中、無敵効果を得る。",
+     "potential": []
+    },
+    {
+     "name": "通常攻撃：<ruby><rt>さいな</rt>苛</ruby>み",
+     "param": [
+      {
+       "name": "1段ダメージ倍率",
+       "desc": "{Skill:1651001, Prop:1001}",
+       "param": {
+        "1651001": {
+         "main": 7010,
+         "growth": 640,
+         "format": "%",
+         "damage_percentage": 7010,
+         "damage_percentage_growth": 640,
+         "stun_ratio": 3860,
+         "stun_ratio_growth": 180,
+         "sp_recovery": 18010,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 117150,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 3946,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 3501
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "2段ダメージ倍率",
+       "desc": "{Skill:1651002, Prop:1001}",
+       "param": {
+        "1651002": {
+         "main": 8680,
+         "growth": 790,
+         "format": "%",
+         "damage_percentage": 8680,
+         "damage_percentage_growth": 790,
+         "stun_ratio": 5390,
+         "stun_ratio_growth": 250,
+         "sp_recovery": 15590,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 127050,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5283,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 4898
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "3段ダメージ倍率",
+       "desc": "{Skill:1651003, Prop:1001}",
+       "param": {
+        "1651003": {
+         "main": 15690,
+         "growth": 1430,
+         "format": "%",
+         "damage_percentage": 15690,
+         "damage_percentage_growth": 1430,
+         "stun_ratio": 9250,
+         "stun_ratio_growth": 430,
+         "sp_recovery": 33620,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 243925,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 9236,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 8403
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "4段ダメージ倍率",
+       "desc": "{Skill:1651004, Prop:1001}",
+       "param": {
+        "1651004": {
+         "main": 40830,
+         "growth": 3720,
+         "format": "%",
+         "damage_percentage": 40830,
+         "damage_percentage_growth": 3720,
+         "stun_ratio": 25150,
+         "stun_ratio_growth": 1150,
+         "sp_recovery": 75590,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 603075,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 24738,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 22864
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "1段ブレイク倍率",
+       "desc": "{Skill:1651001, Prop:1002}",
+       "param": {
+        "1651001": {
+         "main": 3860,
+         "growth": 180,
+         "format": "%",
+         "damage_percentage": 7010,
+         "damage_percentage_growth": 640,
+         "stun_ratio": 3860,
+         "stun_ratio_growth": 180,
+         "sp_recovery": 18010,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 117150,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 3946,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 3501
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "2段ブレイク倍率",
+       "desc": "{Skill:1651002, Prop:1002}",
+       "param": {
+        "1651002": {
+         "main": 5390,
+         "growth": 250,
+         "format": "%",
+         "damage_percentage": 8680,
+         "damage_percentage_growth": 790,
+         "stun_ratio": 5390,
+         "stun_ratio_growth": 250,
+         "sp_recovery": 15590,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 127050,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5283,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 4898
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "3段ブレイク倍率",
+       "desc": "{Skill:1651003, Prop:1002}",
+       "param": {
+        "1651003": {
+         "main": 9250,
+         "growth": 430,
+         "format": "%",
+         "damage_percentage": 15690,
+         "damage_percentage_growth": 1430,
+         "stun_ratio": 9250,
+         "stun_ratio_growth": 430,
+         "sp_recovery": 33620,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 243925,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 9236,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 8403
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "4段ブレイク倍率",
+       "desc": "{Skill:1651004, Prop:1002}",
+       "param": {
+        "1651004": {
+         "main": 25150,
+         "growth": 1150,
+         "format": "%",
+         "damage_percentage": 40830,
+         "damage_percentage_growth": 3720,
+         "stun_ratio": 25150,
+         "stun_ratio_growth": 1150,
+         "sp_recovery": 75590,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 603075,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 24738,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 22864
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "追加ダメージ倍率",
+       "desc": "{CAL:110+AvatarSkillLevel(0)*10,1,2}%",
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "通常攻撃：無秩序のエコー",
+     "param": [
+      {
+       "name": "ダメージ倍率",
+       "desc": "{Skill:1651005, Prop:1001}",
+       "param": {
+        "1651005": {
+         "main": 107340,
+         "growth": 9760,
+         "format": "%",
+         "damage_percentage": 107340,
+         "damage_percentage_growth": 9760,
+         "stun_ratio": 29340,
+         "stun_ratio_growth": 1340,
+         "sp_recovery": 96020,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 733700,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 39270,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 26671
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "ブレイク倍率",
+       "desc": "{Skill:1651005, Prop:1002}",
+       "param": {
+        "1651005": {
+         "main": 29340,
+         "growth": 1340,
+         "format": "%",
+         "damage_percentage": 107340,
+         "damage_percentage_growth": 9760,
+         "stun_ratio": 29340,
+         "stun_ratio_growth": 1340,
+         "sp_recovery": 96020,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 733700,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 39270,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 26671
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "追加ダメージ倍率",
+       "desc": "{CAL:14.2+AvatarSkillLevel(0)*1.15,100,2}%",
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100113": 2
+    },
+    "2": {
+     "10": 3000,
+     "100113": 3
+    },
+    "3": {
+     "10": 6000,
+     "100123": 2
+    },
+    "4": {
+     "10": 9000,
+     "100123": 3
+    },
+    "5": {
+     "10": 12000,
+     "100123": 4
+    },
+    "6": {
+     "10": 18000,
+     "100123": 6
+    },
+    "7": {
+     "10": 45000,
+     "100133": 5
+    },
+    "8": {
+     "10": 67500,
+     "100133": 8
+    },
+    "9": {
+     "10": 90000,
+     "100133": 10
+    },
+    "10": {
+     "10": 112500,
+     "100133": 12
+    },
+    "11": {
+     "10": 135000,
+     "100133": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  },
+  "dodge": {
+   "description": [
+    {
+     "name": "回避：影追い",
+     "desc": " <IconMap:Icon_Evade> を押して発動：\nダッシュで高速回避する。\nスキル発動中、無敵効果を得る。",
+     "potential": []
+    },
+    {
+     "name": "ダッシュ攻撃：略奪",
+     "desc": "回避時に <IconMap:Icon_Normal> を押して発動：\n前方に攻撃を放ち、<color=#2EB6FF>電気属性ダメージ</color>を与える。",
+     "potential": []
+    },
+    {
+     "name": "回避反撃：<ruby><rt>またた</rt>瞬</ruby>き",
+     "desc": "<color=#FFFFFF>『極限回避』</color>後に <IconMap:Icon_Normal> を押して発動：\n前方に高速斬撃を放ち、<color=#2EB6FF>電気属性ダメージ</color>を与える。\nスキル発動中、無敵効果を得る。",
+     "potential": []
+    },
+    {
+     "name": "ダッシュ攻撃：略奪",
+     "param": [
+      {
+       "name": "ダメージ倍率",
+       "desc": "{Skill:1651010, Prop:1001}",
+       "param": {
+        "1651010": {
+         "main": 10040,
+         "growth": 920,
+         "format": "%",
+         "damage_percentage": 10040,
+         "damage_percentage_growth": 920,
+         "stun_ratio": 3950,
+         "stun_ratio_growth": 180,
+         "sp_recovery": 12910,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 98725,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 3584,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 3585
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "ブレイク倍率",
+       "desc": "{Skill:1651010, Prop:1002}",
+       "param": {
+        "1651010": {
+         "main": 3950,
+         "growth": 180,
+         "format": "%",
+         "damage_percentage": 10040,
+         "damage_percentage_growth": 920,
+         "stun_ratio": 3950,
+         "stun_ratio_growth": 180,
+         "sp_recovery": 12910,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 98725,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 3584,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 3585
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "回避反撃：<ruby><rt>またた</rt>瞬</ruby>き",
+     "param": [
+      {
+       "name": "ダメージ倍率",
+       "desc": "{Skill:1651011, Prop:1001}",
+       "param": {
+        "1651011": {
+         "main": 32510,
+         "growth": 2960,
+         "format": "%",
+         "damage_percentage": 32510,
+         "damage_percentage_growth": 2960,
+         "stun_ratio": 22190,
+         "stun_ratio_growth": 1010,
+         "sp_recovery": 36620,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 279950,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 10170,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 25171
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "ブレイク倍率",
+       "desc": "{Skill:1651011, Prop:1002}",
+       "param": {
+        "1651011": {
+         "main": 22190,
+         "growth": 1010,
+         "format": "%",
+         "damage_percentage": 32510,
+         "damage_percentage_growth": 2960,
+         "stun_ratio": 22190,
+         "stun_ratio_growth": 1010,
+         "sp_recovery": 36620,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 279950,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 10170,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 25171
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100113": 2
+    },
+    "2": {
+     "10": 3000,
+     "100113": 3
+    },
+    "3": {
+     "10": 6000,
+     "100123": 2
+    },
+    "4": {
+     "10": 9000,
+     "100123": 3
+    },
+    "5": {
+     "10": 12000,
+     "100123": 4
+    },
+    "6": {
+     "10": 18000,
+     "100123": 6
+    },
+    "7": {
+     "10": 45000,
+     "100133": 5
+    },
+    "8": {
+     "10": 67500,
+     "100133": 8
+    },
+    "9": {
+     "10": 90000,
+     "100133": 10
+    },
+    "10": {
+     "10": 112500,
+     "100133": 12
+    },
+    "11": {
+     "10": 135000,
+     "100133": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  },
+  "special": {
+   "description": [
+    {
+     "name": "特殊スキル：<ruby><rt>よいやみ</rt>宵闇</ruby>の<ruby><rt>しゅりょうきょく</rt>狩猟曲</ruby>",
+     "desc": " <IconMap:Icon_Special> を押して発動：\n前方に斬撃を放ち、<color=#2EB6FF>電気属性ダメージ</color>を与える。\nスキル発動中、中断耐性レベルがアップする。",
+     "potential": []
+    },
+    {
+     "name": "特殊スキル：<ruby><rt>よいやみ</rt>宵闇</ruby>の<ruby><rt>しゅりょうきょく</rt>狩猟曲</ruby>・カプリチオ",
+     "desc": "エネルギーが十分な時、<IconMap:Icon_SpecialReady> を押して発動：\n前方に斬撃を放ち、<color=#2EB6FF>電気属性ダメージ</color>を与える。\n発動後、「狩りの序曲」状態に入り、<color=#FFFFFF>『強化特殊スキル：宵闇の狩猟曲・レチタティーヴォ』</color>または<color=#FFFFFF>『強化特殊スキル：宵闇の狩猟曲・アリア』</color>を連続で発動できる。\n「狩りの序曲」状態中に <IconMap:Icon_Evade> を押す、または一定時間経過後、「狩りの序曲」状態が終了する。この方法で「狩りの序曲」を終了させた、かつ今回の状態中に『強化特殊スキル』を一度も発動していない場合、エネルギーを20Pt消費する。\nスキル発動中、無敵効果を得る。",
+     "potential": []
+    },
+    {
+     "name": "強化特殊スキル：<ruby><rt>よいやみ</rt>宵闇</ruby>の<ruby><rt>しゅりょうきょく</rt>狩猟曲</ruby>・レチタティーヴォ",
+     "desc": "<Term:1000045>「狩りの序曲」</Term>状態中、 <IconMap:Icon_Normal> を押して発動：\nエネルギーを消費して前方に斬撃を繰り出し、<color=#2EB6FF>電気属性ダメージ</color>を与える。\n一度の「狩りの序曲」につき、『強化特殊スキル』を最大3回まで連続で発動できる。長押しし続けると、最終段の『強化特殊スキル：宵闇の狩猟曲・レチタティーヴォ』を前倒しで発動できる。\n最後の一撃が状態異常にある敵に命中した時、<Term:1000050>「紫電」</Term>が1回発動し、元の<color=#FFFFFF>「混沌」</color>効果15%分のダメージを与えると同時に、カフカの異常マスタリー<color=#2BAD00>{CAL:1040+AvatarSkillLevel(1)*80,1,2}%</color>分のダメージを追加で与える。\n最後の一撃が<color=#2EB6FF>電気属性状態異常</color>にある敵に命中した時、状態異常効果は発生しない。\nスキル発動中、無敵効果を得る。",
+     "potential": []
+    },
+    {
+     "name": "強化特殊スキル：<ruby><rt>よいやみ</rt>宵闇</ruby>の<ruby><rt>しゅりょうきょく</rt>狩猟曲</ruby>・アリア",
+     "desc": "<Term:1000045>「狩りの序曲」</Term>中、<IconMap:Icon_SpecialReady> を押して発動：\nエネルギーを消費して前方に射撃し、<color=#2EB6FF>電気属性ダメージ</color>を与える。\n一度の「狩りの序曲」につき、『強化特殊スキル』を最大3回まで連続で発動できる。長押しし続けると、最終段の『強化特殊スキル：宵闇の狩猟曲・アリア』を前倒しで発動できる。\nスキルが<color=#2EB6FF>電気属性状態異常</color>にない敵に命中した時、状態異常蓄積効率+50%。\nスキル発動中、無敵効果を得る。",
+     "potential": []
+    },
+    {
+     "name": "特殊スキル：<ruby><rt>よいやみ</rt>宵闇</ruby>の<ruby><rt>しゅりょうきょく</rt>狩猟曲</ruby>",
+     "param": [
+      {
+       "name": "ダメージ倍率",
+       "desc": "{Skill:1651006, Prop:1001}",
+       "param": {
+        "1651006": {
+         "main": 3270,
+         "growth": 300,
+         "format": "%",
+         "damage_percentage": 3270,
+         "damage_percentage_growth": 300,
+         "stun_ratio": 2570,
+         "stun_ratio_growth": 120,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 64350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 2333,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 2334
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "ブレイク倍率",
+       "desc": "{Skill:1651006, Prop:1002}",
+       "param": {
+        "1651006": {
+         "main": 2570,
+         "growth": 120,
+         "format": "%",
+         "damage_percentage": 3270,
+         "damage_percentage_growth": 300,
+         "stun_ratio": 2570,
+         "stun_ratio_growth": 120,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 64350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 2333,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 2334
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "特殊スキル：<ruby><rt>よいやみ</rt>宵闇</ruby>の<ruby><rt>しゅりょうきょく</rt>狩猟曲</ruby>・カプリチオ",
+     "param": [
+      {
+       "name": "ダメージ倍率",
+       "desc": "{Skill:1651007, Prop:1001}",
+       "param": {
+        "1651007": {
+         "main": 10270,
+         "growth": 940,
+         "format": "%",
+         "damage_percentage": 10270,
+         "damage_percentage_growth": 940,
+         "stun_ratio": 5650,
+         "stun_ratio_growth": 260,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 171600,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5133,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 5134
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "ブレイク倍率",
+       "desc": "{Skill:1651007, Prop:1002}",
+       "param": {
+        "1651007": {
+         "main": 5650,
+         "growth": 260,
+         "format": "%",
+         "damage_percentage": 10270,
+         "damage_percentage_growth": 940,
+         "stun_ratio": 5650,
+         "stun_ratio_growth": 260,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 171600,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5133,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 5134
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "強化特殊スキル：<ruby><rt>よいやみ</rt>宵闇</ruby>の<ruby><rt>しゅりょうきょく</rt>狩猟曲</ruby>・レチタティーヴォ",
+     "param": [
+      {
+       "name": "ダメージ倍率",
+       "desc": "{Skill:1651008, Prop:1001}",
+       "param": {
+        "1651008": {
+         "main": 41900,
+         "growth": 3810,
+         "format": "%",
+         "damage_percentage": 41900,
+         "damage_percentage_growth": 3810,
+         "stun_ratio": 17990,
+         "stun_ratio_growth": 820,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 636350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 9713,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6164
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "ブレイク倍率",
+       "desc": "{Skill:1651008, Prop:1002}",
+       "param": {
+        "1651008": {
+         "main": 17990,
+         "growth": 820,
+         "format": "%",
+         "damage_percentage": 41900,
+         "damage_percentage_growth": 3810,
+         "stun_ratio": 17990,
+         "stun_ratio_growth": 820,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 636350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 9713,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6164
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "最終段ダメージ倍率",
+       "desc": "{{Skill:1651008, Prop:1001} + {Skill:1651019, Prop:1001}}",
+       "param": {
+        "1651008": {
+         "main": 41900,
+         "growth": 3810,
+         "format": "%",
+         "damage_percentage": 41900,
+         "damage_percentage_growth": 3810,
+         "stun_ratio": 17990,
+         "stun_ratio_growth": 820,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 636350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 9713,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6164
+        },
+        "1651019": {
+         "main": 14290,
+         "growth": 1300,
+         "format": "%",
+         "damage_percentage": 14290,
+         "damage_percentage_growth": 1300,
+         "stun_ratio": 8580,
+         "stun_ratio_growth": 390,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 247775,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5406,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6006
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "最終段ブレイク倍率",
+       "desc": "{{Skill:1651008, Prop:1002} + {Skill:1651019, Prop:1002}}",
+       "param": {
+        "1651008": {
+         "main": 17990,
+         "growth": 820,
+         "format": "%",
+         "damage_percentage": 41900,
+         "damage_percentage_growth": 3810,
+         "stun_ratio": 17990,
+         "stun_ratio_growth": 820,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 636350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 9713,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6164
+        },
+        "1651019": {
+         "main": 8580,
+         "growth": 390,
+         "format": "%",
+         "damage_percentage": 14290,
+         "damage_percentage_growth": 1300,
+         "stun_ratio": 8580,
+         "stun_ratio_growth": 390,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 247775,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5406,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6006
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "『狩猟曲・レチタティーヴォ』エネルギー消費",
+       "desc": "20Pt",
+       "potential": []
+      },
+      {
+       "name": "追加ダメージ倍率",
+       "desc": "{CAL:1040+AvatarSkillLevel(1)*80,1,2}%",
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "強化特殊スキル：<ruby><rt>よいやみ</rt>宵闇</ruby>の<ruby><rt>しゅりょうきょく</rt>狩猟曲</ruby>・アリア",
+     "param": [
+      {
+       "name": "ダメージ倍率",
+       "desc": "{Skill:1651009, Prop:1001}",
+       "param": {
+        "1651009": {
+         "main": 23810,
+         "growth": 2170,
+         "format": "%",
+         "damage_percentage": 23810,
+         "damage_percentage_growth": 2170,
+         "stun_ratio": 18710,
+         "stun_ratio_growth": 860,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 657250,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 17920,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6670
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "ブレイク倍率",
+       "desc": "{Skill:1651009, Prop:1002}",
+       "param": {
+        "1651009": {
+         "main": 18710,
+         "growth": 860,
+         "format": "%",
+         "damage_percentage": 23810,
+         "damage_percentage_growth": 2170,
+         "stun_ratio": 18710,
+         "stun_ratio_growth": 860,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 657250,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 17920,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6670
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "最終段ダメージ倍率",
+       "desc": "{{Skill:1651009, Prop:1001} + {Skill:1651020, Prop:1001}}",
+       "param": {
+        "1651009": {
+         "main": 23810,
+         "growth": 2170,
+         "format": "%",
+         "damage_percentage": 23810,
+         "damage_percentage_growth": 2170,
+         "stun_ratio": 18710,
+         "stun_ratio_growth": 860,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 657250,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 17920,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6670
+        },
+        "1651020": {
+         "main": 13940,
+         "growth": 1270,
+         "format": "%",
+         "damage_percentage": 13940,
+         "damage_percentage_growth": 1270,
+         "stun_ratio": 10950,
+         "stun_ratio_growth": 500,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 315975,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 8617,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 7660
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "最終段ブレイク倍率",
+       "desc": "{{Skill:1651009, Prop:1002} + {Skill:1651020, Prop:1002}}",
+       "param": {
+        "1651009": {
+         "main": 18710,
+         "growth": 860,
+         "format": "%",
+         "damage_percentage": 23810,
+         "damage_percentage_growth": 2170,
+         "stun_ratio": 18710,
+         "stun_ratio_growth": 860,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 657250,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 17920,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6670
+        },
+        "1651020": {
+         "main": 10950,
+         "growth": 500,
+         "format": "%",
+         "damage_percentage": 13940,
+         "damage_percentage_growth": 1270,
+         "stun_ratio": 10950,
+         "stun_ratio_growth": 500,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 315975,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 8617,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 7660
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "『狩猟曲・アリア』エネルギー消費",
+       "desc": "20Pt",
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100113": 2
+    },
+    "2": {
+     "10": 3000,
+     "100113": 3
+    },
+    "3": {
+     "10": 6000,
+     "100123": 2
+    },
+    "4": {
+     "10": 9000,
+     "100123": 3
+    },
+    "5": {
+     "10": 12000,
+     "100123": 4
+    },
+    "6": {
+     "10": 18000,
+     "100123": 6
+    },
+    "7": {
+     "10": 45000,
+     "100133": 5
+    },
+    "8": {
+     "10": 67500,
+     "100133": 8
+    },
+    "9": {
+     "10": 90000,
+     "100133": 10
+    },
+    "10": {
+     "10": 112500,
+     "100133": 12
+    },
+    "11": {
+     "10": 135000,
+     "100133": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  },
+  "chain": {
+   "description": [
+    {
+     "name": "連携スキル：<ruby><rt>げっか</rt>月下</ruby>の<ruby><rt>きょうそうきょく</rt>協奏曲</ruby>",
+     "desc": "<color=#FFFFFF>『連携スキル』</color>開始時に、対応するエージェントを選択して発動：\n前方に多段攻撃を放ち、<color=#2EB6FF>電気属性ダメージ</color>を大量に与える。\nスキル発動中、無敵効果を得る。",
+     "potential": []
+    },
+    {
+     "name": "終結スキル：<ruby><rt>きのう</rt>昨日</ruby>へ捧ぐ<ruby><rt>ばんか</rt>挽歌</ruby>",
+     "desc": "デシベルレートが<color=#FFFFFF>『Maximum』</color>に達した時に <IconMap:Icon_UltimateReady> を押して発動：\n前方広範囲に爆発を起こし、<color=#2EB6FF>電気属性ダメージ</color>を大量に与える。\n最後の一撃が状態異常にある敵に命中した時、特殊な<color=#FFFFFF>「混沌」</color>効果——<color=#FFFFFF>「極性混沌」</color>が発動し、ターゲットに元の<color=#FFFFFF>「混沌」</color>効果25%分のダメージを与えると同時に、カフカの異常マスタリー<color=#2BAD00>{CAL:14.2+AvatarSkillLevel(3)*1.15,100,2}%</color>分のダメージを追加で与える。<color=#FFFFFF>「極性混沌」</color>が発動しても、ターゲットの状態異常は打ち消されない。\nスキル発動中、無敵効果を得る。",
+     "potential": []
+    },
+    {
+     "name": "連携スキル：<ruby><rt>げっか</rt>月下</ruby>の<ruby><rt>きょうそうきょく</rt>協奏曲</ruby>",
+     "param": [
+      {
+       "name": "ダメージ倍率",
+       "desc": "{Skill:1651012, Prop:1001}",
+       "param": {
+        "1651012": {
+         "main": 106950,
+         "growth": 9730,
+         "format": "%",
+         "damage_percentage": 106950,
+         "damage_percentage_growth": 9730,
+         "stun_ratio": 32830,
+         "stun_ratio_growth": 1500,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2649350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 76386,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 29837
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "ブレイク倍率",
+       "desc": "{Skill:1651012, Prop:1002}",
+       "param": {
+        "1651012": {
+         "main": 32830,
+         "growth": 1500,
+         "format": "%",
+         "damage_percentage": 106950,
+         "damage_percentage_growth": 9730,
+         "stun_ratio": 32830,
+         "stun_ratio_growth": 1500,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2649350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 76386,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 29837
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "終結スキル：<ruby><rt>きのう</rt>昨日</ruby>へ捧ぐ<ruby><rt>ばんか</rt>挽歌</ruby>",
+     "param": [
+      {
+       "name": "ダメージ倍率",
+       "desc": "{Skill:1651013, Prop:1001}",
+       "param": {
+        "1651013": {
+         "main": 199510,
+         "growth": 18140,
+         "format": "%",
+         "damage_percentage": 199510,
+         "damage_percentage_growth": 18140,
+         "stun_ratio": 15410,
+         "stun_ratio_growth": 710,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 93600,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 64001
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "ブレイク倍率",
+       "desc": "{Skill:1651013, Prop:1002}",
+       "param": {
+        "1651013": {
+         "main": 15410,
+         "growth": 710,
+         "format": "%",
+         "damage_percentage": 199510,
+         "damage_percentage_growth": 18140,
+         "stun_ratio": 15410,
+         "stun_ratio_growth": 710,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 93600,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 64001
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "追加ダメージ倍率",
+       "desc": "{CAL:14.2+AvatarSkillLevel(3)*1.15,100,2}%",
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100113": 2
+    },
+    "2": {
+     "10": 3000,
+     "100113": 3
+    },
+    "3": {
+     "10": 6000,
+     "100123": 2
+    },
+    "4": {
+     "10": 9000,
+     "100123": 3
+    },
+    "5": {
+     "10": 12000,
+     "100123": 4
+    },
+    "6": {
+     "10": 18000,
+     "100123": 6
+    },
+    "7": {
+     "10": 45000,
+     "100133": 5
+    },
+    "8": {
+     "10": 67500,
+     "100133": 8
+    },
+    "9": {
+     "10": 90000,
+     "100133": 10
+    },
+    "10": {
+     "10": 112500,
+     "100133": 12
+    },
+    "11": {
+     "10": 135000,
+     "100133": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  },
+  "assist": {
+   "description": [
+    {
+     "name": "クイック支援：<ruby><rt>たわむ</rt>戯</ruby>れ",
+     "desc": "操作しているメンバーが吹き飛ばされた時に、 <IconMap:Icon_Switch> を押して発動：\n前方に高速斬撃を放ち、<color=#2EB6FF>電気属性ダメージ</color>を与える。\nスキル発動中、無敵効果を得る。",
+     "potential": []
+    },
+    {
+     "name": "パリィ支援：支配",
+     "desc": "出場中のメンバーが攻撃されそうになった時に、 <IconMap:Icon_Switch> を押して発動：\n敵の攻撃をパリィし、ブレイク値を大量に蓄積させる。\nスキル発動中、無敵効果を得る。",
+     "potential": []
+    },
+    {
+     "name": "支援突撃：独白",
+     "desc": "<color=#FFFFFF>『パリィ支援』</color>発動後、 <IconMap:Icon_Normal> を押して発動：\nターゲットを中心に射撃した後、とどめの斬撃を放ち、<color=#2EB6FF>電気属性ダメージ</color>を与える。\nスキル発動中、無敵効果を得る。",
+     "potential": []
+    },
+    {
+     "name": "クイック支援：<ruby><rt>たわむ</rt>戯</ruby>れ",
+     "param": [
+      {
+       "name": "ダメージ倍率",
+       "desc": "{Skill:1651014, Prop:1001}",
+       "param": {
+        "1651014": {
+         "main": 7120,
+         "growth": 650,
+         "format": "%",
+         "damage_percentage": 7120,
+         "damage_percentage_growth": 650,
+         "stun_ratio": 5600,
+         "stun_ratio_growth": 260,
+         "sp_recovery": 18310,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 139975,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5085,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 5086
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "ブレイク倍率",
+       "desc": "{Skill:1651014, Prop:1002}",
+       "param": {
+        "1651014": {
+         "main": 5600,
+         "growth": 260,
+         "format": "%",
+         "damage_percentage": 7120,
+         "damage_percentage_growth": 650,
+         "stun_ratio": 5600,
+         "stun_ratio_growth": 260,
+         "sp_recovery": 18310,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 139975,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5085,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 5086
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "パリィ支援：支配",
+     "param": [
+      {
+       "name": "パリィ・軽 ブレイク倍率",
+       "desc": "{Skill:1651015, Prop:1002}",
+       "param": {
+        "1651015": {
+         "main": 24760,
+         "growth": 1130,
+         "format": "%",
+         "damage_percentage": 0,
+         "damage_percentage_growth": 0,
+         "stun_ratio": 24760,
+         "stun_ratio_growth": 1130,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 0,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 35004
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "パリィ・重 ブレイク倍率",
+       "desc": "{Skill:1651016, Prop:1002}",
+       "param": {
+        "1651016": {
+         "main": 29520,
+         "growth": 1350,
+         "format": "%",
+         "damage_percentage": 0,
+         "damage_percentage_growth": 0,
+         "stun_ratio": 29520,
+         "stun_ratio_growth": 1350,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 0,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 38334
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "パリィ・連続 ブレイク倍率",
+       "desc": "{Skill:1651017, Prop:1002}",
+       "param": {
+        "1651017": {
+         "main": 11920,
+         "growth": 550,
+         "format": "%",
+         "damage_percentage": 0,
+         "damage_percentage_growth": 0,
+         "stun_ratio": 11920,
+         "stun_ratio_growth": 550,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 0,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 8334
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "支援突撃：独白",
+     "param": [
+      {
+       "name": "ダメージ倍率",
+       "desc": "{Skill:1651018, Prop:1001}",
+       "param": {
+        "1651018": {
+         "main": 43320,
+         "growth": 3940,
+         "format": "%",
+         "damage_percentage": 43320,
+         "damage_percentage_growth": 3940,
+         "stun_ratio": 29430,
+         "stun_ratio_growth": 1340,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 966350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 28842,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 14164
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "ブレイク倍率",
+       "desc": "{Skill:1651018, Prop:1002}",
+       "param": {
+        "1651018": {
+         "main": 29430,
+         "growth": 1340,
+         "format": "%",
+         "damage_percentage": 43320,
+         "damage_percentage_growth": 3940,
+         "stun_ratio": 29430,
+         "stun_ratio_growth": 1340,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 966350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 28842,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 14164
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100113": 2
+    },
+    "2": {
+     "10": 3000,
+     "100113": 3
+    },
+    "3": {
+     "10": 6000,
+     "100123": 2
+    },
+    "4": {
+     "10": 9000,
+     "100123": 3
+    },
+    "5": {
+     "10": 12000,
+     "100123": 4
+    },
+    "6": {
+     "10": 18000,
+     "100123": 6
+    },
+    "7": {
+     "10": 45000,
+     "100133": 5
+    },
+    "8": {
+     "10": 67500,
+     "100133": 8
+    },
+    "9": {
+     "10": 90000,
+     "100133": 10
+    },
+    "10": {
+     "10": 112500,
+     "100133": 12
+    },
+    "11": {
+     "10": 135000,
+     "100133": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  }
+ },
+ "talent": {
+  "1": {
+   "level": 1,
+   "name": "魅惑の装いと狂想",
+   "desc": "メンバー全員の与える<color=#FFFFFF>「混沌」</color>ダメージ+25%。カフカの<color=#FFFFFF>「紫電」</color>によるダメージは、ターゲットの全属性ダメージ耐性を15%無視する。カフカが<color=#FFFFFF>『終結スキル』</color>を発動した時、エネルギーを10Pt回復する。",
+   "desc2": "ある麗らかな昼下がり、あなたも彼女とすれ違ったことがあるかもしれない——\n「ピークドラペルのコート？まだ持っていなかったわね」\n「この秋限定なの？なら、一着いただこうかしら」\n「これと、これ…それからこれも。全部試着させてちょうだい」\n「あら…クローゼットをもっと大きくしないと」"
+  },
+  "2": {
+   "level": 2,
+   "name": "霧の奥に潜む悪夢",
+   "desc": "<color=#FFFFFF>「狩りの序曲」</color>状態中、カフカの異常マスタリー+35Pt、自身の与ダメージ+25%。<color=#FFFFFF>「狩りの序曲」</color>状態の終了後も、この効果は20秒間継続する。",
+   "desc2": "幾重にも立ち込める霧、深く垂れ込める謎。\n数えきれない夜の中を、彼女は傘を差して独り歩く。\n傘の先から滴り落ちる鮮やかな色彩は、まるで悪夢そのもの。\n「『恐怖』を生み出すのは得意よ。たとえ『恐怖』の何たるかを…私自身が知らないとしても」"
+  },
+  "3": {
+   "level": 3,
+   "name": "悲劇の果てのトレモロ",
+   "desc": "<color=#FFFFFF>『通常攻撃』</color>、<color=#FFFFFF>『回避』</color>、<color=#FFFFFF>『支援スキル』</color>、<color=#FFFFFF>『特殊スキル』</color>、<color=#FFFFFF>『連携スキル』</color>のスキルレベル+2",
+   "desc2": "悲哀、孤独、支配。\n優雅、狂気、冷酷。\nだが彼女は何も聞こえないかのように、弦の上に指先を滑らせ、狂想の楽章を奏でる。\n「この蜘蛛の巣はあまりに脆弱ね。触れただけで破れてしまう…」\n「切り裂けるとしても、より脆弱なものだけ」\n「たとえば…」\n——蜘蛛の糸が切れた刹那、音楽もまた唐突に終わりを告げた。"
+  },
+  "4": {
+   "level": 4,
+   "name": "月影の下の狩猟",
+   "desc": "任意のメンバーの<color=#FFFFFF>『連携スキル』</color>の重撃が状態異常かつブレイク状態にある敵に命中した時、カフカはターゲットに<color=#FFFFFF>「紫電」</color>を発動させ、元の<color=#FFFFFF>「混沌」</color>効果60%分のダメージを与える。敵の1回のブレイク中、この効果は1回のみ発動可能。",
+   "desc2": "一面の静寂を破ったのは、ブーツの踵が地面を打つ音…\nそして訪れるのは、永遠の戦慄…そして、悪夢。\n「獲物の痕跡がふいに途絶えたなら、狩人は用心すべきよ——」\n「それは往々にして、お互いの立場が逆転する兆しなのだから」"
+  },
+  "5": {
+   "level": 5,
+   "name": "終焉に捧ぐ旅",
+   "desc": "<color=#FFFFFF>『通常攻撃』</color>、<color=#FFFFFF>『回避』</color>、<color=#FFFFFF>『支援スキル』</color>、<color=#FFFFFF>『特殊スキル』</color>、<color=#FFFFFF>『連携スキル』</color>のスキルレベル+2",
+   "desc2": "宇宙の至るところからやって来た彼らは、それぞれに異なる過去と思い出を抱いている。\n彼らの歩みはここで交わり、銀河で最も盛大なステージへと繋がり、そして宇宙で最も壮烈な楽章を捧げるのだ。\n「私たちが行くこの道は、決して平坦じゃない…烈火と傷痕、そして悪意がつきまとうでしょう」\n「私たちは共に踊り、流れに抗って進み続けるわ——宇宙の『終焉』に至るまで」"
+  },
+  "6": {
+   "level": 6,
+   "name": "運命が交差する城",
+   "desc": "一度の<color=#FFFFFF>「狩りの序曲」</color>において、<color=#FFFFFF>『強化特殊スキル』</color>を最大6回まで連続で発動可能になる。<color=#FFFFFF>『強化特殊スキル：宵闇の狩猟曲・レチタティーヴォ』</color>、およびそれによって発動される<color=#FFFFFF>「紫電」</color>のダメージは、ターゲットの防御力を30%無視する。カフカが<color=#FFFFFF>『終結スキル』</color>を発動した後、次に発動する最大6回までの<color=#FFFFFF>『強化特殊スキル』</color>は、エネルギー消費量が元の50%になる。そのうち、<color=#FFFFFF>『強化特殊スキル：宵闇の狩猟曲・レチタティーヴォ』</color>の状態異常蓄積効率が追加で+45%。重複して発動した場合、この効果の発動可能回数が更新される。",
+   "desc2": "果てしなく続く長い道。彼女はそこを歩みながら、\n群星が瞬いては消え、朝と夕べのはざまで反転してゆくさまを見つめる。\nそして「運命」と呼ばれるものは、目に見えず、手で触れることもできない。\nそれでいて疑いようもなく確かで、決して変えることは許されない。\n「この世界に真の自由意志など存在しない、選択とは\nあり得る可能性をすべて数え上げることにすぎない。エリオは、私にこう信じさせた。」\n「運命には確かに千もの顔がある。それなのになぜ…私たちにはたった一つの顔しか見せないのかしら？」"
+  }
+ },
+ "passive": {
+  "level": {
+   "1651501": {
+    "level": 1,
+    "id": 1651501,
+    "name": [
+     "コアパッシブ：終幕のソナタ",
+     "追加能力：許しは慈悲に非ず"
+    ],
+    "desc": [
+     "カフカの異常マスタリー+<color=#2BAD00>45</color>Pt。『強化特殊スキル：宵闇の狩猟曲・レチタティーヴォ』または『強化特殊スキル：宵闇の狩猟曲・アリア』を発動した時、<color=#FFFFFF>「即興演奏」</color>を15Pt獲得する。<color=#FFFFFF>「即興演奏」</color>の所持上限は120Pt。\n状態異常にある敵が攻撃を発動する際、<color=#FFFFFF>「紫電」</color>が1回発動し、元の<color=#FFFFFF>「混沌」</color>効果3%分のダメージを与えると同時に、カフカの異常マスタリー<color=#2BAD00>232%</color>分のダメージを追加で与える。この効果は敵1体につき10秒に1回のみ発動可能。\nカフカの<color=#FFFFFF>「紫電」</color>によるダメージはすべて<color=#FFFFFF>「混沌」</color>ダメージとみなされる。<color=#FFFFFF>「紫電」</color>発動時、そのダメージを記録し、周囲の敵に最大3回跳躍する。跳躍するたびに、前回のダメージ50%分の<color=#FFFFFF>「混沌」</color>ダメージを与える。\n任意のメンバーが「混沌」ダメージを与えた時、ターゲットがブレイク状態でない場合、その「混沌」ダメージには<color=#2BAD00>18%</color>の特殊なブレイク弱体倍率ボーナスが計算される。\nターゲットがブレイク状態中、かつその時点のブレイク弱体倍率が<color=#2BAD00>{CAL:0.18+1,100,2}%</color>以下の場合、その「混沌」ダメージのブレイク弱体倍率は<color=#2BAD00>{CAL:0.18+1,100,2}%</color>とみなされる。",
+     "チームに<color=#FFFFFF>[支援]</color>または他の<color=#FFFFFF>[異常]</color>メンバーがいる時に発動：\nカフカが敵に<color=#2EB6FF>「感電」</color>効果を付与する際、その効果の継続時間+3秒。『通常攻撃：無秩序のエコー』で<color=#2EB6FF>電気属性状態異常</color>の継続時間を最大13秒まで延長可能になる。\n接敵状態突入時、または他のメンバーが敵を状態異常にした時、カフカの開幕エネルギー自動回復が1.2Pt以上の場合、超過分0.12Ptにつき、自身の異常掌握+10Pt、最大+140Pt、継続時間30秒。重複して発動すると継続時間が更新される。"
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1651502": {
+    "level": 2,
+    "id": 1651502,
+    "name": [
+     "コアパッシブ：終幕のソナタ",
+     "追加能力：許しは慈悲に非ず"
+    ],
+    "desc": [
+     "カフカの異常マスタリー+<color=#2BAD00>53</color>Pt。『強化特殊スキル：宵闇の狩猟曲・レチタティーヴォ』または『強化特殊スキル：宵闇の狩猟曲・アリア』を発動した時、<color=#FFFFFF>「即興演奏」</color>を15Pt獲得する。<color=#FFFFFF>「即興演奏」</color>の所持上限は120Pt。\n状態異常にある敵が攻撃を発動する際、<color=#FFFFFF>「紫電」</color>が1回発動し、元の<color=#FFFFFF>「混沌」</color>効果3%分のダメージを与えると同時に、カフカの異常マスタリー<color=#2BAD00>270%</color>分のダメージを追加で与える。この効果は敵1体につき10秒に1回のみ発動可能。\nカフカの<color=#FFFFFF>「紫電」</color>によるダメージはすべて<color=#FFFFFF>「混沌」</color>ダメージとみなされる。<color=#FFFFFF>「紫電」</color>発動時、そのダメージを記録し、周囲の敵に最大3回跳躍する。跳躍するたびに、前回のダメージ50%分の<color=#FFFFFF>「混沌」</color>ダメージを与える。\n任意のメンバーが「混沌」ダメージを与えた時、ターゲットがブレイク状態でない場合、その「混沌」ダメージには<color=#2BAD00>20%</color>の特殊なブレイク弱体倍率ボーナスが計算される。\nターゲットがブレイク状態中、かつその時点のブレイク弱体倍率が<color=#2BAD00>{CAL:0.2+1,100,2}%</color>以下の場合、その「混沌」ダメージのブレイク弱体倍率は<color=#2BAD00>{CAL:0.2+1,100,2}%</color>とみなされる。",
+     "チームに<color=#FFFFFF>[支援]</color>または他の<color=#FFFFFF>[異常]</color>メンバーがいる時に発動：\nカフカが敵に<color=#2EB6FF>「感電」</color>効果を付与する際、その効果の継続時間+3秒。『通常攻撃：無秩序のエコー』で<color=#2EB6FF>電気属性状態異常</color>の継続時間を最大13秒まで延長可能になる。\n接敵状態突入時、または他のメンバーが敵を状態異常にした時、カフカの開幕エネルギー自動回復が1.2Pt以上の場合、超過分0.12Ptにつき、自身の異常掌握+10Pt、最大+140Pt、継続時間30秒。重複して発動すると継続時間が更新される。"
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1651503": {
+    "level": 3,
+    "id": 1651503,
+    "name": [
+     "コアパッシブ：終幕のソナタ",
+     "追加能力：許しは慈悲に非ず"
+    ],
+    "desc": [
+     "カフカの異常マスタリー+<color=#2BAD00>60</color>Pt。『強化特殊スキル：宵闇の狩猟曲・レチタティーヴォ』または『強化特殊スキル：宵闇の狩猟曲・アリア』を発動した時、<color=#FFFFFF>「即興演奏」</color>を15Pt獲得する。<color=#FFFFFF>「即興演奏」</color>の所持上限は120Pt。\n状態異常にある敵が攻撃を発動する際、<color=#FFFFFF>「紫電」</color>が1回発動し、元の<color=#FFFFFF>「混沌」</color>効果3%分のダメージを与えると同時に、カフカの異常マスタリー<color=#2BAD00>308%</color>分のダメージを追加で与える。この効果は敵1体につき10秒に1回のみ発動可能。\nカフカの<color=#FFFFFF>「紫電」</color>によるダメージはすべて<color=#FFFFFF>「混沌」</color>ダメージとみなされる。<color=#FFFFFF>「紫電」</color>発動時、そのダメージを記録し、周囲の敵に最大3回跳躍する。跳躍するたびに、前回のダメージ50%分の<color=#FFFFFF>「混沌」</color>ダメージを与える。\n任意のメンバーが「混沌」ダメージを与えた時、ターゲットがブレイク状態でない場合、その「混沌」ダメージには<color=#2BAD00>23%</color>の特殊なブレイク弱体倍率ボーナスが計算される。\nターゲットがブレイク状態中、かつその時点のブレイク弱体倍率が<color=#2BAD00>{CAL:0.23+1,100,2}%</color>以下の場合、その「混沌」ダメージのブレイク弱体倍率は<color=#2BAD00>{CAL:0.23+1,100,2}%</color>とみなされる。",
+     "チームに<color=#FFFFFF>[支援]</color>または他の<color=#FFFFFF>[異常]</color>メンバーがいる時に発動：\nカフカが敵に<color=#2EB6FF>「感電」</color>効果を付与する際、その効果の継続時間+3秒。『通常攻撃：無秩序のエコー』で<color=#2EB6FF>電気属性状態異常</color>の継続時間を最大13秒まで延長可能になる。\n接敵状態突入時、または他のメンバーが敵を状態異常にした時、カフカの開幕エネルギー自動回復が1.2Pt以上の場合、超過分0.12Ptにつき、自身の異常掌握+10Pt、最大+140Pt、継続時間30秒。重複して発動すると継続時間が更新される。"
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1651504": {
+    "level": 4,
+    "id": 1651504,
+    "name": [
+     "コアパッシブ：終幕のソナタ",
+     "追加能力：許しは慈悲に非ず"
+    ],
+    "desc": [
+     "カフカの異常マスタリー+<color=#2BAD00>68</color>Pt。『強化特殊スキル：宵闇の狩猟曲・レチタティーヴォ』または『強化特殊スキル：宵闇の狩猟曲・アリア』を発動した時、<color=#FFFFFF>「即興演奏」</color>を15Pt獲得する。<color=#FFFFFF>「即興演奏」</color>の所持上限は120Pt。\n状態異常にある敵が攻撃を発動する際、<color=#FFFFFF>「紫電」</color>が1回発動し、元の<color=#FFFFFF>「混沌」</color>効果3%分のダメージを与えると同時に、カフカの異常マスタリー<color=#2BAD00>346%</color>分のダメージを追加で与える。この効果は敵1体につき10秒に1回のみ発動可能。\nカフカの<color=#FFFFFF>「紫電」</color>によるダメージはすべて<color=#FFFFFF>「混沌」</color>ダメージとみなされる。<color=#FFFFFF>「紫電」</color>発動時、そのダメージを記録し、周囲の敵に最大3回跳躍する。跳躍するたびに、前回のダメージ50%分の<color=#FFFFFF>「混沌」</color>ダメージを与える。\n任意のメンバーが「混沌」ダメージを与えた時、ターゲットがブレイク状態でない場合、その「混沌」ダメージには<color=#2BAD00>26%</color>の特殊なブレイク弱体倍率ボーナスが計算される。\nターゲットがブレイク状態中、かつその時点のブレイク弱体倍率が<color=#2BAD00>{CAL:0.26+1,100,2}%</color>以下の場合、その「混沌」ダメージのブレイク弱体倍率は<color=#2BAD00>{CAL:0.26+1,100,2}%</color>とみなされる。",
+     "チームに<color=#FFFFFF>[支援]</color>または他の<color=#FFFFFF>[異常]</color>メンバーがいる時に発動：\nカフカが敵に<color=#2EB6FF>「感電」</color>効果を付与する際、その効果の継続時間+3秒。『通常攻撃：無秩序のエコー』で<color=#2EB6FF>電気属性状態異常</color>の継続時間を最大13秒まで延長可能になる。\n接敵状態突入時、または他のメンバーが敵を状態異常にした時、カフカの開幕エネルギー自動回復が1.2Pt以上の場合、超過分0.12Ptにつき、自身の異常掌握+10Pt、最大+140Pt、継続時間30秒。重複して発動すると継続時間が更新される。"
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1651505": {
+    "level": 5,
+    "id": 1651505,
+    "name": [
+     "コアパッシブ：終幕のソナタ",
+     "追加能力：許しは慈悲に非ず"
+    ],
+    "desc": [
+     "カフカの異常マスタリー+<color=#2BAD00>75</color>Pt。『強化特殊スキル：宵闇の狩猟曲・レチタティーヴォ』または『強化特殊スキル：宵闇の狩猟曲・アリア』を発動した時、<color=#FFFFFF>「即興演奏」</color>を15Pt獲得する。<color=#FFFFFF>「即興演奏」</color>の所持上限は120Pt。\n状態異常にある敵が攻撃を発動する際、<color=#FFFFFF>「紫電」</color>が1回発動し、元の<color=#FFFFFF>「混沌」</color>効果3%分のダメージを与えると同時に、カフカの異常マスタリー<color=#2BAD00>384%</color>分のダメージを追加で与える。この効果は敵1体につき10秒に1回のみ発動可能。\nカフカの<color=#FFFFFF>「紫電」</color>によるダメージはすべて<color=#FFFFFF>「混沌」</color>ダメージとみなされる。<color=#FFFFFF>「紫電」</color>発動時、そのダメージを記録し、周囲の敵に最大3回跳躍する。跳躍するたびに、前回のダメージ50%分の<color=#FFFFFF>「混沌」</color>ダメージを与える。\n任意のメンバーが「混沌」ダメージを与えた時、ターゲットがブレイク状態でない場合、その「混沌」ダメージには<color=#2BAD00>29%</color>の特殊なブレイク弱体倍率ボーナスが計算される。\nターゲットがブレイク状態中、かつその時点のブレイク弱体倍率が<color=#2BAD00>{CAL:0.29+1,100,2}%</color>以下の場合、その「混沌」ダメージのブレイク弱体倍率は<color=#2BAD00>{CAL:0.29+1,100,2}%</color>とみなされる。",
+     "チームに<color=#FFFFFF>[支援]</color>または他の<color=#FFFFFF>[異常]</color>メンバーがいる時に発動：\nカフカが敵に<color=#2EB6FF>「感電」</color>効果を付与する際、その効果の継続時間+3秒。『通常攻撃：無秩序のエコー』で<color=#2EB6FF>電気属性状態異常</color>の継続時間を最大13秒まで延長可能になる。\n接敵状態突入時、または他のメンバーが敵を状態異常にした時、カフカの開幕エネルギー自動回復が1.2Pt以上の場合、超過分0.12Ptにつき、自身の異常掌握+10Pt、最大+140Pt、継続時間30秒。重複して発動すると継続時間が更新される。"
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1651506": {
+    "level": 6,
+    "id": 1651506,
+    "name": [
+     "コアパッシブ：終幕のソナタ",
+     "追加能力：許しは慈悲に非ず"
+    ],
+    "desc": [
+     "カフカの異常マスタリー+<color=#2BAD00>83</color>Pt。『強化特殊スキル：宵闇の狩猟曲・レチタティーヴォ』または『強化特殊スキル：宵闇の狩猟曲・アリア』を発動した時、<color=#FFFFFF>「即興演奏」</color>を15Pt獲得する。<color=#FFFFFF>「即興演奏」</color>の所持上限は120Pt。\n状態異常にある敵が攻撃を発動する際、<color=#FFFFFF>「紫電」</color>が1回発動し、元の<color=#FFFFFF>「混沌」</color>効果3%分のダメージを与えると同時に、カフカの異常マスタリー<color=#2BAD00>422%</color>分のダメージを追加で与える。この効果は敵1体につき10秒に1回のみ発動可能。\nカフカの<color=#FFFFFF>「紫電」</color>によるダメージはすべて<color=#FFFFFF>「混沌」</color>ダメージとみなされる。<color=#FFFFFF>「紫電」</color>発動時、そのダメージを記録し、周囲の敵に最大3回跳躍する。跳躍するたびに、前回のダメージ50%分の<color=#FFFFFF>「混沌」</color>ダメージを与える。\n任意のメンバーが「混沌」ダメージを与えた時、ターゲットがブレイク状態でない場合、その「混沌」ダメージには<color=#2BAD00>32%</color>の特殊なブレイク弱体倍率ボーナスが計算される。\nターゲットがブレイク状態中、かつその時点のブレイク弱体倍率が<color=#2BAD00>{CAL:0.32+1,100,2}%</color>以下の場合、その「混沌」ダメージのブレイク弱体倍率は<color=#2BAD00>{CAL:0.32+1,100,2}%</color>とみなされる。",
+     "チームに<color=#FFFFFF>[支援]</color>または他の<color=#FFFFFF>[異常]</color>メンバーがいる時に発動：\nカフカが敵に<color=#2EB6FF>「感電」</color>効果を付与する際、その効果の継続時間+3秒。『通常攻撃：無秩序のエコー』で<color=#2EB6FF>電気属性状態異常</color>の継続時間を最大13秒まで延長可能になる。\n接敵状態突入時、または他のメンバーが敵を状態異常にした時、カフカの開幕エネルギー自動回復が1.2Pt以上の場合、超過分0.12Ptにつき、自身の異常掌握+10Pt、最大+140Pt、継続時間30秒。重複して発動すると継続時間が更新される。"
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1651507": {
+    "level": 7,
+    "id": 1651507,
+    "name": [
+     "コアパッシブ：終幕のソナタ",
+     "追加能力：許しは慈悲に非ず"
+    ],
+    "desc": [
+     "カフカの異常マスタリー+<color=#2BAD00>90</color>Pt。『強化特殊スキル：宵闇の狩猟曲・レチタティーヴォ』または『強化特殊スキル：宵闇の狩猟曲・アリア』を発動した時、<color=#FFFFFF>「即興演奏」</color>を15Pt獲得する。<color=#FFFFFF>「即興演奏」</color>の所持上限は120Pt。\n状態異常にある敵が攻撃を発動する際、<color=#FFFFFF>「紫電」</color>が1回発動し、元の<color=#FFFFFF>「混沌」</color>効果3%分のダメージを与えると同時に、カフカの異常マスタリー<color=#2BAD00>460%</color>分のダメージを追加で与える。この効果は敵1体につき10秒に1回のみ発動可能。\nカフカの<color=#FFFFFF>「紫電」</color>によるダメージはすべて<color=#FFFFFF>「混沌」</color>ダメージとみなされる。<color=#FFFFFF>「紫電」</color>発動時、そのダメージを記録し、周囲の敵に最大3回跳躍する。跳躍するたびに、前回のダメージ50%分の<color=#FFFFFF>「混沌」</color>ダメージを与える。\n任意のメンバーが「混沌」ダメージを与えた時、ターゲットがブレイク状態でない場合、その「混沌」ダメージには<color=#2BAD00>35%</color>の特殊なブレイク弱体倍率ボーナスが計算される。\nターゲットがブレイク状態中、かつその時点のブレイク弱体倍率が<color=#2BAD00>{CAL:0.35+1,100,2}%</color>以下の場合、その「混沌」ダメージのブレイク弱体倍率は<color=#2BAD00>{CAL:0.35+1,100,2}%</color>とみなされる。",
+     "チームに<color=#FFFFFF>[支援]</color>または他の<color=#FFFFFF>[異常]</color>メンバーがいる時に発動：\nカフカが敵に<color=#2EB6FF>「感電」</color>効果を付与する際、その効果の継続時間+3秒。『通常攻撃：無秩序のエコー』で<color=#2EB6FF>電気属性状態異常</color>の継続時間を最大13秒まで延長可能になる。\n接敵状態突入時、または他のメンバーが敵を状態異常にした時、カフカの開幕エネルギー自動回復が1.2Pt以上の場合、超過分0.12Ptにつき、自身の異常掌握+10Pt、最大+140Pt、継続時間30秒。重複して発動すると継続時間が更新される。"
+    ],
+    "extra_property": {},
+    "potential": []
+   }
+  },
+  "materials": {
+   "1": {
+    "10": 5000
+   },
+   "2": {
+    "10": 12000,
+    "110511": 2
+   },
+   "3": {
+    "10": 28000,
+    "110511": 4
+   },
+   "4": {
+    "10": 60000,
+    "110009": 2,
+    "110511": 9
+   },
+   "5": {
+    "10": 100000,
+    "110009": 3,
+    "110511": 15
+   },
+   "6": {
+    "10": 200000,
+    "110009": 4,
+    "110511": 30
+   }
+  }
+ },
+ "skin": {
+  "3116510": {
+   "name": "カフカ・「謎に包まれたハンター」",
+   "desc": "寸分の狂いもない仕立てに、選び抜かれた上質な生地。\n星核ハンターの彼女は常にこの装いで、狩場から狩場へと渡り歩く。",
+   "obtain_desc": "",
+   "image": "IconRole1651"
+  }
+ },
+ "special_element_type": {},
+ "skill_list": {
+  "1651001": {
+   "name": "通常攻撃：苛み",
+   "desc": "<IconMap:Icon_Normal>",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  },
+  "1651002": {
+   "name": "通常攻撃：無秩序のエコー",
+   "desc": "<IconMap:Icon_Normal> （「即興演奏」90Pt以上の時に長押し）",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  },
+  "1651003": {
+   "name": "特殊スキル：宵闇の狩猟曲",
+   "desc": "<IconMap:Icon_Special>",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  },
+  "1651004": {
+   "name": "特殊スキル：宵闇の狩猟曲・カプリチオ",
+   "desc": "<IconMap:Icon_SpecialReady> （エネルギーが十分、かつ「狩りの序曲」状態でない時）",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  },
+  "1651005": {
+   "name": "強化特殊スキル：宵闇の狩猟曲・レチタティーヴォ",
+   "desc": "<IconMap:Icon_Normal> （「狩りの序曲」状態中に短押し）",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  },
+  "1651006": {
+   "name": "強化特殊スキル：宵闇の狩猟曲・アリア",
+   "desc": "<IconMap:Icon_SpecialReady> （「狩りの序曲」状態中に短押し）",
+   "element_type": 203,
+   "hit_type": 103,
+   "potential": []
+  },
+  "1651007": {
+   "name": "強化特殊スキル：宵闇の狩猟曲・レチタティーヴォ（最終段）",
+   "desc": "<IconMap:Icon_Normal> （「狩りの序曲」状態中に長押しし続けると、最終段を前倒しで発動）",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  },
+  "1651008": {
+   "name": "強化特殊スキル：宵闇の狩猟曲・アリア（最終段）",
+   "desc": "<IconMap:Icon_SpecialReady> （「狩りの序曲」状態中に長押しし続けると、最終段を前倒しで発動）",
+   "element_type": 203,
+   "hit_type": 103,
+   "potential": []
+  },
+  "1651009": {
+   "name": "回避：影追い",
+   "desc": "<IconMap:Icon_Evade>",
+   "element_type": 0,
+   "hit_type": 0,
+   "potential": []
+  },
+  "1651010": {
+   "name": "ダッシュ攻撃：略奪",
+   "desc": "<IconMap:Icon_Evade> ; <IconMap:Icon_Normal>",
+   "element_type": 203,
+   "hit_type": 103,
+   "potential": []
+  },
+  "1651011": {
+   "name": "回避反撃：瞬き",
+   "desc": "<IconMap:Icon_Evade> （極限回避成功） ; <IconMap:Icon_Normal>",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  },
+  "1651012": {
+   "name": "連携スキル：月下の協奏曲",
+   "desc": "<IconMap:Icon_QTE>",
+   "element_type": 203,
+   "hit_type": 103,
+   "potential": []
+  },
+  "1651013": {
+   "name": "終結スキル：昨日へ捧ぐ挽歌",
+   "desc": "<IconMap:Icon_UltimateReady>",
+   "element_type": 203,
+   "hit_type": 102,
+   "potential": []
+  },
+  "1651014": {
+   "name": "クイック支援：戯れ",
+   "desc": "<IconMap:Icon_Switch>（クイック支援の発動条件を満たした時）",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  },
+  "1651015": {
+   "name": "パリィ支援：支配",
+   "desc": "<IconMap:Icon_Switch>（パリィ支援の発動条件を満たした時）",
+   "element_type": 0,
+   "hit_type": 0,
+   "potential": []
+  },
+  "1651016": {
+   "name": "支援突撃：独白",
+   "desc": "<IconMap:Icon_Normal> （パリィ支援を発動した後に）",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  }
+ },
+ "skill_priority": [
+  {
+   "id": 1651001,
+   "avatar_id": 1651,
+   "first_priority": [
+    5,
+    1
+   ],
+   "second_priority": [
+    0,
+    3
+   ],
+   "third_priority": [
+    6,
+    2
+   ],
+   "potential_levels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "fairy_recommend": {
+  "slot4": 31300,
+  "slot2": 33400,
+  "slot_sub": 31800,
+  "part_sub_list": [
+   31203,
+   12102
+  ],
+  "alt_build": [
+   {
+    "suit_list": [
+     31300,
+     33400
+    ],
+    "part_sub_list": [
+     31203
+    ]
+   },
+   {
+    "suit_list": [
+     31800,
+     31600
+    ],
+    "part_sub_list": [
+     31803,
+     12102
+    ]
+   },
+   {
+    "suit_list": [],
+    "part_sub_list": [
+     30502
+    ]
+   }
+  ],
+  "part4": {
+   "prop": 31203,
+   "name": "異常マスタリー",
+   "format": "{0:0}",
+   "icon": "UI/Sprite/A1DynamicLoad/IconAttribute/UnPacker/Role/IconElementMystery.png"
+  },
+  "part5": {
+   "prop": 30502,
+   "name": "エネルギー自動回復",
+   "format": "{0:0.#%}",
+   "icon": "UI/Sprite/A1DynamicLoad/IconAttribute/UnPacker/Role/IconSpRecover.png"
+  },
+  "part6": {
+   "prop": 31803,
+   "name": "電気属性ダメージボーナス",
+   "format": "{0:0.#%}",
+   "icon": "UI/Sprite/A1DynamicLoad/IconGeneralBuff/Packer/IconThunder.png"
+  },
+  "part_sub": {
+   "prop": 12102,
+   "name": "攻撃力",
+   "format": "{0:0.#%}",
+   "icon": "UI/Sprite/A1DynamicLoad/IconAttribute/UnPacker/Role/IconAttack.png"
+  }
+ },
+ "strategy": [
+  "03",
+  "<IconMap:Icon_GeneralBuff_Thunder>電気属性、<IconMap:Icon_AvatarClass_Anomaly>表異常アタッカー",
+  "<Term:1000050>「紫電」</Term>で周囲の敵に追加の<Term:3000003>「混沌」</Term>ダメージ",
+  "ブレイク外でも「混沌」ダメージにブレイク弱体倍率を適用可能"
+ ],
+ "potential": [],
+ "potential_detail": {},
+ "level": {
+  "1": {
+   "hp_max": 0,
+   "attack": 0,
+   "defence": 0,
+   "level_max": 10,
+   "level_min": 0,
+   "materials": {
+    "10": 24000,
+    "100213": 4
+   }
+  },
+  "2": {
+   "hp_max": 430,
+   "attack": 45,
+   "defence": 34,
+   "level_max": 20,
+   "level_min": 10,
+   "materials": {
+    "10": 56000,
+    "100223": 12
+   }
+  },
+  "3": {
+   "hp_max": 859,
+   "attack": 90,
+   "defence": 68,
+   "level_max": 30,
+   "level_min": 20,
+   "materials": {
+    "10": 120000,
+    "100223": 20
+   }
+  },
+  "4": {
+   "hp_max": 1289,
+   "attack": 134,
+   "defence": 101,
+   "level_max": 40,
+   "level_min": 30,
+   "materials": {
+    "10": 200000,
+    "100233": 10
+   }
+  },
+  "5": {
+   "hp_max": 1719,
+   "attack": 179,
+   "defence": 135,
+   "level_max": 50,
+   "level_min": 40,
+   "materials": {
+    "10": 400000,
+    "100233": 20
+   }
+  },
+  "6": {
+   "hp_max": 2149,
+   "attack": 224,
+   "defence": 169,
+   "level_max": 60,
+   "level_min": 50,
+   "materials": {}
+  }
+ },
+ "extra_level": {
+  "1": {
+   "max_level": 15,
+   "extra": {
+    "12101": {
+     "prop": 12101,
+     "name": "基礎攻撃力",
+     "format": "{0:0.#}",
+     "value": 0
+    },
+    "31201": {
+     "prop": 31201,
+     "name": "異常マスタリー",
+     "format": "{0:0}",
+     "value": 18
+    }
+   }
+  },
+  "2": {
+   "max_level": 25,
+   "extra": {
+    "12101": {
+     "prop": 12101,
+     "name": "基礎攻撃力",
+     "format": "{0:0.#}",
+     "value": 25
+    },
+    "31201": {
+     "prop": 31201,
+     "name": "異常マスタリー",
+     "format": "{0:0}",
+     "value": 18
+    }
+   }
+  },
+  "3": {
+   "max_level": 35,
+   "extra": {
+    "12101": {
+     "prop": 12101,
+     "name": "基礎攻撃力",
+     "format": "{0:0.#}",
+     "value": 25
+    },
+    "31201": {
+     "prop": 31201,
+     "name": "異常マスタリー",
+     "format": "{0:0}",
+     "value": 36
+    }
+   }
+  },
+  "4": {
+   "max_level": 45,
+   "extra": {
+    "12101": {
+     "prop": 12101,
+     "name": "基礎攻撃力",
+     "format": "{0:0.#}",
+     "value": 50
+    },
+    "31201": {
+     "prop": 31201,
+     "name": "異常マスタリー",
+     "format": "{0:0}",
+     "value": 36
+    }
+   }
+  },
+  "5": {
+   "max_level": 55,
+   "extra": {
+    "12101": {
+     "prop": 12101,
+     "name": "基礎攻撃力",
+     "format": "{0:0.#}",
+     "value": 50
+    },
+    "31201": {
+     "prop": 31201,
+     "name": "異常マスタリー",
+     "format": "{0:0}",
+     "value": 54
+    }
+   }
+  },
+  "6": {
+   "max_level": 60,
+   "extra": {
+    "12101": {
+     "prop": 12101,
+     "name": "基礎攻撃力",
+     "format": "{0:0.#}",
+     "value": 75
+    },
+    "31201": {
+     "prop": 31201,
+     "name": "異常マスタリー",
+     "format": "{0:0}",
+     "value": 54
+    }
+   }
+  }
+ },
+ "level_exp": [
+  50,
+  150,
+  250,
+  400,
+  600,
+  800,
+  1000,
+  1250,
+  1500,
+  1800,
+  1935,
+  2065,
+  2200,
+  2335,
+  2465,
+  2600,
+  2735,
+  2865,
+  3000,
+  4680,
+  4975,
+  5265,
+  5560,
+  5855,
+  6145,
+  6440,
+  6735,
+  7025,
+  7320,
+  10800,
+  11400,
+  12000,
+  12600,
+  13200,
+  13800,
+  14400,
+  15000,
+  15600,
+  16200,
+  17100,
+  18300,
+  19500,
+  20700,
+  21900,
+  23100,
+  24300,
+  25500,
+  26700,
+  27900,
+  34200,
+  36600,
+  39000,
+  41400,
+  43800,
+  46200,
+  48600,
+  51000,
+  53400,
+  55800,
+  0
+ ],
+ "live2_d": "UISpineKafka"
+}

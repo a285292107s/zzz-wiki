@@ -1431,6 +1431,11 @@
      "potential": []
     },
     {
+     "name": "反制支援：铁壁压制",
+     "desc": "自身或前场角色即将被部分敌人的控制技攻击时，点按 <IconMap:Icon_Switch> 发动：\n与怪物进行角力，角力成功后，化解敌人的控制技并造成<color=#F0D12B>物理伤害</color>；\n招式发动期间拥有无敌效果；\n招式发动后，点按 <IconMap:Icon_Normal> 可以直接发动<color=#FFFFFF>[支援突击：支援之锋]</color>。",
+     "potential": []
+    },
+    {
      "name": "快速支援：变道支援",
      "param": [
       {
@@ -1623,6 +1628,64 @@
          "rp_recovery": 0,
          "rp_recovery_growth": 0,
          "ether_purify": 18500
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "反制支援：铁壁压制",
+     "param": [
+      {
+       "name": "伤害倍率",
+       "desc": "{Skill:1071025, Prop:1001}",
+       "param": {
+        "1071025": {
+         "main": 92620,
+         "growth": 8420,
+         "format": "%",
+         "damage_percentage": 92620,
+         "damage_percentage_growth": 8420,
+         "stun_ratio": 72440,
+         "stun_ratio_growth": 3300,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2324850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 70523,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 37837
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "失衡倍率",
+       "desc": "{Skill:1071025, Prop:1002}",
+       "param": {
+        "1071025": {
+         "main": 72440,
+         "growth": 3300,
+         "format": "%",
+         "damage_percentage": 92620,
+         "damage_percentage_growth": 8420,
+         "stun_ratio": 72440,
+         "stun_ratio_growth": 3300,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2324850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 70523,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 37837
         }
        },
        "potential": []
@@ -1955,6 +2018,13 @@
    "desc": "<IconMap:Icon_Normal>（发动招架支援后）",
    "element_type": 200,
    "hit_type": 102,
+   "potential": []
+  },
+  "1071015": {
+   "name": "反制支援：蛮力压制",
+   "desc": "<IconMap:Icon_Switch>（触发反制支援时）",
+   "element_type": 0,
+   "hit_type": 0,
    "potential": []
   }
  },

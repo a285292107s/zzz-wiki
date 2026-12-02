@@ -5,11 +5,11 @@
  * 把取景切成「目的地取景」。宽度断点与环境无关的推理都收在这里，组件只负责调它。
  *
  * 两个状态：
- *   · 常态         —— 用该图自己的 9:16 校准（pos / originY / zoom），见 IMG_GUIDE.md
- *   · 起飞前变形态 —— 切到「桌面详情页 hero 的取景」：hero 画幅的 object-position 双轴平移、
- *                     不缩放（详情页 hero 只做 cover 平移，见 IMG_GUIDE.md 的 hero 模式）
+ *   · 常态         —— 用该图自己的 9:16 校准（pos / originX / originY / zoom），见 IMG_GUIDE.md
+ *   · 起飞前变形态 —— 切到「桌面详情页 hero 的取景」：hero 画幅的取景参数原样上屏，
+ *                     与降落端同一套 CSS（见 IMG_GUIDE.md 的 hero 模式）
  *
- * **为什么窄屏不做变形**：变形目标（桌面详情页 hero 的取景，hero 画幅、只平移不缩放）只在桌面
+ * **为什么窄屏不做变形**：变形目标（桌面详情页 hero 的取景，hero 画幅）只在桌面
  * 等于降落端。窄屏详情头图（AgentHead 手机端）套用的是 9:16 母版校准，目的地取景就等于卡片
  * 自己的校准取景 —— 变形到桌面 hero 的取景反而把画推离目的地：实测（390×844，源图可见分数区间）
  *   卡片校准态 y 0–0.7722（= 窄屏详情页 y 0–0.7722，逐像素一致）
@@ -23,32 +23,36 @@
  * 因此本模块不重复声明断点数字。
  * ============================================================ */
 
-import { framingTransform } from './cameraRect'
+import { framingOriginX, framingTransform } from './cameraRect'
 
 /** 逐图 9:16 校准参数（featured-pool.json 的 modes['9:16']），结构类型以便本模块不依赖上层 */
 export interface DeckCalibration {
   pos: string
   zoom: number
   originY: number
+  originX?: number
   flipH?: boolean
 }
 
 export interface DeckDestination {
   pos: string
   posY: string
+  zoom: number
+  originY: number
+  originX?: number
   flipH?: boolean
 }
 
 const DEFAULT_CALIBRATION: DeckCalibration = { pos: '50%', zoom: 1, originY: 50 }
-const DEFAULT_DESTINATION: DeckDestination = { pos: '50%', posY: '50%' }
+const DEFAULT_DESTINATION: DeckDestination = { pos: '50%', posY: '50%', zoom: 1, originY: 50 }
 
-/** 桌面详情页 hero 的取景：cover + 双轴平移、不缩放（与 AgentHead 桌面端同一套） */
+/** 桌面详情页 hero 的取景：cover + pos/posY/zoom/originX/originY（与 AgentHead 桌面端同一套） */
 function destinationStyle(destination: DeckDestination | undefined): Record<string, string> {
   const d = destination ?? DEFAULT_DESTINATION
   return {
     objectPosition: `${d.pos} ${d.posY}`,
-    transformOrigin: '50% 50%',
-    transform: framingTransform({ zoom: 1, flipH: d.flipH }),
+    transformOrigin: `${framingOriginX(d)}% ${d.originY}%`,
+    transform: framingTransform({ zoom: d.zoom, flipH: d.flipH }),
   }
 }
 
@@ -71,7 +75,7 @@ export function deckFigureStyle(
   const c = calibration ?? DEFAULT_CALIBRATION
   return {
     objectPosition: c.pos,
-    transformOrigin: `50% ${c.originY}%`,
+    transformOrigin: `${framingOriginX(c)}% ${c.originY}%`,
     transform: framingTransform(c),
   }
 }

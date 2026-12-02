@@ -1091,6 +1091,11 @@
      "potential": []
     },
     {
+     "name": "カウンター支援：雷鳴鎮圧",
+     "desc": "自身または出場中のメンバーが一部の敵の「封殺スキル」を受ける直前に、 <IconMap:Icon_Switch> を押して発動：\n敵と「競り合い」状態に突入する。「競り合い」に成功すると、敵の「封殺スキル」を無効化し、<color=#2EB6FF>電気属性ダメージ</color>を与える。\nスキル発動中、無敵効果を得る。\nスキル発動後に <IconMap:Icon_Normal> を押すと、<color=#FFFFFF>『支援突撃：裁くは治安の名のもとに』</color>を直接発動できる。",
+     "potential": []
+    },
+    {
      "name": "クイック支援：武力支援",
      "param": [
       {
@@ -1283,6 +1288,64 @@
          "rp_recovery": 0,
          "rp_recovery_growth": 0,
          "ether_purify": 22667
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "カウンター支援：雷鳴鎮圧",
+     "param": [
+      {
+       "name": "ダメージ倍率",
+       "desc": "{Skill:1271020, Prop:1001}",
+       "param": {
+        "1271020": {
+         "main": 84200,
+         "growth": 7660,
+         "format": "%",
+         "damage_percentage": 84200,
+         "damage_percentage_growth": 7660,
+         "stun_ratio": 65860,
+         "stun_ratio_growth": 3000,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2324850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 70523,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 37837
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "ブレイク倍率",
+       "desc": "{Skill:1271020, Prop:1002}",
+       "param": {
+        "1271020": {
+         "main": 65860,
+         "growth": 3000,
+         "format": "%",
+         "damage_percentage": 84200,
+         "damage_percentage_growth": 7660,
+         "stun_ratio": 65860,
+         "stun_ratio_growth": 3000,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2324850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 70523,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 37837
         }
        },
        "potential": []
@@ -1594,6 +1657,13 @@
    "desc": "<IconMap:Icon_Normal>（パリィ支援を発動した後に）",
    "element_type": 203,
    "hit_type": 101,
+   "potential": []
+  },
+  "1271012": {
+   "name": "カウンター支援：雷鳴鎮圧",
+   "desc": "<IconMap:Icon_Switch>（カウンター支援の発動条件を満たした時）",
+   "element_type": 0,
+   "hit_type": 0,
    "potential": []
   }
  },

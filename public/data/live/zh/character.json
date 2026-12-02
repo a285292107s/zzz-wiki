@@ -117,7 +117,7 @@
   "hits": [
    101
   ],
-  "camp": 18,
+  "camp": 101,
   "icon": "IconRoleGeneral05",
   "potential": [
    104100,
@@ -784,7 +784,7 @@
   "hits": [
    103
   ],
-  "camp": 20,
+  "camp": 103,
   "icon": "IconRoleGeneral23",
   "potential": [],
   "en": "Zhu Yuan",
@@ -815,7 +815,7 @@
   "hits": [
    102
   ],
-  "camp": 20,
+  "camp": 103,
   "icon": "IconRoleGeneral29",
   "potential": [],
   "en": "Qingyi",
@@ -846,7 +846,7 @@
   "hits": [
    101
   ],
-  "camp": 20,
+  "camp": 103,
   "icon": "IconRoleGeneral24",
   "potential": [
    126100,
@@ -890,7 +890,7 @@
   "hits": [
    101
   ],
-  "camp": 20,
+  "camp": 103,
   "icon": "IconRoleGeneral30",
   "potential": [],
   "en": "Seth",
@@ -984,7 +984,7 @@
    103,
    101
   ],
-  "camp": 18,
+  "camp": 101,
   "icon": "IconRoleGeneral49",
   "potential": [],
   "en": "Orphie & Magus",
@@ -1085,7 +1085,14 @@
   ],
   "camp": 9,
   "icon": "IconRoleGeneral41",
-  "potential": [],
+  "potential": [
+   133100,
+   133101,
+   133102,
+   133103,
+   133104,
+   133105
+  ],
   "en": "Vivian",
   "skin": {
    "3113310": {
@@ -1182,7 +1189,7 @@
   "hits": [
    103
   ],
-  "camp": 18,
+  "camp": 101,
   "icon": "IconRoleGeneral39",
   "potential": [],
   "en": "Trigger",
@@ -1252,7 +1259,7 @@
   "hits": [
    101
   ],
-  "camp": 19,
+  "camp": 102,
   "icon": "IconRoleGeneral40",
   "potential": [
    138100,
@@ -1292,7 +1299,14 @@
   ],
   "camp": 10,
   "icon": "IconRoleGeneral43",
-  "potential": [],
+  "potential": [
+   139100,
+   139101,
+   139102,
+   139103,
+   139104,
+   139105
+  ],
   "en": "Ju Fufu",
   "skin": {
    "3113910": {
@@ -1540,7 +1554,7 @@
    101,
    102
   ],
-  "camp": 18,
+  "camp": 101,
   "icon": "IconRoleGeneral48",
   "potential": [],
   "en": "Seed",
@@ -1762,7 +1776,7 @@
   "hits": [
    101
   ],
-  "camp": 21,
+  "camp": 104,
   "icon": "IconRoleGeneral60",
   "potential": [],
   "en": "Cissia",
@@ -1886,7 +1900,7 @@
   "hits": [
    101
   ],
-  "camp": 22,
+  "camp": 105,
   "icon": "IconRoleGeneral64",
   "potential": [],
   "en": "Velina",
@@ -1923,7 +1937,7 @@
   "hits": [
    102
   ],
-  "camp": 22,
+  "camp": 105,
   "icon": "IconRoleGeneral65",
   "potential": [],
   "en": "Norma",
@@ -2003,7 +2017,7 @@
   "hits": [
    103
   ],
-  "camp": 23,
+  "camp": 106,
   "icon": "IconRoleGeneral66",
   "potential": [],
   "en": "Sigrid",
@@ -2028,6 +2042,45 @@
   "Id": 1591,
   "camp_name": "罗斯凯利法·空域巡戍局"
  },
+ "1601": {
+  "code": "Sunbringer",
+  "rank": 4,
+  "type": 7,
+  "element": 201,
+  "hit": 101,
+  "elements": [
+   201
+  ],
+  "hits": [
+   101
+  ],
+  "camp": 16,
+  "icon": "IconRoleGeneral1601",
+  "potential": [],
+  "en": "Sunbringer",
+  "spelement": "UI/Sprite/A1DynamicLoad/IconGeneralBuff/Packer/IconGenesisFlare.png",
+  "skin": {
+   "3116010": {
+    "name": "Sunbringer: Vestiges of Dawn",
+    "desc": "She who brought the sun once fell into a place devoid of light. But fear not, for a glimmer of dawn remains, and she shall one day illuminate the darkness once more.",
+    "obtain_desc": "",
+    "image": "IconRole1601"
+   },
+   "3116011": {
+    "name": "Sunbringer: Moonlit Promenade",
+    "desc": "The streets wind on endlessly, aglow with inviting lights.\nThe guardian descends from the towering lighthouse and into the lively streets below.\nNot out of duty, nor burdened by responsibility.\nThey simply strolled on, somehow wishing they could remember a night like this — so bright, so ordinary, beneath the stars and the moon.",
+    "obtain_desc": "",
+    "image": "IconRole1601_01"
+   }
+  },
+  "desc": "Eldreda Sunbringer, Administrative Director of Roscaelifer's Administrative Affairs Department, and the highest authority in Roscaelifer.\n\nOf the three Sunbringers, Eldreda undoubtedly bears the closest resemblance to the original Sunbringer, whether in appearance, leadership, or her somewhat stern demeanor. Unsurprisingly, the residents of Roscaelifer regard her as the original Sunbringer's most direct successor.\n\nAccording to her two sisters, Eldreda is strong, disciplined, and trusted by those around her. As a result, she tends to see everything concerning Roscaelifer as her personal responsibility, including the safety of Lindverne and Dracaene, whom she feels duty-bound to protect.\n\nFor the longest time, the Sunbringers believed they had only one secret to protect: their true identities as Enchainers. That was until Eldreda became the first to uncover another truth. They weren't copies of the original Sunbringer, but three entirely new lives born when she divided her Karma Core into three. The Hive Lord Hollow had never truly dissipated, either. Instead, through the original Sunbringer's sacrifice, it had become the source of Rosetta Data.\n\nEldreda once tried to follow in the original Sunbringer's footsteps, sacrificing herself to save Roscaelifer from disaster. But now, she's found a new answer. Perhaps seeking a future of her own alongside her sisters is what their mother truly wanted for them all along.",
+  "ko": "태양을 가져온 자",
+  "zh": "挽昼",
+  "ja": "サンブリンガー",
+  "Id": 1601,
+  "special_element": "燎源",
+  "camp_name": "罗斯凯利法"
+ },
  "1611": {
   "code": "Claret",
   "rank": 4,
@@ -2041,7 +2094,7 @@
    101,
    102
   ],
-  "camp": 24,
+  "camp": 107,
   "icon": "IconRoleGeneral1611",
   "potential": [],
   "en": "Claret",
@@ -2072,7 +2125,7 @@
   "hits": [
    102
   ],
-  "camp": 24,
+  "camp": 107,
   "icon": "IconRoleGeneral68",
   "potential": [],
   "en": "Roxy",
@@ -2170,5 +2223,74 @@
   "ja": "フィオニー",
   "Id": 1641,
   "camp_name": "坎卜斯黑枝"
+ },
+ "1651": {
+  "code": "Kafka",
+  "rank": 4,
+  "type": 3,
+  "element": 203,
+  "hit": 101,
+  "elements": [
+   203
+  ],
+  "hits": [
+   101
+  ],
+  "camp": 18,
+  "icon": "IconRoleGeneral1651",
+  "potential": [],
+  "en": "Kafka",
+  "skin": {
+   "3116510": {
+    "name": "Kafka: Miststalker",
+    "desc": "Expertly tailored and made from the finest materials, this is the outfit the Stellaron Hunter always wears when moving between hunting grounds.",
+    "obtain_desc": "",
+    "image": "IconRole1651"
+   }
+  },
+  "desc": "Kafka, a mysterious \"hunter\" and beautiful assassin who rarely goes without a smile.\n\nShe's proficient with an extensive range of weapons, including knives, swords, and firearms, and excels at taking on multiple enemies at once. Rumor has it she also possesses an ability known as \"Spirit Whisper,\" which allows her to manipulate people's minds, ensnaring her prey like a spider weaving its web. Few can escape her clutches.\n\nEnigmatic, elegant, and ruthless. It's as though these words were made to describe Kafka. Even upon first meeting her, people can sense just how dangerous she is. Yet none of this diminishes her allure. Wherever she goes, she effortlessly commands everyone's attention. Some call it playing with people's hearts, while others believe it's simply how this \"hunter\" lures her prey into her web.",
+  "ko": "카프카",
+  "zh": "卡芙卡",
+  "ja": "カフカ",
+  "Id": 1651,
+  "camp_name": "未明界域"
+ },
+ "1661": {
+  "code": "Robin",
+  "rank": 4,
+  "type": 5,
+  "element": 205,
+  "hit": 102,
+  "elements": [
+   205
+  ],
+  "hits": [
+   102,
+   103
+  ],
+  "camp": 18,
+  "icon": "IconRoleGeneral1661",
+  "potential": [],
+  "en": "Robin",
+  "skin": {
+   "3116610": {
+    "name": "Robin: Featherlight Harmony",
+    "desc": "Birds are born with no shackles, then what fetters my fate...\nSoaring past the night, gently wipe the sorrow off my life.",
+    "obtain_desc": "",
+    "image": "IconRole1661"
+   },
+   "3116611": {
+    "name": "Robin: Cosmic Beat",
+    "desc": "Look, stars are near when you feel the beat.\nWe're bound for a greater height, no more ties.",
+    "obtain_desc": "",
+    "image": "IconRole1661_01"
+   }
+  },
+  "desc": "Robin, a renowned actress in New Eridu, best known for her role in \"Ere Prophecy Ends.\" (Unverified: No information about her can be found in any of New Eridu's publicly accessible databases.)\n\nUpon meeting her for the first time, most people might find themselves a little puzzled. Despite having no recollection of anything she's ever appeared in, they somehow have no doubt that she's a \"big star.\"\n\nYet those doubts tend to fade as they get to know her better. Whether it's the professionalism she displays on set or the warmth and composure she brings to every interaction, Robin always seems to win over everyone around her with ease. And that perfectly measured smile of hers? It's simply irresistible.\n\nPerhaps that's what star power is all about.",
+  "ko": "로빈",
+  "zh": "知更鸟",
+  "ja": "ロビン",
+  "Id": 1661,
+  "camp_name": "未明界域"
  }
 }

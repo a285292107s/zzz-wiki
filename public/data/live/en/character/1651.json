@@ -1,0 +1,2262 @@
+{
+ "id": 1651,
+ "icon": "IconRole1651",
+ "name": "Kafka",
+ "code_name": "Kafka",
+ "rarity": 4,
+ "weapon_type": {
+  "3": "Anomaly"
+ },
+ "element_type": {
+  "203": "Electric"
+ },
+ "hit_type": {
+  "101": "Slash"
+ },
+ "camp": {
+  "18": "Unknown Realm"
+ },
+ "gender": 2,
+ "partner_info": {
+  "birthday": "",
+  "full_name": "Kafka",
+  "gender": "",
+  "icon_path": "UI/Sprite/A1DynamicLoad/IconRoleCircle/UnPacker/IconRoleCircle1651.png",
+  "inter_knot_icon": "Assets/NapResources/UI/Sprite/A1DynamicLoad/InterKnot/UnPacker/IconInterknotAvatar/IconInterKnotRole1651.png",
+  "impression_f": "How strange... Whenever the Bangboo see Madam Kafka, they always tremble as they approach her, hoping she'll give them a pat on the head...",
+  "impression_m": "Ahem... I suppose that's just part of Madam Kafka's charm.",
+  "impressions": [],
+  "profile_desc": "Kafka, a mysterious \"hunter\" and beautiful assassin who rarely goes without a smile.\n\nShe's proficient with an extensive range of weapons, including knives, swords, and firearms, and excels at taking on multiple enemies at once. Rumor has it she also possesses an ability known as \"Spirit Whisper,\" which allows her to manipulate people's minds, ensnaring her prey like a spider weaving its web. Few can escape her clutches.\n\nEnigmatic, elegant, and ruthless. It's as though these words were made to describe Kafka. Even upon first meeting her, people can sense just how dangerous she is. Yet none of this diminishes her allure. Wherever she goes, she effortlessly commands everyone's attention. Some call it playing with people's hearts, while others believe it's simply how this \"hunter\" lures her prey into her web.",
+  "role_icon": "IconRole/UnPacker/IconRole1651",
+  "stature": "",
+  "unlock_condition": [
+   "Obtain Agent",
+   "Complete Main Story Season 3 Chapter 5",
+   "Complete the \"Anby's Problem\" commission"
+  ],
+  "trust_lv": {}
+ },
+ "stats": {
+  "armor": 0,
+  "armor_growth": 0,
+  "attack": 126,
+  "attack_growth": 75860,
+  "avatar_piece_id": 5651,
+  "break_stun": 86,
+  "crit": 500,
+  "crit_damage": 5000,
+  "crit_dmg_res": 0,
+  "crit_res": 0,
+  "defence": 49,
+  "defence_growth": 66882,
+  "element_abnormal_power": 112,
+  "element_mystery": 114,
+  "endurance": 0,
+  "hp_growth": 849779,
+  "hp_max": 626,
+  "pen_delta": 0,
+  "pen_rate": 0,
+  "rbl": 1,
+  "rbl_correction_factor": 10000,
+  "rbl_probability": 0,
+  "shield": 0,
+  "shield_growth": 0,
+  "sp_bar_point": 120,
+  "sp_recover": 120,
+  "stun": 0,
+  "tags": [
+   "Kafka",
+   "Cut",
+   "Electric",
+   "Female",
+   "Camp18",
+   "Size3",
+   "AidTypeParry",
+   "Kafka",
+   "EtherEyesSize3"
+  ],
+  "rp_max": 0,
+  "rp_recover": 0,
+  "ep_max": 0,
+  "ep_recover": 0,
+  "sharp_critical_damage": 0
+ },
+ "skill": {
+  "basic": {
+   "description": [
+    {
+     "name": "Basic Attack: Torture",
+     "desc": "Press <IconMap:Icon_Normal> to activate:\nLaunches up to 4 attacks forward, dealing <color=#2EB6FF>Electric DMG</color>.\nWhen the final hit of the 4th attack hits an enemy affected by an Attribute Anomaly, it triggers 1 instance of <Term:1000050><color=#FFFFFF>Lightning Surge</color></Term>, dealing DMG equal to 1% of the original <color=#FFFFFF>Disorder</color> DMG, plus additional DMG equal to <color=#2BAD00>{CAL:110+AvatarSkillLevel(0)*10,1,2}%</color> of Kafka's Anomaly Proficiency.\nAnti-Interrupt Level is increased during the 3rd and 4th attacks.",
+     "potential": []
+    },
+    {
+     "name": "Basic Attack: Discordant Echo",
+     "desc": "When <Term:1000044><color=#FFFFFF>Improvised Performance</color></Term> reaches at least 90 points, consume 90 points of <color=#FFFFFF>Improvised Performance</color> and hold <IconMap:Icon_Normal> to activate:\nDeals massive <color=#2EB6FF>Electric DMG</color> to enemies in an area ahead.\nWhen the final hit of the attack hits an enemy affected by an <color=#2EB6FF>Electric Attribute Anomaly</color>, it does not trigger an Attribute Anomaly, but instead extends the duration of the <color=#2EB6FF>Electric Attribute Anomaly</color> by 3s, up to a maximum of 10s.\nWhen the final hit of the attack hits an enemy affected by an Attribute Anomaly, it triggers a special <color=#FFFFFF>Disorder</color> effect called <color=#FFFFFF>Polarity Disorder</color>, dealing DMG equal to 25% of the original <color=#FFFFFF>Disorder</color> DMG, plus additional DMG equal to <color=#2BAD00>{CAL:14.2+AvatarSkillLevel(0)*1.15,100,2}%</color> of Kafka's Anomaly Proficiency. <color=#FFFFFF>Polarity Disorder</color> does not remove the target's Attribute Anomaly.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Basic Attack: Torture",
+     "param": [
+      {
+       "name": "1st-Hit DMG Multiplier",
+       "desc": "{Skill:1651001, Prop:1001}",
+       "param": {
+        "1651001": {
+         "main": 7010,
+         "growth": 640,
+         "format": "%",
+         "damage_percentage": 7010,
+         "damage_percentage_growth": 640,
+         "stun_ratio": 3860,
+         "stun_ratio_growth": 180,
+         "sp_recovery": 18010,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 117150,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 3946,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 3501
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "2nd-Hit DMG Multiplier",
+       "desc": "{Skill:1651002, Prop:1001}",
+       "param": {
+        "1651002": {
+         "main": 8680,
+         "growth": 790,
+         "format": "%",
+         "damage_percentage": 8680,
+         "damage_percentage_growth": 790,
+         "stun_ratio": 5390,
+         "stun_ratio_growth": 250,
+         "sp_recovery": 15590,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 127050,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5283,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 4898
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "3rd-Hit DMG Multiplier",
+       "desc": "{Skill:1651003, Prop:1001}",
+       "param": {
+        "1651003": {
+         "main": 15690,
+         "growth": 1430,
+         "format": "%",
+         "damage_percentage": 15690,
+         "damage_percentage_growth": 1430,
+         "stun_ratio": 9250,
+         "stun_ratio_growth": 430,
+         "sp_recovery": 33620,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 243925,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 9236,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 8403
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "4th-Hit DMG Multiplier",
+       "desc": "{Skill:1651004, Prop:1001}",
+       "param": {
+        "1651004": {
+         "main": 40830,
+         "growth": 3720,
+         "format": "%",
+         "damage_percentage": 40830,
+         "damage_percentage_growth": 3720,
+         "stun_ratio": 25150,
+         "stun_ratio_growth": 1150,
+         "sp_recovery": 75590,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 603075,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 24738,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 22864
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "1st-Hit Daze Multiplier",
+       "desc": "{Skill:1651001, Prop:1002}",
+       "param": {
+        "1651001": {
+         "main": 3860,
+         "growth": 180,
+         "format": "%",
+         "damage_percentage": 7010,
+         "damage_percentage_growth": 640,
+         "stun_ratio": 3860,
+         "stun_ratio_growth": 180,
+         "sp_recovery": 18010,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 117150,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 3946,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 3501
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "2nd-Hit Daze Multiplier",
+       "desc": "{Skill:1651002, Prop:1002}",
+       "param": {
+        "1651002": {
+         "main": 5390,
+         "growth": 250,
+         "format": "%",
+         "damage_percentage": 8680,
+         "damage_percentage_growth": 790,
+         "stun_ratio": 5390,
+         "stun_ratio_growth": 250,
+         "sp_recovery": 15590,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 127050,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5283,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 4898
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "3rd-Hit Daze Multiplier",
+       "desc": "{Skill:1651003, Prop:1002}",
+       "param": {
+        "1651003": {
+         "main": 9250,
+         "growth": 430,
+         "format": "%",
+         "damage_percentage": 15690,
+         "damage_percentage_growth": 1430,
+         "stun_ratio": 9250,
+         "stun_ratio_growth": 430,
+         "sp_recovery": 33620,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 243925,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 9236,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 8403
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "4th-Hit Daze Multiplier",
+       "desc": "{Skill:1651004, Prop:1002}",
+       "param": {
+        "1651004": {
+         "main": 25150,
+         "growth": 1150,
+         "format": "%",
+         "damage_percentage": 40830,
+         "damage_percentage_growth": 3720,
+         "stun_ratio": 25150,
+         "stun_ratio_growth": 1150,
+         "sp_recovery": 75590,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 603075,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 24738,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 22864
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Additional DMG Multiplier",
+       "desc": "{CAL:110+AvatarSkillLevel(0)*10,1,2}%",
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "Basic Attack: Discordant Echo",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1651005, Prop:1001}",
+       "param": {
+        "1651005": {
+         "main": 107340,
+         "growth": 9760,
+         "format": "%",
+         "damage_percentage": 107340,
+         "damage_percentage_growth": 9760,
+         "stun_ratio": 29340,
+         "stun_ratio_growth": 1340,
+         "sp_recovery": 96020,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 733700,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 39270,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 26671
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1651005, Prop:1002}",
+       "param": {
+        "1651005": {
+         "main": 29340,
+         "growth": 1340,
+         "format": "%",
+         "damage_percentage": 107340,
+         "damage_percentage_growth": 9760,
+         "stun_ratio": 29340,
+         "stun_ratio_growth": 1340,
+         "sp_recovery": 96020,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 733700,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 39270,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 26671
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Additional DMG Multiplier",
+       "desc": "{CAL:14.2+AvatarSkillLevel(0)*1.15,100,2}%",
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100113": 2
+    },
+    "2": {
+     "10": 3000,
+     "100113": 3
+    },
+    "3": {
+     "10": 6000,
+     "100123": 2
+    },
+    "4": {
+     "10": 9000,
+     "100123": 3
+    },
+    "5": {
+     "10": 12000,
+     "100123": 4
+    },
+    "6": {
+     "10": 18000,
+     "100123": 6
+    },
+    "7": {
+     "10": 45000,
+     "100133": 5
+    },
+    "8": {
+     "10": 67500,
+     "100133": 8
+    },
+    "9": {
+     "10": 90000,
+     "100133": 10
+    },
+    "10": {
+     "10": 112500,
+     "100133": 12
+    },
+    "11": {
+     "10": 135000,
+     "100133": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  },
+  "dodge": {
+   "description": [
+    {
+     "name": "Dodge: Shadow Pursuit",
+     "desc": "Press <IconMap:Icon_Evade> to activate:\nA quick dash dodge.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Dash Attack: Plunder",
+     "desc": "Press <IconMap:Icon_Normal> during a dodge to activate:\nAttacks forward, dealing <color=#2EB6FF>Electric DMG</color>.",
+     "potential": []
+    },
+    {
+     "name": "Dodge Counter: Ephemeral",
+     "desc": "Press <IconMap:Icon_Normal> during a <color=#FFFFFF>Perfect Dodge</color> to activate:\nLaunches a quick slash forward, dealing <color=#2EB6FF>Electric DMG</color>.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Dash Attack: Plunder",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1651010, Prop:1001}",
+       "param": {
+        "1651010": {
+         "main": 10040,
+         "growth": 920,
+         "format": "%",
+         "damage_percentage": 10040,
+         "damage_percentage_growth": 920,
+         "stun_ratio": 3950,
+         "stun_ratio_growth": 180,
+         "sp_recovery": 12910,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 98725,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 3584,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 3585
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1651010, Prop:1002}",
+       "param": {
+        "1651010": {
+         "main": 3950,
+         "growth": 180,
+         "format": "%",
+         "damage_percentage": 10040,
+         "damage_percentage_growth": 920,
+         "stun_ratio": 3950,
+         "stun_ratio_growth": 180,
+         "sp_recovery": 12910,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 98725,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 3584,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 3585
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "Dodge Counter: Ephemeral",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1651011, Prop:1001}",
+       "param": {
+        "1651011": {
+         "main": 32510,
+         "growth": 2960,
+         "format": "%",
+         "damage_percentage": 32510,
+         "damage_percentage_growth": 2960,
+         "stun_ratio": 22190,
+         "stun_ratio_growth": 1010,
+         "sp_recovery": 36620,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 279950,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 10170,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 25171
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1651011, Prop:1002}",
+       "param": {
+        "1651011": {
+         "main": 22190,
+         "growth": 1010,
+         "format": "%",
+         "damage_percentage": 32510,
+         "damage_percentage_growth": 2960,
+         "stun_ratio": 22190,
+         "stun_ratio_growth": 1010,
+         "sp_recovery": 36620,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 279950,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 10170,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 25171
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100113": 2
+    },
+    "2": {
+     "10": 3000,
+     "100113": 3
+    },
+    "3": {
+     "10": 6000,
+     "100123": 2
+    },
+    "4": {
+     "10": 9000,
+     "100123": 3
+    },
+    "5": {
+     "10": 12000,
+     "100123": 4
+    },
+    "6": {
+     "10": 18000,
+     "100123": 6
+    },
+    "7": {
+     "10": 45000,
+     "100133": 5
+    },
+    "8": {
+     "10": 67500,
+     "100133": 8
+    },
+    "9": {
+     "10": 90000,
+     "100133": 10
+    },
+    "10": {
+     "10": 112500,
+     "100133": 12
+    },
+    "11": {
+     "10": 135000,
+     "100133": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  },
+  "special": {
+   "description": [
+    {
+     "name": "Special Attack: Nocturne Hunt",
+     "desc": "Press <IconMap:Icon_Special> to activate:\nPerforms a forward slash, dealing <color=#2EB6FF>Electric DMG</color>.\nAnti-Interrupt level is increased while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Special Attack: Nocturne Hunt - Delirium",
+     "desc": "With enough Energy, press <IconMap:Icon_SpecialReady> to activate:\nSlashes forward, dealing <color=#2EB6FF>Electric DMG</color>.\nEnters Hunter's Overture. While in Hunter's Overture, <color=#FFFFFF>EX Special Attack: Nocturne Hunt - Recitative</color> and <color=#FFFFFF>EX Special Attack: Nocturne Hunt - Aria</color> can be used consecutively.\nWhile in Hunter's Overture, press <IconMap:Icon_Evade> or remain idle for a period of time to exit Hunter's Overture. If Kafka exits Hunter's Overture this way without using any EX Special Attacks during the current activation, 20 Energy is consumed.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "EX Special Attack: Nocturne Hunt - Recitative",
+     "desc": "While in <Term:1000045><color=#FFFFFF>Hunter's Overture</color></Term>, press <IconMap:Icon_Normal> to activate:\nConsumes Energy and launches a forward slash, dealing <color=#2EB6FF>Electric DMG</color>.\nUp to 3 consecutive rounds of EX Special Attacks can be performed during each activation of Hunter's Overture. Holding the button triggers the final round of EX Special Attack: Nocturne Hunt - Recitative early.\nWhen the final hit of the attack hits an enemy affected by an Attribute Anomaly, it triggers <Term:1000050><color=#FFFFFF>Lightning Surge</color></Term> once, dealing DMG equal to 15% of the original <color=#FFFFFF>Disorder</color> DMG, plus additional DMG equal to <color=#2BAD00>{CAL:1040+AvatarSkillLevel(1)*80,1,2}%</color> of Kafka's Anomaly Proficiency.\nWhen the final hit of the attack hits an enemy affected by an <color=#2EB6FF>Electric Attribute Anomaly</color>, it does not trigger an Attribute Anomaly.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "EX Special Attack: Nocturne Hunt - Aria",
+     "desc": "While in <Term:1000045><color=#FFFFFF>Hunter's Overture</color></Term>, press <IconMap:Icon_SpecialReady> to activate:\nConsumes Energy and fires shots forward, dealing <color=#2EB6FF>Electric DMG</color>.\nUp to 3 consecutive rounds of EX Special Attacks can be performed during each activation of Hunter's Overture. Continuing to hold the button triggers the final round of EX Special Attack: Nocturne Hunt - Aria early.\nWhen the attack hits an enemy not affected by an <color=#2EB6FF>Electric Attribute Anomaly</color>, Anomaly Buildup Rate is increased by 50%.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Special Attack: Nocturne Hunt",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1651006, Prop:1001}",
+       "param": {
+        "1651006": {
+         "main": 3270,
+         "growth": 300,
+         "format": "%",
+         "damage_percentage": 3270,
+         "damage_percentage_growth": 300,
+         "stun_ratio": 2570,
+         "stun_ratio_growth": 120,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 64350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 2333,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 2334
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1651006, Prop:1002}",
+       "param": {
+        "1651006": {
+         "main": 2570,
+         "growth": 120,
+         "format": "%",
+         "damage_percentage": 3270,
+         "damage_percentage_growth": 300,
+         "stun_ratio": 2570,
+         "stun_ratio_growth": 120,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 64350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 2333,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 2334
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "Special Attack: Nocturne Hunt - Delirium",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1651007, Prop:1001}",
+       "param": {
+        "1651007": {
+         "main": 10270,
+         "growth": 940,
+         "format": "%",
+         "damage_percentage": 10270,
+         "damage_percentage_growth": 940,
+         "stun_ratio": 5650,
+         "stun_ratio_growth": 260,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 171600,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5133,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 5134
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1651007, Prop:1002}",
+       "param": {
+        "1651007": {
+         "main": 5650,
+         "growth": 260,
+         "format": "%",
+         "damage_percentage": 10270,
+         "damage_percentage_growth": 940,
+         "stun_ratio": 5650,
+         "stun_ratio_growth": 260,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 171600,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5133,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 5134
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "EX Special Attack: Nocturne Hunt - Recitative",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1651008, Prop:1001}",
+       "param": {
+        "1651008": {
+         "main": 41900,
+         "growth": 3810,
+         "format": "%",
+         "damage_percentage": 41900,
+         "damage_percentage_growth": 3810,
+         "stun_ratio": 17990,
+         "stun_ratio_growth": 820,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 636350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 9713,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6164
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1651008, Prop:1002}",
+       "param": {
+        "1651008": {
+         "main": 17990,
+         "growth": 820,
+         "format": "%",
+         "damage_percentage": 41900,
+         "damage_percentage_growth": 3810,
+         "stun_ratio": 17990,
+         "stun_ratio_growth": 820,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 636350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 9713,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6164
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Final Round DMG Multiplier",
+       "desc": "{{Skill:1651008, Prop:1001} + {Skill:1651019, Prop:1001}}",
+       "param": {
+        "1651008": {
+         "main": 41900,
+         "growth": 3810,
+         "format": "%",
+         "damage_percentage": 41900,
+         "damage_percentage_growth": 3810,
+         "stun_ratio": 17990,
+         "stun_ratio_growth": 820,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 636350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 9713,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6164
+        },
+        "1651019": {
+         "main": 14290,
+         "growth": 1300,
+         "format": "%",
+         "damage_percentage": 14290,
+         "damage_percentage_growth": 1300,
+         "stun_ratio": 8580,
+         "stun_ratio_growth": 390,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 247775,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5406,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6006
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Final Round Daze Multiplier",
+       "desc": "{{Skill:1651008, Prop:1002} + {Skill:1651019, Prop:1002}}",
+       "param": {
+        "1651008": {
+         "main": 17990,
+         "growth": 820,
+         "format": "%",
+         "damage_percentage": 41900,
+         "damage_percentage_growth": 3810,
+         "stun_ratio": 17990,
+         "stun_ratio_growth": 820,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 636350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 9713,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6164
+        },
+        "1651019": {
+         "main": 8580,
+         "growth": 390,
+         "format": "%",
+         "damage_percentage": 14290,
+         "damage_percentage_growth": 1300,
+         "stun_ratio": 8580,
+         "stun_ratio_growth": 390,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 247775,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5406,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6006
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Nocturne Hunt - Recitative Energy Cost",
+       "desc": "20",
+       "potential": []
+      },
+      {
+       "name": "Additional DMG Multiplier",
+       "desc": "{CAL:1040+AvatarSkillLevel(1)*80,1,2}%",
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "EX Special Attack: Nocturne Hunt - Aria",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1651009, Prop:1001}",
+       "param": {
+        "1651009": {
+         "main": 23810,
+         "growth": 2170,
+         "format": "%",
+         "damage_percentage": 23810,
+         "damage_percentage_growth": 2170,
+         "stun_ratio": 18710,
+         "stun_ratio_growth": 860,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 657250,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 17920,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6670
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1651009, Prop:1002}",
+       "param": {
+        "1651009": {
+         "main": 18710,
+         "growth": 860,
+         "format": "%",
+         "damage_percentage": 23810,
+         "damage_percentage_growth": 2170,
+         "stun_ratio": 18710,
+         "stun_ratio_growth": 860,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 657250,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 17920,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6670
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Final Round DMG Multiplier",
+       "desc": "{{Skill:1651009, Prop:1001} + {Skill:1651020, Prop:1001}}",
+       "param": {
+        "1651009": {
+         "main": 23810,
+         "growth": 2170,
+         "format": "%",
+         "damage_percentage": 23810,
+         "damage_percentage_growth": 2170,
+         "stun_ratio": 18710,
+         "stun_ratio_growth": 860,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 657250,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 17920,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6670
+        },
+        "1651020": {
+         "main": 13940,
+         "growth": 1270,
+         "format": "%",
+         "damage_percentage": 13940,
+         "damage_percentage_growth": 1270,
+         "stun_ratio": 10950,
+         "stun_ratio_growth": 500,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 315975,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 8617,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 7660
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Final Round Daze Multiplier",
+       "desc": "{{Skill:1651009, Prop:1002} + {Skill:1651020, Prop:1002}}",
+       "param": {
+        "1651009": {
+         "main": 18710,
+         "growth": 860,
+         "format": "%",
+         "damage_percentage": 23810,
+         "damage_percentage_growth": 2170,
+         "stun_ratio": 18710,
+         "stun_ratio_growth": 860,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 657250,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 17920,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 6670
+        },
+        "1651020": {
+         "main": 10950,
+         "growth": 500,
+         "format": "%",
+         "damage_percentage": 13940,
+         "damage_percentage_growth": 1270,
+         "stun_ratio": 10950,
+         "stun_ratio_growth": 500,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 315975,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 8617,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 7660
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Nocturne Hunt - Aria Energy Cost",
+       "desc": "20",
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100113": 2
+    },
+    "2": {
+     "10": 3000,
+     "100113": 3
+    },
+    "3": {
+     "10": 6000,
+     "100123": 2
+    },
+    "4": {
+     "10": 9000,
+     "100123": 3
+    },
+    "5": {
+     "10": 12000,
+     "100123": 4
+    },
+    "6": {
+     "10": 18000,
+     "100123": 6
+    },
+    "7": {
+     "10": 45000,
+     "100133": 5
+    },
+    "8": {
+     "10": 67500,
+     "100133": 8
+    },
+    "9": {
+     "10": 90000,
+     "100133": 10
+    },
+    "10": {
+     "10": 112500,
+     "100133": 12
+    },
+    "11": {
+     "10": 135000,
+     "100133": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  },
+  "chain": {
+   "description": [
+    {
+     "name": "Chain Attack: Moonlight Concerto",
+     "desc": "When a <color=#FFFFFF>Chain Attack</color> is triggered, select the character to activate:\nLaunches multiple attacks forward, dealing massive <color=#2EB6FF>Electric DMG</color>.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Ultimate: Requiem for Yesterday",
+     "desc": "When Decibel Rating is at <color=#FFFFFF>Maximum</color>, press <IconMap:Icon_UltimateReady> to activate:\nCreate a large area explosion in front, dealing massive <color=#2EB6FF>Electric DMG</color>.\nWhen the final hit of this skill hits an enemy affected by an Attribute Anomaly, it triggers a special <color=#FFFFFF>Disorder</color> effect called <color=#FFFFFF>Polarity Disorder</color>. This deals DMG equal to 25% of the original <color=#FFFFFF>Disorder</color> plus an additional <color=#2BAD00>{CAL:14.2+AvatarSkillLevel(3)*1.15,100,2}%</color> of Kafka's Anomaly Proficiency. <color=#FFFFFF>Polarity Disorder</color> will not remove the target's Attribute Anomaly.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Chain Attack: Moonlight Concerto",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1651012, Prop:1001}",
+       "param": {
+        "1651012": {
+         "main": 106950,
+         "growth": 9730,
+         "format": "%",
+         "damage_percentage": 106950,
+         "damage_percentage_growth": 9730,
+         "stun_ratio": 32830,
+         "stun_ratio_growth": 1500,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2649350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 76386,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 29837
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1651012, Prop:1002}",
+       "param": {
+        "1651012": {
+         "main": 32830,
+         "growth": 1500,
+         "format": "%",
+         "damage_percentage": 106950,
+         "damage_percentage_growth": 9730,
+         "stun_ratio": 32830,
+         "stun_ratio_growth": 1500,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2649350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 76386,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 29837
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "Ultimate: Requiem for Yesterday",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1651013, Prop:1001}",
+       "param": {
+        "1651013": {
+         "main": 199510,
+         "growth": 18140,
+         "format": "%",
+         "damage_percentage": 199510,
+         "damage_percentage_growth": 18140,
+         "stun_ratio": 15410,
+         "stun_ratio_growth": 710,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 93600,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 64001
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1651013, Prop:1002}",
+       "param": {
+        "1651013": {
+         "main": 15410,
+         "growth": 710,
+         "format": "%",
+         "damage_percentage": 199510,
+         "damage_percentage_growth": 18140,
+         "stun_ratio": 15410,
+         "stun_ratio_growth": 710,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 93600,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 64001
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Additional DMG Multiplier",
+       "desc": "{CAL:14.2+AvatarSkillLevel(3)*1.15,100,2}%",
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100113": 2
+    },
+    "2": {
+     "10": 3000,
+     "100113": 3
+    },
+    "3": {
+     "10": 6000,
+     "100123": 2
+    },
+    "4": {
+     "10": 9000,
+     "100123": 3
+    },
+    "5": {
+     "10": 12000,
+     "100123": 4
+    },
+    "6": {
+     "10": 18000,
+     "100123": 6
+    },
+    "7": {
+     "10": 45000,
+     "100133": 5
+    },
+    "8": {
+     "10": 67500,
+     "100133": 8
+    },
+    "9": {
+     "10": 90000,
+     "100133": 10
+    },
+    "10": {
+     "10": 112500,
+     "100133": 12
+    },
+    "11": {
+     "10": 135000,
+     "100133": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  },
+  "assist": {
+   "description": [
+    {
+     "name": "Quick Assist: Caress",
+     "desc": "When the active character is launched, press <IconMap:Icon_Switch> to activate:\nPerforms a quick slashing attack forward, dealing <color=#2EB6FF>Electric DMG</color>.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Defensive Assist: Dominance",
+     "desc": "When the on-field character is about to be attacked, press <IconMap:Icon_Switch> to activate:\nParries the enemy's attack, dealing massive Daze.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Assist Follow-Up: Monologue",
+     "desc": "Press <IconMap:Icon_Normal> after a <color=#FFFFFF>Defensive Assist</color> to activate:\nFires at the enemy while circling around them, then delivers a finishing slash, dealing <color=#2EB6FF>Electric DMG</color>.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Quick Assist: Caress",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1651014, Prop:1001}",
+       "param": {
+        "1651014": {
+         "main": 7120,
+         "growth": 650,
+         "format": "%",
+         "damage_percentage": 7120,
+         "damage_percentage_growth": 650,
+         "stun_ratio": 5600,
+         "stun_ratio_growth": 260,
+         "sp_recovery": 18310,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 139975,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5085,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 5086
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1651014, Prop:1002}",
+       "param": {
+        "1651014": {
+         "main": 5600,
+         "growth": 260,
+         "format": "%",
+         "damage_percentage": 7120,
+         "damage_percentage_growth": 650,
+         "stun_ratio": 5600,
+         "stun_ratio_growth": 260,
+         "sp_recovery": 18310,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 139975,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5085,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 5086
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "Defensive Assist: Dominance",
+     "param": [
+      {
+       "name": "Light Defensive Daze Multiplier",
+       "desc": "{Skill:1651015, Prop:1002}",
+       "param": {
+        "1651015": {
+         "main": 24760,
+         "growth": 1130,
+         "format": "%",
+         "damage_percentage": 0,
+         "damage_percentage_growth": 0,
+         "stun_ratio": 24760,
+         "stun_ratio_growth": 1130,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 0,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 35004
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Heavy Defensive Daze Multiplier",
+       "desc": "{Skill:1651016, Prop:1002}",
+       "param": {
+        "1651016": {
+         "main": 29520,
+         "growth": 1350,
+         "format": "%",
+         "damage_percentage": 0,
+         "damage_percentage_growth": 0,
+         "stun_ratio": 29520,
+         "stun_ratio_growth": 1350,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 0,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 38334
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Chain Defensive Daze Multiplier",
+       "desc": "{Skill:1651017, Prop:1002}",
+       "param": {
+        "1651017": {
+         "main": 11920,
+         "growth": 550,
+         "format": "%",
+         "damage_percentage": 0,
+         "damage_percentage_growth": 0,
+         "stun_ratio": 11920,
+         "stun_ratio_growth": 550,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 0,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 8334
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "Assist Follow-Up: Monologue",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1651018, Prop:1001}",
+       "param": {
+        "1651018": {
+         "main": 43320,
+         "growth": 3940,
+         "format": "%",
+         "damage_percentage": 43320,
+         "damage_percentage_growth": 3940,
+         "stun_ratio": 29430,
+         "stun_ratio_growth": 1340,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 966350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 28842,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 14164
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1651018, Prop:1002}",
+       "param": {
+        "1651018": {
+         "main": 29430,
+         "growth": 1340,
+         "format": "%",
+         "damage_percentage": 43320,
+         "damage_percentage_growth": 3940,
+         "stun_ratio": 29430,
+         "stun_ratio_growth": 1340,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 966350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 28842,
+         "sp_consume": 0,
+         "attack_data": [
+          0
+         ],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 14164
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100113": 2
+    },
+    "2": {
+     "10": 3000,
+     "100113": 3
+    },
+    "3": {
+     "10": 6000,
+     "100123": 2
+    },
+    "4": {
+     "10": 9000,
+     "100123": 3
+    },
+    "5": {
+     "10": 12000,
+     "100123": 4
+    },
+    "6": {
+     "10": 18000,
+     "100123": 6
+    },
+    "7": {
+     "10": 45000,
+     "100133": 5
+    },
+    "8": {
+     "10": 67500,
+     "100133": 8
+    },
+    "9": {
+     "10": 90000,
+     "100133": 10
+    },
+    "10": {
+     "10": 112500,
+     "100133": 12
+    },
+    "11": {
+     "10": 135000,
+     "100133": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  }
+ },
+ "talent": {
+  "1": {
+   "level": 1,
+   "name": "Rhapsody of Enchanting Attire",
+   "desc": "<color=#FFFFFF>Disorder</color> DMG dealt by all squad members increases by 25%. DMG dealt by Kafka's <color=#FFFFFF>Lightning Surge</color> ignores 15% of the target's All-Attribute DMG RES. When Kafka uses her <color=#FFFFFF>Ultimate</color>, she gains 10 Energy.",
+   "desc2": "On a warm, sunny afternoon, you might just have crossed paths with her yourself...\n\"A coat with peak lapels? Hmm, I don't think I have one of those yet...\"\n\"Limited early fall collection? I'll take one.\"\n\"This one... And this one. Oh, and this one, too. Let's try them all.\"\n\"Oh! Looks like I'll need a bigger wardrobe~\""
+  },
+  "2": {
+   "level": 2,
+   "name": "Nightmare in the Mist",
+   "desc": "While in <color=#FFFFFF>Hunter's Overture</color>, Kafka's Anomaly Proficiency increases by 35, and her DMG increases by 25%. This effect remains active for 20s after exiting <color=#FFFFFF>Hunter's Overture</color>.",
+   "desc2": "Layers of haze, shrouded in endless mist.\nThrough countless nights, she walks alone beneath her umbrella, vivid colors dripping from its tip, like a nightmare brought to life.\n\"I'm good at creating 'fear,' even though... I personally do not know fear.\""
+  },
+  "3": {
+   "level": 3,
+   "name": "Twilight Trill",
+   "desc": "<color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>Dodge</color>, <color=#FFFFFF>Assist</color>, <color=#FFFFFF>Special Attack</color>, and <color=#FFFFFF>Chain Attack</color> Lv. +2",
+   "desc2": "Sorrow, loneliness, domination.\nElegance, madness, ruthlessness.\nYet she seems oblivious to it all, her fingers gliding across the strings as she plays a wild rhapsody.\n\"This spiderweb is so fragile. One touch, and it falls apart...\"\n\"The only things it can cut through are those even more fragile than itself.\"\n\"Like...\"\nAnd as the spider's threads snap, the music comes to an abrupt end."
+  },
+  "4": {
+   "level": 4,
+   "name": "Hunting by Moonlight",
+   "desc": "When the heavy attack of any squad member's <color=#FFFFFF>Chain Attack</color> strikes a Stunned enemy affected by an Attribute Anomaly, Kafka triggers <color=#FFFFFF>Lightning Surge</color> on the enemy, dealing DMG equal to 60% of the original <color=#FFFFFF>Disorder</color> DMG. This effect can trigger once per enemy per Stun period.",
+   "desc2": "The sound of boots striking the ground shatters the silence...\nThen comes an eternal shiver of fear... and the arrival of a nightmare.\n\"When the tracks of your prey suddenly disappear, that's when a hunter should be wary...\"\n\"Because more often than not, it means the tables are about to turn.\""
+  },
+  "5": {
+   "level": 5,
+   "name": "A Journey Dedicated to the Finality",
+   "desc": "<color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>Dodge</color>, <color=#FFFFFF>Assist</color>, <color=#FFFFFF>Special Attack</color>, and <color=#FFFFFF>Chain Attack</color> Lv. +2",
+   "desc2": "They come from every corner of the universe, each carrying their own past and memories.\nTheir paths converge here, where they step onto the grandest stage and perform the most magnificent chapter the cosmos has ever known.\n\"The path we walk is far from easy... It's fraught with fire, scars, and malice.\"\n\"But we'll dance together, against the tide, until we reach the 'Finality' of the universe.\""
+  },
+  "6": {
+   "level": 6,
+   "name": "Castle of Intertwined Fates",
+   "desc": "During each activation of <color=#FFFFFF>Hunter's Overture</color>, up to 6 consecutive <color=#FFFFFF>EX Special Attacks</color> can be used. DMG dealt by <color=#FFFFFF>EX Special Attack: Nocturne Hunt - Recitative</color> and the <color=#FFFFFF>Lightning Surge</color> it triggers ignores 30% of the target's DEF. After Kafka uses her <color=#FFFFFF>Ultimate</color>, the Energy cost of the next 6 uses of <color=#FFFFFF>EX Special Attack: Nocturne Hunt</color> is reduced to 50% of the original cost. Additionally, the Anomaly Buildup Rate of <color=#FFFFFF>EX Special Attack: Nocturne Hunt - Recitative</color> is increased by an additional 45%. Triggering this effect again resets the number of remaining uses.",
+   "desc2": "The road stretches endlessly ahead, and she walks its length, watching the stars flicker in and out of existence as day gives way to night and night to day.\nAnd yet, this thing called \"fate,\" though neither seen nor touched, is so undeniably real, so utterly unchangeable.\n\"Elio taught me to believe that true free will doesn't exist in this world. Every choice is merely an exhaustive exploration of possibilities.\"\n\"Fate has a thousand faces, so why... does it only ever show us one?\""
+  }
+ },
+ "passive": {
+  "level": {
+   "1651501": {
+    "level": 1,
+    "id": 1651501,
+    "name": [
+     "Core Passive: Terminating Sonata",
+     "Additional Ability: Mercy Is Not Forgiveness"
+    ],
+    "desc": [
+     "Kafka's Anomaly Proficiency increases by <color=#2BAD00>45</color>. Using EX Special Attack: Nocturne Hunt - Recitative or EX Special Attack: Nocturne Hunt - Aria grants 15 <color=#FFFFFF>Improvised Performance</color>, up to a maximum of 120 points of <color=#FFFFFF>Improvised Performance</color>.\nWhen an enemy affected by an Attribute Anomaly attacks, <color=#FFFFFF>Lightning Surge</color> triggers once, dealing DMG equal to 3% of the original <color=#FFFFFF>Disorder</color> DMG, plus additional DMG equal to <color=#2BAD00>232%</color> of Kafka's Anomaly Proficiency. This effect can trigger once per enemy every 10s.\nAll DMG dealt by Kafka's <color=#FFFFFF>Lightning Surge</color> is considered <color=#FFFFFF>Disorder</color> DMG. When <color=#FFFFFF>Lightning Surge</color> triggers, the DMG dealt is recorded and bounces to nearby enemies up to 3 times, with each bounce dealing <color=#FFFFFF>Disorder</color> DMG reduced by 50% compared to the previous hit.\nWhen any squad member deals Disorder DMG to an enemy that is not Stunned, the DMG calculation includes an additional <color=#2BAD00>18%</color> special Stun DMG Multiplier.\nIf the target is already Stunned and its Stun DMG Multiplier is no higher than <color=#2BAD00>{CAL:0.18+1,100,2}%</color>, the Stun DMG Multiplier for this instance of Disorder DMG is treated as <color=#2BAD00>{CAL:0.18+1,100,2}%</color>.",
+     "When another character in your squad is a <color=#FFFFFF>Support</color> or <color=#FFFFFF>Anomaly</color> character:\nWhen Kafka applies <color=#2EB6FF>Shock</color> to an enemy, the effect's duration increases by 3s. The maximum duration of <color=#2EB6FF>Electric Attribute Anomalies</color> extended by Basic Attack: Discordant Echo is increased to 13s.\nUpon entering combat or when another squad member applies an Attribute Anomaly to an enemy, if Kafka's initial Energy Regen exceeds 1.2, her Anomaly Mastery increases by 10 for every 0.12 of initial Energy Regen above this threshold, up to a maximum increase of 140. This effect lasts 30s, and repeated triggers reset the duration."
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1651502": {
+    "level": 2,
+    "id": 1651502,
+    "name": [
+     "Core Passive: Terminating Sonata",
+     "Additional Ability: Mercy Is Not Forgiveness"
+    ],
+    "desc": [
+     "Kafka's Anomaly Proficiency increases by <color=#2BAD00>53</color>. Using EX Special Attack: Nocturne Hunt - Recitative or EX Special Attack: Nocturne Hunt - Aria grants 15 <color=#FFFFFF>Improvised Performance</color>, up to a maximum of 120 points of <color=#FFFFFF>Improvised Performance</color>.\nWhen an enemy affected by an Attribute Anomaly attacks, <color=#FFFFFF>Lightning Surge</color> triggers once, dealing DMG equal to 3% of the original <color=#FFFFFF>Disorder</color> DMG, plus additional DMG equal to <color=#2BAD00>270%</color> of Kafka's Anomaly Proficiency. This effect can trigger once per enemy every 10s.\nAll DMG dealt by Kafka's <color=#FFFFFF>Lightning Surge</color> is considered <color=#FFFFFF>Disorder</color> DMG. When <color=#FFFFFF>Lightning Surge</color> triggers, the DMG dealt is recorded and bounces to nearby enemies up to 3 times, with each bounce dealing <color=#FFFFFF>Disorder</color> DMG reduced by 50% compared to the previous hit.\nWhen any squad member deals Disorder DMG to an enemy that is not Stunned, the DMG calculation includes an additional <color=#2BAD00>20%</color> special Stun DMG Multiplier.\nIf the target is already Stunned and its Stun DMG Multiplier is no higher than <color=#2BAD00>{CAL:0.2+1,100,2}%</color>, the Stun DMG Multiplier for this instance of Disorder DMG is treated as <color=#2BAD00>{CAL:0.2+1,100,2}%</color>.",
+     "When another character in your squad is a <color=#FFFFFF>Support</color> or <color=#FFFFFF>Anomaly</color> character:\nWhen Kafka applies <color=#2EB6FF>Shock</color> to an enemy, the effect's duration increases by 3s. The maximum duration of <color=#2EB6FF>Electric Attribute Anomalies</color> extended by Basic Attack: Discordant Echo is increased to 13s.\nUpon entering combat or when another squad member applies an Attribute Anomaly to an enemy, if Kafka's initial Energy Regen exceeds 1.2, her Anomaly Mastery increases by 10 for every 0.12 of initial Energy Regen above this threshold, up to a maximum increase of 140. This effect lasts 30s, and repeated triggers reset the duration."
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1651503": {
+    "level": 3,
+    "id": 1651503,
+    "name": [
+     "Core Passive: Terminating Sonata",
+     "Additional Ability: Mercy Is Not Forgiveness"
+    ],
+    "desc": [
+     "Kafka's Anomaly Proficiency increases by <color=#2BAD00>60</color>. Using EX Special Attack: Nocturne Hunt - Recitative or EX Special Attack: Nocturne Hunt - Aria grants 15 <color=#FFFFFF>Improvised Performance</color>, up to a maximum of 120 points of <color=#FFFFFF>Improvised Performance</color>.\nWhen an enemy affected by an Attribute Anomaly attacks, <color=#FFFFFF>Lightning Surge</color> triggers once, dealing DMG equal to 3% of the original <color=#FFFFFF>Disorder</color> DMG, plus additional DMG equal to <color=#2BAD00>308%</color> of Kafka's Anomaly Proficiency. This effect can trigger once per enemy every 10s.\nAll DMG dealt by Kafka's <color=#FFFFFF>Lightning Surge</color> is considered <color=#FFFFFF>Disorder</color> DMG. When <color=#FFFFFF>Lightning Surge</color> triggers, the DMG dealt is recorded and bounces to nearby enemies up to 3 times, with each bounce dealing <color=#FFFFFF>Disorder</color> DMG reduced by 50% compared to the previous hit.\nWhen any squad member deals Disorder DMG to an enemy that is not Stunned, the DMG calculation includes an additional <color=#2BAD00>23%</color> special Stun DMG Multiplier.\nIf the target is already Stunned and its Stun DMG Multiplier is no higher than <color=#2BAD00>{CAL:0.23+1,100,2}%</color>, the Stun DMG Multiplier for this instance of Disorder DMG is treated as <color=#2BAD00>{CAL:0.23+1,100,2}%</color>.",
+     "When another character in your squad is a <color=#FFFFFF>Support</color> or <color=#FFFFFF>Anomaly</color> character:\nWhen Kafka applies <color=#2EB6FF>Shock</color> to an enemy, the effect's duration increases by 3s. The maximum duration of <color=#2EB6FF>Electric Attribute Anomalies</color> extended by Basic Attack: Discordant Echo is increased to 13s.\nUpon entering combat or when another squad member applies an Attribute Anomaly to an enemy, if Kafka's initial Energy Regen exceeds 1.2, her Anomaly Mastery increases by 10 for every 0.12 of initial Energy Regen above this threshold, up to a maximum increase of 140. This effect lasts 30s, and repeated triggers reset the duration."
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1651504": {
+    "level": 4,
+    "id": 1651504,
+    "name": [
+     "Core Passive: Terminating Sonata",
+     "Additional Ability: Mercy Is Not Forgiveness"
+    ],
+    "desc": [
+     "Kafka's Anomaly Proficiency increases by <color=#2BAD00>68</color>. Using EX Special Attack: Nocturne Hunt - Recitative or EX Special Attack: Nocturne Hunt - Aria grants 15 <color=#FFFFFF>Improvised Performance</color>, up to a maximum of 120 points of <color=#FFFFFF>Improvised Performance</color>.\nWhen an enemy affected by an Attribute Anomaly attacks, <color=#FFFFFF>Lightning Surge</color> triggers once, dealing DMG equal to 3% of the original <color=#FFFFFF>Disorder</color> DMG, plus additional DMG equal to <color=#2BAD00>346%</color> of Kafka's Anomaly Proficiency. This effect can trigger once per enemy every 10s.\nAll DMG dealt by Kafka's <color=#FFFFFF>Lightning Surge</color> is considered <color=#FFFFFF>Disorder</color> DMG. When <color=#FFFFFF>Lightning Surge</color> triggers, the DMG dealt is recorded and bounces to nearby enemies up to 3 times, with each bounce dealing <color=#FFFFFF>Disorder</color> DMG reduced by 50% compared to the previous hit.\nWhen any squad member deals Disorder DMG to an enemy that is not Stunned, the DMG calculation includes an additional <color=#2BAD00>26%</color> special Stun DMG Multiplier.\nIf the target is already Stunned and its Stun DMG Multiplier is no higher than <color=#2BAD00>{CAL:0.26+1,100,2}%</color>, the Stun DMG Multiplier for this instance of Disorder DMG is treated as <color=#2BAD00>{CAL:0.26+1,100,2}%</color>.",
+     "When another character in your squad is a <color=#FFFFFF>Support</color> or <color=#FFFFFF>Anomaly</color> character:\nWhen Kafka applies <color=#2EB6FF>Shock</color> to an enemy, the effect's duration increases by 3s. The maximum duration of <color=#2EB6FF>Electric Attribute Anomalies</color> extended by Basic Attack: Discordant Echo is increased to 13s.\nUpon entering combat or when another squad member applies an Attribute Anomaly to an enemy, if Kafka's initial Energy Regen exceeds 1.2, her Anomaly Mastery increases by 10 for every 0.12 of initial Energy Regen above this threshold, up to a maximum increase of 140. This effect lasts 30s, and repeated triggers reset the duration."
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1651505": {
+    "level": 5,
+    "id": 1651505,
+    "name": [
+     "Core Passive: Terminating Sonata",
+     "Additional Ability: Mercy Is Not Forgiveness"
+    ],
+    "desc": [
+     "Kafka's Anomaly Proficiency increases by <color=#2BAD00>75</color>. Using EX Special Attack: Nocturne Hunt - Recitative or EX Special Attack: Nocturne Hunt - Aria grants 15 <color=#FFFFFF>Improvised Performance</color>, up to a maximum of 120 points of <color=#FFFFFF>Improvised Performance</color>.\nWhen an enemy affected by an Attribute Anomaly attacks, <color=#FFFFFF>Lightning Surge</color> triggers once, dealing DMG equal to 3% of the original <color=#FFFFFF>Disorder</color> DMG, plus additional DMG equal to <color=#2BAD00>384%</color> of Kafka's Anomaly Proficiency. This effect can trigger once per enemy every 10s.\nAll DMG dealt by Kafka's <color=#FFFFFF>Lightning Surge</color> is considered <color=#FFFFFF>Disorder</color> DMG. When <color=#FFFFFF>Lightning Surge</color> triggers, the DMG dealt is recorded and bounces to nearby enemies up to 3 times, with each bounce dealing <color=#FFFFFF>Disorder</color> DMG reduced by 50% compared to the previous hit.\nWhen any squad member deals Disorder DMG to an enemy that is not Stunned, the DMG calculation includes an additional <color=#2BAD00>29%</color> special Stun DMG Multiplier.\nIf the target is already Stunned and its Stun DMG Multiplier is no higher than <color=#2BAD00>{CAL:0.29+1,100,2}%</color>, the Stun DMG Multiplier for this instance of Disorder DMG is treated as <color=#2BAD00>{CAL:0.29+1,100,2}%</color>.",
+     "When another character in your squad is a <color=#FFFFFF>Support</color> or <color=#FFFFFF>Anomaly</color> character:\nWhen Kafka applies <color=#2EB6FF>Shock</color> to an enemy, the effect's duration increases by 3s. The maximum duration of <color=#2EB6FF>Electric Attribute Anomalies</color> extended by Basic Attack: Discordant Echo is increased to 13s.\nUpon entering combat or when another squad member applies an Attribute Anomaly to an enemy, if Kafka's initial Energy Regen exceeds 1.2, her Anomaly Mastery increases by 10 for every 0.12 of initial Energy Regen above this threshold, up to a maximum increase of 140. This effect lasts 30s, and repeated triggers reset the duration."
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1651506": {
+    "level": 6,
+    "id": 1651506,
+    "name": [
+     "Core Passive: Terminating Sonata",
+     "Additional Ability: Mercy Is Not Forgiveness"
+    ],
+    "desc": [
+     "Kafka's Anomaly Proficiency increases by <color=#2BAD00>83</color>. Using EX Special Attack: Nocturne Hunt - Recitative or EX Special Attack: Nocturne Hunt - Aria grants 15 <color=#FFFFFF>Improvised Performance</color>, up to a maximum of 120 points of <color=#FFFFFF>Improvised Performance</color>.\nWhen an enemy affected by an Attribute Anomaly attacks, <color=#FFFFFF>Lightning Surge</color> triggers once, dealing DMG equal to 3% of the original <color=#FFFFFF>Disorder</color> DMG, plus additional DMG equal to <color=#2BAD00>422%</color> of Kafka's Anomaly Proficiency. This effect can trigger once per enemy every 10s.\nAll DMG dealt by Kafka's <color=#FFFFFF>Lightning Surge</color> is considered <color=#FFFFFF>Disorder</color> DMG. When <color=#FFFFFF>Lightning Surge</color> triggers, the DMG dealt is recorded and bounces to nearby enemies up to 3 times, with each bounce dealing <color=#FFFFFF>Disorder</color> DMG reduced by 50% compared to the previous hit.\nWhen any squad member deals Disorder DMG to an enemy that is not Stunned, the DMG calculation includes an additional <color=#2BAD00>32%</color> special Stun DMG Multiplier.\nIf the target is already Stunned and its Stun DMG Multiplier is no higher than <color=#2BAD00>{CAL:0.32+1,100,2}%</color>, the Stun DMG Multiplier for this instance of Disorder DMG is treated as <color=#2BAD00>{CAL:0.32+1,100,2}%</color>.",
+     "When another character in your squad is a <color=#FFFFFF>Support</color> or <color=#FFFFFF>Anomaly</color> character:\nWhen Kafka applies <color=#2EB6FF>Shock</color> to an enemy, the effect's duration increases by 3s. The maximum duration of <color=#2EB6FF>Electric Attribute Anomalies</color> extended by Basic Attack: Discordant Echo is increased to 13s.\nUpon entering combat or when another squad member applies an Attribute Anomaly to an enemy, if Kafka's initial Energy Regen exceeds 1.2, her Anomaly Mastery increases by 10 for every 0.12 of initial Energy Regen above this threshold, up to a maximum increase of 140. This effect lasts 30s, and repeated triggers reset the duration."
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1651507": {
+    "level": 7,
+    "id": 1651507,
+    "name": [
+     "Core Passive: Terminating Sonata",
+     "Additional Ability: Mercy Is Not Forgiveness"
+    ],
+    "desc": [
+     "Kafka's Anomaly Proficiency increases by <color=#2BAD00>90</color>. Using EX Special Attack: Nocturne Hunt - Recitative or EX Special Attack: Nocturne Hunt - Aria grants 15 <color=#FFFFFF>Improvised Performance</color>, up to a maximum of 120 points of <color=#FFFFFF>Improvised Performance</color>.\nWhen an enemy affected by an Attribute Anomaly attacks, <color=#FFFFFF>Lightning Surge</color> triggers once, dealing DMG equal to 3% of the original <color=#FFFFFF>Disorder</color> DMG, plus additional DMG equal to <color=#2BAD00>460%</color> of Kafka's Anomaly Proficiency. This effect can trigger once per enemy every 10s.\nAll DMG dealt by Kafka's <color=#FFFFFF>Lightning Surge</color> is considered <color=#FFFFFF>Disorder</color> DMG. When <color=#FFFFFF>Lightning Surge</color> triggers, the DMG dealt is recorded and bounces to nearby enemies up to 3 times, with each bounce dealing <color=#FFFFFF>Disorder</color> DMG reduced by 50% compared to the previous hit.\nWhen any squad member deals Disorder DMG to an enemy that is not Stunned, the DMG calculation includes an additional <color=#2BAD00>35%</color> special Stun DMG Multiplier.\nIf the target is already Stunned and its Stun DMG Multiplier is no higher than <color=#2BAD00>{CAL:0.35+1,100,2}%</color>, the Stun DMG Multiplier for this instance of Disorder DMG is treated as <color=#2BAD00>{CAL:0.35+1,100,2}%</color>.",
+     "When another character in your squad is a <color=#FFFFFF>Support</color> or <color=#FFFFFF>Anomaly</color> character:\nWhen Kafka applies <color=#2EB6FF>Shock</color> to an enemy, the effect's duration increases by 3s. The maximum duration of <color=#2EB6FF>Electric Attribute Anomalies</color> extended by Basic Attack: Discordant Echo is increased to 13s.\nUpon entering combat or when another squad member applies an Attribute Anomaly to an enemy, if Kafka's initial Energy Regen exceeds 1.2, her Anomaly Mastery increases by 10 for every 0.12 of initial Energy Regen above this threshold, up to a maximum increase of 140. This effect lasts 30s, and repeated triggers reset the duration."
+    ],
+    "extra_property": {},
+    "potential": []
+   }
+  },
+  "materials": {
+   "1": {
+    "10": 5000
+   },
+   "2": {
+    "10": 12000,
+    "110511": 2
+   },
+   "3": {
+    "10": 28000,
+    "110511": 4
+   },
+   "4": {
+    "10": 60000,
+    "110009": 2,
+    "110511": 9
+   },
+   "5": {
+    "10": 100000,
+    "110009": 3,
+    "110511": 15
+   },
+   "6": {
+    "10": 200000,
+    "110009": 4,
+    "110511": 30
+   }
+  }
+ },
+ "skin": {
+  "3116510": {
+   "name": "Kafka: Miststalker",
+   "desc": "Expertly tailored and made from the finest materials, this is the outfit the Stellaron Hunter always wears when moving between hunting grounds.",
+   "obtain_desc": "",
+   "image": "IconRole1651"
+  }
+ },
+ "special_element_type": {},
+ "skill_list": {
+  "1651001": {
+   "name": "Basic Attack: Torture",
+   "desc": "<IconMap:Icon_Normal>",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  },
+  "1651002": {
+   "name": "Basic Attack: Discordant Echo",
+   "desc": "<IconMap:Icon_Normal> (Hold when Improvised Performance reaches at least 90)",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  },
+  "1651003": {
+   "name": "Special Attack: Nocturne Hunt",
+   "desc": "<IconMap:Icon_Special>",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  },
+  "1651004": {
+   "name": "Special Attack: Nocturne Hunt - Delirium",
+   "desc": "<IconMap:Icon_SpecialReady> (With enough Energy and while not in Hunter's Overture)",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  },
+  "1651005": {
+   "name": "EX Special Attack: Nocturne Hunt - Recitative",
+   "desc": "<IconMap:Icon_Normal> (Press during Hunter's Overture)",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  },
+  "1651006": {
+   "name": "EX Special Attack: Nocturne Hunt - Aria",
+   "desc": "<IconMap:Icon_SpecialReady> (Press during Hunter's Overture)",
+   "element_type": 203,
+   "hit_type": 103,
+   "potential": []
+  },
+  "1651007": {
+   "name": "EX Special Attack: Nocturne Hunt - Recitative (Final Round)",
+   "desc": "<IconMap:Icon_Normal> (Hold during Hunter's Overture to trigger the final round early)",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  },
+  "1651008": {
+   "name": "EX Special Attack: Nocturne Hunt - Aria (Final Round)",
+   "desc": "<IconMap:Icon_SpecialReady> (Hold during Hunter's Overture to trigger the final round early)",
+   "element_type": 203,
+   "hit_type": 103,
+   "potential": []
+  },
+  "1651009": {
+   "name": "Dodge: Shadow Pursuit",
+   "desc": "<IconMap:Icon_Evade>",
+   "element_type": 0,
+   "hit_type": 0,
+   "potential": []
+  },
+  "1651010": {
+   "name": "Dash Attack: Plunder",
+   "desc": "<IconMap:Icon_Evade> ; <IconMap:Icon_Normal>",
+   "element_type": 203,
+   "hit_type": 103,
+   "potential": []
+  },
+  "1651011": {
+   "name": "Dodge Counter: Ephemeral",
+   "desc": "<IconMap:Icon_Evade> (Perfect) ; <IconMap:Icon_Normal>",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  },
+  "1651012": {
+   "name": "Chain Attack: Moonlight Concerto",
+   "desc": "<IconMap:Icon_QTE>",
+   "element_type": 203,
+   "hit_type": 103,
+   "potential": []
+  },
+  "1651013": {
+   "name": "Ultimate: Requiem for Yesterday",
+   "desc": "<IconMap:Icon_UltimateReady>",
+   "element_type": 203,
+   "hit_type": 102,
+   "potential": []
+  },
+  "1651014": {
+   "name": "Quick Assist: Caress",
+   "desc": "<IconMap:Icon_Switch> (When Triggering Quick Assist)",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  },
+  "1651015": {
+   "name": "Defensive Assist: Dominance",
+   "desc": "<IconMap:Icon_Switch> (When Triggering Defensive Assist)",
+   "element_type": 0,
+   "hit_type": 0,
+   "potential": []
+  },
+  "1651016": {
+   "name": "Assist Follow-Up: Monologue",
+   "desc": "<IconMap:Icon_Normal> (After Defensive Assist)",
+   "element_type": 203,
+   "hit_type": 101,
+   "potential": []
+  }
+ },
+ "skill_priority": [
+  {
+   "id": 1651001,
+   "avatar_id": 1651,
+   "first_priority": [
+    5,
+    1
+   ],
+   "second_priority": [
+    0,
+    3
+   ],
+   "third_priority": [
+    6,
+    2
+   ],
+   "potential_levels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "fairy_recommend": {
+  "slot4": 31300,
+  "slot2": 33400,
+  "slot_sub": 31800,
+  "part_sub_list": [
+   31203,
+   12102
+  ],
+  "alt_build": [
+   {
+    "suit_list": [
+     31300,
+     33400
+    ],
+    "part_sub_list": [
+     31203
+    ]
+   },
+   {
+    "suit_list": [
+     31800,
+     31600
+    ],
+    "part_sub_list": [
+     31803,
+     12102
+    ]
+   },
+   {
+    "suit_list": [],
+    "part_sub_list": [
+     30502
+    ]
+   }
+  ],
+  "part4": {
+   "prop": 31203,
+   "name": "Anomaly Proficiency",
+   "format": "{0:0}",
+   "icon": "UI/Sprite/A1DynamicLoad/IconAttribute/UnPacker/Role/IconElementMystery.png"
+  },
+  "part5": {
+   "prop": 30502,
+   "name": "Energy Regen",
+   "format": "{0:0.#%}",
+   "icon": "UI/Sprite/A1DynamicLoad/IconAttribute/UnPacker/Role/IconSpRecover.png"
+  },
+  "part6": {
+   "prop": 31803,
+   "name": "Electric DMG Bonus",
+   "format": "{0:0.#%}",
+   "icon": "UI/Sprite/A1DynamicLoad/IconGeneralBuff/Packer/IconThunder.png"
+  },
+  "part_sub": {
+   "prop": 12102,
+   "name": "ATK",
+   "format": "{0:0.#%}",
+   "icon": "UI/Sprite/A1DynamicLoad/IconAttribute/UnPacker/Role/IconAttack.png"
+  }
+ },
+ "strategy": [
+  "03",
+  "<IconMap:Icon_GeneralBuff_Thunder>Electric, <IconMap:Icon_AvatarClass_Anomaly> on-field Anomaly DMG dealer",
+  "<Term:1000050><color=#FFFFFF>Lightning Surge</color></Term>Ricochet deals extra <Term:3000003><color=#FFFFFF>Disorder</color></Term> DMG",
+  "Disorder DMG benefits from the Stun DMG Multiplier even when the target is not Stunned"
+ ],
+ "potential": [],
+ "potential_detail": {},
+ "level": {
+  "1": {
+   "hp_max": 0,
+   "attack": 0,
+   "defence": 0,
+   "level_max": 10,
+   "level_min": 0,
+   "materials": {
+    "10": 24000,
+    "100213": 4
+   }
+  },
+  "2": {
+   "hp_max": 430,
+   "attack": 45,
+   "defence": 34,
+   "level_max": 20,
+   "level_min": 10,
+   "materials": {
+    "10": 56000,
+    "100223": 12
+   }
+  },
+  "3": {
+   "hp_max": 859,
+   "attack": 90,
+   "defence": 68,
+   "level_max": 30,
+   "level_min": 20,
+   "materials": {
+    "10": 120000,
+    "100223": 20
+   }
+  },
+  "4": {
+   "hp_max": 1289,
+   "attack": 134,
+   "defence": 101,
+   "level_max": 40,
+   "level_min": 30,
+   "materials": {
+    "10": 200000,
+    "100233": 10
+   }
+  },
+  "5": {
+   "hp_max": 1719,
+   "attack": 179,
+   "defence": 135,
+   "level_max": 50,
+   "level_min": 40,
+   "materials": {
+    "10": 400000,
+    "100233": 20
+   }
+  },
+  "6": {
+   "hp_max": 2149,
+   "attack": 224,
+   "defence": 169,
+   "level_max": 60,
+   "level_min": 50,
+   "materials": {}
+  }
+ },
+ "extra_level": {
+  "1": {
+   "max_level": 15,
+   "extra": {
+    "12101": {
+     "prop": 12101,
+     "name": "Base ATK",
+     "format": "{0:0.#}",
+     "value": 0
+    },
+    "31201": {
+     "prop": 31201,
+     "name": "Anomaly Proficiency",
+     "format": "{0:0}",
+     "value": 18
+    }
+   }
+  },
+  "2": {
+   "max_level": 25,
+   "extra": {
+    "12101": {
+     "prop": 12101,
+     "name": "Base ATK",
+     "format": "{0:0.#}",
+     "value": 25
+    },
+    "31201": {
+     "prop": 31201,
+     "name": "Anomaly Proficiency",
+     "format": "{0:0}",
+     "value": 18
+    }
+   }
+  },
+  "3": {
+   "max_level": 35,
+   "extra": {
+    "12101": {
+     "prop": 12101,
+     "name": "Base ATK",
+     "format": "{0:0.#}",
+     "value": 25
+    },
+    "31201": {
+     "prop": 31201,
+     "name": "Anomaly Proficiency",
+     "format": "{0:0}",
+     "value": 36
+    }
+   }
+  },
+  "4": {
+   "max_level": 45,
+   "extra": {
+    "12101": {
+     "prop": 12101,
+     "name": "Base ATK",
+     "format": "{0:0.#}",
+     "value": 50
+    },
+    "31201": {
+     "prop": 31201,
+     "name": "Anomaly Proficiency",
+     "format": "{0:0}",
+     "value": 36
+    }
+   }
+  },
+  "5": {
+   "max_level": 55,
+   "extra": {
+    "12101": {
+     "prop": 12101,
+     "name": "Base ATK",
+     "format": "{0:0.#}",
+     "value": 50
+    },
+    "31201": {
+     "prop": 31201,
+     "name": "Anomaly Proficiency",
+     "format": "{0:0}",
+     "value": 54
+    }
+   }
+  },
+  "6": {
+   "max_level": 60,
+   "extra": {
+    "12101": {
+     "prop": 12101,
+     "name": "Base ATK",
+     "format": "{0:0.#}",
+     "value": 75
+    },
+    "31201": {
+     "prop": 31201,
+     "name": "Anomaly Proficiency",
+     "format": "{0:0}",
+     "value": 54
+    }
+   }
+  }
+ },
+ "level_exp": [
+  50,
+  150,
+  250,
+  400,
+  600,
+  800,
+  1000,
+  1250,
+  1500,
+  1800,
+  1935,
+  2065,
+  2200,
+  2335,
+  2465,
+  2600,
+  2735,
+  2865,
+  3000,
+  4680,
+  4975,
+  5265,
+  5560,
+  5855,
+  6145,
+  6440,
+  6735,
+  7025,
+  7320,
+  10800,
+  11400,
+  12000,
+  12600,
+  13200,
+  13800,
+  14400,
+  15000,
+  15600,
+  16200,
+  17100,
+  18300,
+  19500,
+  20700,
+  21900,
+  23100,
+  24300,
+  25500,
+  26700,
+  27900,
+  34200,
+  36600,
+  39000,
+  41400,
+  43800,
+  46200,
+  48600,
+  51000,
+  53400,
+  55800,
+  0
+ ],
+ "live2_d": "UISpineKafka"
+}

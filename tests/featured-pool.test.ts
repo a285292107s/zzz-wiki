@@ -5,6 +5,7 @@ import {
   deriveFraming,
   deriveHeroFraming,
   framingFromRect,
+  framingOriginX,
   framingTransform,
   modeAspect,
   rectFromFraming,
@@ -24,7 +25,7 @@ describe('featured-pool.json 契约', () => {
     if (r.success) expect(r.data.pool.length).toBeGreaterThan(0)
   })
 
-  it('每个角色的每个画幅都是完整四件套，且画幅键都在登记表内', () => {
+  it('每个角色的每个画幅都是完整四件套（originX 可选），且画幅键都在登记表内', () => {
     const known = new Set<string>(FRAMING_MODES.map((m) => m.key))
     const cal = (poolJson as FeaturedPool).calibrated
     for (const [id, entry] of Object.entries(cal)) {
@@ -35,6 +36,7 @@ describe('featured-pool.json 契约', () => {
         expect(typeof f.posY).toBe('string')
         expect(typeof f.zoom).toBe('number')
         expect(typeof f.originY).toBe('number')
+        expect(f.originX === undefined || typeof f.originX === 'number', `${id}/${mode} originX 类型`).toBe(true)
         expect(f.flipH === undefined || typeof f.flipH === 'boolean', `${id}/${mode} flipH 类型`).toBe(true)
         expect(f.flipH, `${id}/${mode} flipH 只有 true 才落盘`).not.toBe(false)
         expect(f.zoom, `${id}/${mode} zoom 低于下限`).toBeGreaterThanOrEqual(1)
@@ -47,10 +49,11 @@ describe('featured-pool.json 契约', () => {
     for (const item of (poolJson as FeaturedPool).pool) {
       const master = cal[String(item.id)]?.modes['9:16']
       expect(master, `${item.id} 入池但无 9:16 校准`).toBeTruthy()
-      expect({ pos: item.pos, zoom: item.zoom, originY: item.originY, flipH: item.flipH }).toEqual({
+      expect({ pos: item.pos, zoom: item.zoom, originY: item.originY, originX: item.originX, flipH: item.flipH }).toEqual({
         pos: master!.pos,
         zoom: master!.zoom,
         originY: master!.originY,
+        originX: master!.originX,
         flipH: master!.flipH,
       })
     }
@@ -106,6 +109,112 @@ describe('cameraRect：取景参数 ↔ 相机窗口', () => {
     expect(r.h).toBeCloseTo(WIDE.H, 6)
     expect(framingFromRect(r, WIDE.W, WIDE.H, '9:16').zoom).toBe(1)
   })
+
+  it('hero 画幅允许缩放：宽幅源图的 pos/zoom/originY 往返一致（校准页与详情页同一套公式）', () => {
+    const ULTRA = { W: 3000, H: 900 }
+    const f = framing({ pos: '70%', zoom: 1.6, originY: 35 })
+    const r = rectFromFraming(f, ULTRA.W, ULTRA.H, 'hero')
+    expect(r.w / r.h).toBeCloseTo(modeAspect('hero'), 6)
+    expect(r.w).toBeLessThan(ULTRA.W)
+    expect(r.h).toBeLessThan(ULTRA.H)
+    const back = framingFromRect(r, ULTRA.W, ULTRA.H, 'hero')
+    expect(back.pos).toBe('70%')
+    expect(back.zoom).toBeCloseTo(1.6, 4)
+    expect(back.originY).toBeCloseTo(35, 1)
+  })
+
+  it('hero 画幅允许缩放：窄幅源图的 posY/zoom 往返一致', () => {
+    const f = framing({ posY: '80%', zoom: 1.4 })
+    const r = rectFromFraming(f, NARROW.W, NARROW.H, 'hero')
+    const back = framingFromRect(r, NARROW.W, NARROW.H, 'hero')
+    expect(back.posY).toBe('80%')
+    expect(back.zoom).toBeCloseTo(1.4, 4)
+    expect(back.pos).toBe('50%')
+  })
+
+  it('hero 画幅缩放后可横向平移：窄幅源图用 originX 补 pos 的失效', () => {
+    const z = 1.7
+    const w = NARROW.W / z
+    const h = w / modeAspect('hero')
+    const cx = 850
+    const back = framingFromRect({ cx, cy: 420, w, h }, NARROW.W, NARROW.H, 'hero')
+    expect(back.originX).toBeGreaterThan(50)
+    expect(back.pos).toBe('50%')
+    const r = rectFromFraming(back, NARROW.W, NARROW.H, 'hero')
+    expect(Math.abs(r.cx - cx)).toBeLessThan(0.6)
+    expect(r.w).toBeCloseTo(w, 6)
+  })
+
+  it('未存 originX 的旧数据仍居中（originX 缺省 50，不改变既有校准）', () => {
+    const r = rectFromFraming(framing({ zoom: 1.7 }), NARROW.W, NARROW.H, 'hero')
+    expect(r.cx).toBeCloseTo(NARROW.W / 2, 6)
+  })
+
+  it('缩放后纵向可平移到源图上下缘：posY 允许超出 0–100%（窗口中心才是语义）', () => {
+    const z = 1.7
+    const w = NARROW.W / z
+    const h = w / modeAspect('hero')
+    const cx = NARROW.W / 2
+
+    const top = framingFromRect({ cx, cy: h / 2, w, h }, NARROW.W, NARROW.H, 'hero')
+    expect(parseFloat(top.posY)).toBeLessThan(0)
+    expect(top.originY).toBe(50)
+    const rt = rectFromFraming(top, NARROW.W, NARROW.H, 'hero')
+    expect(rt.cy - rt.h / 2).toBeCloseTo(0, 1)
+
+    const bottom = framingFromRect({ cx, cy: NARROW.H - h / 2, w, h }, NARROW.W, NARROW.H, 'hero')
+    expect(parseFloat(bottom.posY)).toBeGreaterThan(100)
+    expect(bottom.originY).toBe(50)
+    const rb = rectFromFraming(bottom, NARROW.W, NARROW.H, 'hero')
+    expect(rb.cy + rb.h / 2).toBeCloseTo(NARROW.H, 1)
+  })
+
+  it('纵向仍在缩放前那段范围内时 posY 留在 0–100%（旧校准的数值不漂移）', () => {
+    const z = 1.7
+    const w = NARROW.W / z
+    const h = w / modeAspect('hero')
+    const h0 = NARROW.W / modeAspect('hero')
+    const cy = h0 / 2 + 0.3 * (NARROW.H - h0)
+    const f = framingFromRect({ cx: NARROW.W / 2, cy, w, h }, NARROW.W, NARROW.H, 'hero')
+    expect(f.originY).toBe(50)
+    expect(parseFloat(f.posY)).toBeGreaterThanOrEqual(0)
+    expect(parseFloat(f.posY)).toBeLessThanOrEqual(100)
+    expect(Math.abs(rectFromFraming(f, NARROW.W, NARROW.H, 'hero').cy - cy)).toBeLessThan(2)
+  })
+
+  it('宽幅源图缩放后横向可贴边：pos 允许超出 0–100%（窗口中心才是语义）', () => {
+    const ULTRA = { W: 3000, H: 900 }
+    const z = 1.6
+    const w = (modeAspect('hero') * ULTRA.H) / z
+    const h = ULTRA.H / z
+    const right = framingFromRect(
+      { cx: ULTRA.W - w / 2, cy: ULTRA.H / 2, w, h },
+      ULTRA.W,
+      ULTRA.H,
+      'hero',
+    )
+    expect(parseFloat(right.pos)).toBeGreaterThan(100)
+    const rr = rectFromFraming(right, ULTRA.W, ULTRA.H, 'hero')
+    expect(Math.abs(rr.cx + rr.w / 2 - ULTRA.W)).toBeLessThan(3)
+
+    const left = framingFromRect({ cx: w / 2, cy: ULTRA.H / 2, w, h }, ULTRA.W, ULTRA.H, 'hero')
+    expect(parseFloat(left.pos)).toBeLessThan(0)
+    const rl = rectFromFraming(left, ULTRA.W, ULTRA.H, 'hero')
+    expect(Math.abs(rl.cx - rl.w / 2)).toBeLessThan(3)
+  })
+
+  it('zoom=1 时 pos 仍收敛在 0–100%（旧数据与基准段行为不变）', () => {
+    const ULTRA = { W: 3000, H: 900 }
+    const w0 = modeAspect('hero') * ULTRA.H
+    const right = framingFromRect(
+      { cx: ULTRA.W - w0 / 2, cy: ULTRA.H / 2, w: w0, h: ULTRA.H },
+      ULTRA.W,
+      ULTRA.H,
+      'hero',
+    )
+    expect(parseFloat(right.pos)).toBeCloseTo(100, 0)
+    expect(right.zoom).toBe(1)
+  })
 })
 
 describe('cameraRect：取景 transform', () => {
@@ -116,6 +225,32 @@ describe('cameraRect：取景 transform', () => {
 
   it('翻转时 scale 之后追加 scaleX(-1)', () => {
     expect(framingTransform({ zoom: 1.25, flipH: true })).toBe('scale(1.25) scaleX(-1)')
+  })
+
+  it('未翻转时 transform-origin 直接取 originX（缺省 50）', () => {
+    expect(framingOriginX({ zoom: 1.6 })).toBe(50)
+    expect(framingOriginX({ originX: 87.2, zoom: 1.6 })).toBe(87.2)
+  })
+
+  it('翻转时绕画面中心换算原点：zoom=1 必为 50，zoom>1 向中心收', () => {
+    expect(framingOriginX({ originX: 100, zoom: 1, flipH: true })).toBe(50)
+    expect(framingOriginX({ originX: 100, zoom: 1.591, flipH: true })).toBeCloseTo(61.4, 1)
+    expect(framingOriginX({ originX: 0, zoom: 1.591, flipH: true })).toBeCloseTo(38.6, 1)
+    // 左右对称：镜像后的原点关于 50% 对称
+    const l = framingOriginX({ originX: 30, zoom: 2.2, flipH: true })
+    const r = framingOriginX({ originX: 70, zoom: 2.2, flipH: true })
+    expect(l + r).toBeCloseTo(100, 1)
+  })
+
+  it('翻转 + 横向平移后画面仍盖住取景框（原点换算错了会被翻到框外）', () => {
+    const zoom = 1.591
+    for (const originX of [0, 37, 50, 73, 100]) {
+      const g = framingOriginX({ originX, zoom, flipH: true }) / 100
+      const atLeft = g * (1 + zoom)
+      const atRight = atLeft - zoom
+      expect(Math.min(atLeft, atRight)).toBeLessThanOrEqual(1e-9)
+      expect(Math.max(atLeft, atRight)).toBeGreaterThanOrEqual(1 - 1e-9)
+    }
   })
 })
 
@@ -141,7 +276,7 @@ describe('派生：9:16 母版 → 其他画幅的初始取景', () => {
     expect(r.cy - r.h / 2).toBeGreaterThanOrEqual(-1e-6)
   })
 
-  it('hero 派生只平移不缩放（zoom 恒 1，窗口＝cover 窗口）', () => {
+  it('hero 派生起点是 cover 平移（zoom 恒 1，窗口＝cover 窗口）', () => {
     const f = deriveHeroFraming(master, W, H)
     expect(f.zoom).toBe(1)
     const r = rectFromFraming(f, W, H, 'hero')

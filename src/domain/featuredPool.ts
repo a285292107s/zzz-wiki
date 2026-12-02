@@ -9,12 +9,14 @@ import { z } from 'zod'
 import { FRAMING_MODES } from '../utils/cameraRect'
 
 /** 单图单画幅构图参数：pos/posY 为百分比字符串（object-position 的水平/垂直），zoom 放大倍数，
- *  originY 变换原点 Y%。四种模式共用同一形状，无效的那一路在对应画幅下天然无作用（见 cameraRect）。 */
+ *  originY / originX 变换原点 Y% / X%。四种模式共用同一形状，无效的那一路在对应画幅下天然无作用
+ *  （见 cameraRect）。originX 只在源图比画幅窄、pos 横向失效时出现，缺省＝50。 */
 export const FramingSchema = z.object({
   pos: z.string(),
   posY: z.string(),
   zoom: z.number(),
   originY: z.number(),
+  originX: z.number().optional(),
   flipH: z.boolean().optional(),
 })
 
@@ -24,6 +26,7 @@ export const PoolItemSchema = z.object({
   pos: z.string(),
   zoom: z.number(),
   originY: z.number(),
+  originX: z.number().optional(),
   flipH: z.boolean().optional(),
 })
 

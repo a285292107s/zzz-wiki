@@ -50,6 +50,10 @@ function buildJobs() {
     const element = row.special_element
       ? assets.specialElements[row.element]
       : assets.elements[row.element]
+    const crest = assets.camps[row.camp]
+    const zoom = heroFraming.zoom ?? 1
+    const originX = heroFraming.originX ?? 50
+    const flipped = heroFraming.flipH === true
     return {
       id,
       name: row.zh || row.en || id,
@@ -58,8 +62,11 @@ function buildJobs() {
       art: `/data/img/hero/${hero}.webp`,
       pos: heroFraming.pos ?? '50%',
       posY: heroFraming.posY ?? '50%',
-      flipH: heroFraming.flipH === true,
-      crest: `/data/img/filter/${assets.camps[row.camp]}.webp`,
+      zoom,
+      originY: heroFraming.originY ?? 50,
+      originX: flipped ? Math.round((50 + ((originX - 50) * (zoom - 1)) / (zoom + 1)) * 10) / 10 : originX,
+      flipH: flipped,
+      crest: crest ? `/data/img/filter/${crest}.webp` : null,
       rank: `/data/img/filter/${assets.rarities[row.rank]}.webp`,
       element: `/data/img/filter/${element}.webp`,
       profession: `/data/img/filter/${assets.professions[row.type]}.webp`,
@@ -70,9 +77,10 @@ function buildJobs() {
 function validateJobs(jobs) {
   const missing = []
   for (const job of jobs) {
-    for (const key of ['art', 'crest', 'rank', 'element', 'profession']) {
+    for (const key of ['art', 'rank', 'element', 'profession']) {
       if (!fs.existsSync(localPath(job[key]))) missing.push(`${job.id}:${key}:${job[key]}`)
     }
+    if (job.crest && !fs.existsSync(localPath(job.crest))) missing.push(`${job.id}:crest:${job.crest}`)
   }
   if (missing.length) throw new Error(`社交卡片素材缺失：\n${missing.join('\n')}`)
 }
@@ -113,8 +121,11 @@ function buildRunner(jobs, url) {
       const art = document.getElementById('art')
       art.src = item.art
       art.style.objectPosition = item.pos + ' ' + item.posY
-      art.style.transform = item.flipH ? 'scaleX(-1)' : 'none'
-      document.getElementById('crest').src = item.crest
+      art.style.transformOrigin = item.originX + '% ' + item.originY + '%'
+      art.style.transform = 'scale(' + item.zoom + ') scaleX(' + (item.flipH ? -1 : 1) + ')'
+      const crest = document.getElementById('crest')
+      crest.style.display = item.crest ? '' : 'none'
+      if (item.crest) crest.src = item.crest
       document.getElementById('name').textContent = item.name
       document.getElementById('name-en').textContent = item.en
       document.getElementById('no').textContent = item.no

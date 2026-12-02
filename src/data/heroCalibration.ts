@@ -17,6 +17,7 @@ function pick(id: number | undefined, mode: FramingMode): Framing | null {
     posY: e.posY,
     zoom: e.zoom,
     originY: e.originY,
+    ...(typeof e.originX === 'number' ? { originX: e.originX } : {}),
     ...(e.flipH === true ? { flipH: true } : {}),
   }
 }
@@ -31,7 +32,7 @@ export function getCardFraming(id: number | undefined): Framing | null {
   return pick(id, '9:16')
 }
 
-/** 详情页桌面 hero 横幅取景（hero 画幅，只平移不缩放）。 */
+/** 详情页桌面 hero 横幅取景（hero 画幅）。 */
 export function getHeroFraming(id: number | undefined): Framing | null {
   return pick(id, 'hero')
 }

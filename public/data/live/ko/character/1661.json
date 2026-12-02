@@ -1,0 +1,1964 @@
+{
+ "id": 1661,
+ "icon": "IconRole1661",
+ "name": "로빈",
+ "code_name": "Robin",
+ "rarity": 4,
+ "weapon_type": {
+  "5": "Defense"
+ },
+ "element_type": {
+  "205": "Ether"
+ },
+ "hit_type": {
+  "102": "Strike"
+ },
+ "camp": {
+  "18": "미지의 영역"
+ },
+ "gender": 2,
+ "partner_info": {
+  "birthday": "",
+  "full_name": "로빈",
+  "gender": "",
+  "icon_path": "UI/Sprite/A1DynamicLoad/IconRoleCircle/UnPacker/IconRoleCircle1661.png",
+  "inter_knot_icon": "Assets/NapResources/UI/Sprite/A1DynamicLoad/InterKnot/UnPacker/IconInterknotAvatar/IconInterKnotRole1661.png",
+  "impression_f": "로빈 씨는 친화력이 정말 뛰어난 것 같아! 「대스타」인데도 친근하고 소탈하지!\n촬영장에서도 「신인」인 나를 많이 도와줬어!",
+  "impression_m": "언젠가 우리가 정말 리두 연예계에 발을 들이게 된다면, 로빈 씨가 아마 우리의 길잡이 중 한 명이 되겠지…",
+  "impressions": [],
+  "profile_desc": "로빈, 뉴에리두의 유명 연기자로, 대표작은 〈예언이 끝나기 전에〉이다. (검증 필요: 현재 뉴에리두에 알려진 각종 공개 데이터베이스에서 해당 인물과 관련된 정보를 전혀 찾을 수 없음)\n\n그녀를 처음 만나면 대부분의 사람들은 아마 약간의 의문을 품게 될 것이다——그녀가 출연한 작품은 전혀 기억나지 않는데, 어째서인지 그녀가 「대스타」라는 사실만큼은 조금도 의심이 가지 않기 때문이다.\n\n하지만 이런 의문은 함께 일하는 시간이 길어질수록 대개 말끔히 사라진다. 촬영장에서 보여주는 프로다운 모습이든, 사람을 대할 때 한결같이 보여주는 친근함과 침착함이든, 로빈은 언제나 주변 사람들의 인정을 손쉽게 얻어내는 듯하다. 그녀의 얼굴에 떠오르는 보기 좋은 미소는 더더욱 거부하기 어렵다.\n\n어쩌면 스타의 매력이란 바로 이런 것일지도 모른다.",
+  "role_icon": "IconRole/UnPacker/IconRole1661",
+  "stature": "",
+  "unlock_condition": [
+   "에이전트 획득",
+   "메인 스토리 시즌 3 제5장 완료",
+   "「엔비의 고민」 의뢰 완료"
+  ],
+  "trust_lv": {}
+ },
+ "stats": {
+  "armor": 0,
+  "armor_growth": 0,
+  "attack": 108,
+  "attack_growth": 63517,
+  "avatar_piece_id": 5661,
+  "break_stun": 90,
+  "crit": 500,
+  "crit_damage": 5000,
+  "crit_dmg_res": 0,
+  "crit_res": 0,
+  "defence": 57,
+  "defence_growth": 76993,
+  "element_abnormal_power": 96,
+  "element_mystery": 95,
+  "endurance": 0,
+  "hp_growth": 955238,
+  "hp_max": 704,
+  "pen_delta": 0,
+  "pen_rate": 0,
+  "rbl": 1,
+  "rbl_correction_factor": 10000,
+  "rbl_probability": 0,
+  "shield": 0,
+  "shield_growth": 0,
+  "sp_bar_point": 120,
+  "sp_recover": 120,
+  "stun": 0,
+  "tags": [
+   "Robin",
+   "Punch",
+   "Pierce",
+   "Ether",
+   "Female",
+   "Camp18",
+   "Size2",
+   "AidTypeParry",
+   "Robin",
+   "EtherEyesSize2"
+  ],
+  "rp_max": 0,
+  "rp_recover": 0,
+  "ep_max": 0,
+  "ep_recover": 0,
+  "sharp_critical_damage": 0
+ },
+ "skill": {
+  "basic": {
+   "description": [
+    {
+     "name": "일반 공격: 가벼운 연음",
+     "desc": "<IconMap:Icon_Normal>을 짧게 탭하여 시전:\n전방을 향해 최대 3단까지 공격을 펼쳐 <color=#FE437E>에테르 피해</color>를 준다.",
+     "potential": []
+    },
+    {
+     "name": "일반 공격: 가벼운 연음",
+     "param": [
+      {
+       "name": "1단 피해 배율",
+       "desc": "{Skill:1661001, Prop:1001}",
+       "param": {
+        "1661001": {
+         "main": 3750,
+         "growth": 350,
+         "format": "%",
+         "damage_percentage": 3750,
+         "damage_percentage_growth": 350,
+         "stun_ratio": 2390,
+         "stun_ratio_growth": 110,
+         "sp_recovery": 10500,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 80300,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 2170,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 2915
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "2단 피해 배율",
+       "desc": "{Skill:1661002, Prop:1001}",
+       "param": {
+        "1661002": {
+         "main": 4400,
+         "growth": 400,
+         "format": "%",
+         "damage_percentage": 4400,
+         "damage_percentage_growth": 400,
+         "stun_ratio": 3400,
+         "stun_ratio_growth": 160,
+         "sp_recovery": 13460,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 102850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 3084,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 3739
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "3단 피해 배율",
+       "desc": "{Skill:1661003, Prop:1001}",
+       "param": {
+        "1661003": {
+         "main": 11520,
+         "growth": 1050,
+         "format": "%",
+         "damage_percentage": 11520,
+         "damage_percentage_growth": 1050,
+         "stun_ratio": 9280,
+         "stun_ratio_growth": 430,
+         "sp_recovery": 36030,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 275275,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 8429,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 10008
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "1단 그로기 배율",
+       "desc": "{Skill:1661001, Prop:1002}",
+       "param": {
+        "1661001": {
+         "main": 2390,
+         "growth": 110,
+         "format": "%",
+         "damage_percentage": 3750,
+         "damage_percentage_growth": 350,
+         "stun_ratio": 2390,
+         "stun_ratio_growth": 110,
+         "sp_recovery": 10500,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 80300,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 2170,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 2915
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "2단 그로기 배율",
+       "desc": "{Skill:1661002, Prop:1002}",
+       "param": {
+        "1661002": {
+         "main": 3400,
+         "growth": 160,
+         "format": "%",
+         "damage_percentage": 4400,
+         "damage_percentage_growth": 400,
+         "stun_ratio": 3400,
+         "stun_ratio_growth": 160,
+         "sp_recovery": 13460,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 102850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 3084,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 3739
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "3단 그로기 배율",
+       "desc": "{Skill:1661003, Prop:1002}",
+       "param": {
+        "1661003": {
+         "main": 9280,
+         "growth": 430,
+         "format": "%",
+         "damage_percentage": 11520,
+         "damage_percentage_growth": 1050,
+         "stun_ratio": 9280,
+         "stun_ratio_growth": 430,
+         "sp_recovery": 36030,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 275275,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 8429,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 10008
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100115": 2
+    },
+    "2": {
+     "10": 3000,
+     "100115": 3
+    },
+    "3": {
+     "10": 6000,
+     "100125": 2
+    },
+    "4": {
+     "10": 9000,
+     "100125": 3
+    },
+    "5": {
+     "10": 12000,
+     "100125": 4
+    },
+    "6": {
+     "10": 18000,
+     "100125": 6
+    },
+    "7": {
+     "10": 45000,
+     "100135": 5
+    },
+    "8": {
+     "10": 67500,
+     "100135": 8
+    },
+    "9": {
+     "10": 90000,
+     "100135": 10
+    },
+    "10": {
+     "10": 112500,
+     "100135": 12
+    },
+    "11": {
+     "10": 135000,
+     "100135": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  },
+  "dodge": {
+   "description": [
+    {
+     "name": "회피: 살랑이는 춤사위",
+     "desc": "<IconMap:Icon_Evade>을 짧게 탭하여 시전:\n빠른 대시로 회피한다.\n스킬을 시전하는 동안 무적 효과를 보유한다.",
+     "potential": []
+    },
+    {
+     "name": "대시 공격: 흩날리는 스텝",
+     "desc": "회피 시 <IconMap:Icon_Normal>을 짧게 탭하여 시전:\n전방을 공격해 <color=#FE437E>에테르 피해</color>를 준다.",
+     "potential": []
+    },
+    {
+     "name": "회피 반격: 반짝이는 박자",
+     "desc": "<color=#FFFFFF>[극한 회피]</color> 발동 시 <IconMap:Icon_Normal>을 짧게 탭하여 시전:\n전방의 적을 공격해 <color=#FE437E>에테르 피해</color>를 준다.\n스킬을 시전하는 동안 무적 효과를 보유한다.",
+     "potential": []
+    },
+    {
+     "name": "대시 공격: 흩날리는 스텝",
+     "param": [
+      {
+       "name": "피해 배율",
+       "desc": "{Skill:1661007, Prop:1001}",
+       "param": {
+        "1661007": {
+         "main": 12610,
+         "growth": 1150,
+         "format": "%",
+         "damage_percentage": 12610,
+         "damage_percentage_growth": 1150,
+         "stun_ratio": 4960,
+         "stun_ratio_growth": 230,
+         "sp_recovery": 16210,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 124025,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 4500,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 4501
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "그로기 배율",
+       "desc": "{Skill:1661007, Prop:1002}",
+       "param": {
+        "1661007": {
+         "main": 4960,
+         "growth": 230,
+         "format": "%",
+         "damage_percentage": 12610,
+         "damage_percentage_growth": 1150,
+         "stun_ratio": 4960,
+         "stun_ratio_growth": 230,
+         "sp_recovery": 16210,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 124025,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 4500,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 4501
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "회피 반격: 반짝이는 박자",
+     "param": [
+      {
+       "name": "피해 배율",
+       "desc": "{Skill:1661008, Prop:1001}",
+       "param": {
+        "1661008": {
+         "main": 33120,
+         "growth": 3020,
+         "format": "%",
+         "damage_percentage": 33120,
+         "damage_percentage_growth": 3020,
+         "stun_ratio": 22560,
+         "stun_ratio_growth": 1030,
+         "sp_recovery": 37820,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 289025,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 10503,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 25504
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "그로기 배율",
+       "desc": "{Skill:1661008, Prop:1002}",
+       "param": {
+        "1661008": {
+         "main": 22560,
+         "growth": 1030,
+         "format": "%",
+         "damage_percentage": 33120,
+         "damage_percentage_growth": 3020,
+         "stun_ratio": 22560,
+         "stun_ratio_growth": 1030,
+         "sp_recovery": 37820,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 289025,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 10503,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 25504
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100115": 2
+    },
+    "2": {
+     "10": 3000,
+     "100115": 3
+    },
+    "3": {
+     "10": 6000,
+     "100125": 2
+    },
+    "4": {
+     "10": 9000,
+     "100125": 3
+    },
+    "5": {
+     "10": 12000,
+     "100125": 4
+    },
+    "6": {
+     "10": 18000,
+     "100125": 6
+    },
+    "7": {
+     "10": 45000,
+     "100135": 5
+    },
+    "8": {
+     "10": 67500,
+     "100135": 8
+    },
+    "9": {
+     "10": 90000,
+     "100135": 10
+    },
+    "10": {
+     "10": 112500,
+     "100135": 12
+    },
+    "11": {
+     "10": 135000,
+     "100135": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  },
+  "special": {
+   "description": [
+    {
+     "name": "특수 스킬: 만물이 나와 노래하네",
+     "desc": "<IconMap:Icon_Special> 짧은 탭 혹은 로빈이 [등장 스킬: 별빛의 순간], [궁극기: 별의 협주곡], [콤보 스킬: 강렬한 비트], [지원 돌격: 반짝이는 응원] 시전 후 로빈을 현재 조작 중이 아닌 캐릭터로 교체할 경우 전장에 남아 자동 시전:\n높이 뛰어오른 후 주변에 에너지 충격파를 방출해 <color=#FE437E>에테르 피해</color>를 준다.\n스킬을 직접 시전한 후 다음 캐릭터의 <color=#FFFFFF>[빠른 지원]</color>이 발동된다.\n스킬 시전 후, 로빈을 현재 조작 중이 아닌 캐릭터로 교체하거나 스킬이 자동 시전되면 로빈이 <Term:1000051><color=#FFFFFF>[무대 뒤 협주]</color></Term> 상태에 진입한다. 지속 시간: 80초, 중복 발동 시 지속 시간이 갱신된다. 동시에 파티 내 모든 캐릭터에게 자신의 초기 HP 최대치의 2%에 해당하는 <Term:1000056><color=#FFFFFF>[화음 실드]</color></Term>를 부여한다. 지속 시간: 15초\n로빈이 [무대 뒤 협주] 상태일 때는 [등장 스킬: 별빛의 순간], [콤보 스킬: 강렬한 비트], [반격 지원: 끝나지 않는 화음], [콤보 패링] 외의 방식으로 직접 교체해 출전할 수 없으며, 교체되어 출전하면 [무대 뒤 협주] 상태가 해제된다.\n[무대 뒤 협주] 상태 동안 파티 내 모든 캐릭터가 <Term:1000054><color=#FFFFFF>[수호의 아리아]</color></Term> 효과를 획득해 방어력이 증가한다. 로빈의 초기 HP 최대치가 16000pt 초과 시, 초과한 HP 1000pt당 방어력이 <color=#2BAD00>{CAL:44+AvatarSkillLevel(1)*3,1,3}</color>pt씩 최대 <color=#2BAD00>{CAL:440+AvatarSkillLevel(1)*30,1,2}</color>pt까지 증가한다. 해당 효과는 로빈의 [무대 뒤 협주] 상태가 종료된 후에도 15초 동안 유지되며, 로빈의 초기 HP 최대치가 26000pt에 도달하면 해당 방어력 증가 효과가 최대치에 도달한다.\n스킬을 직접 시전 중일 때는 경직 저항 레벨이 증가하고, 받는 피해가 40% 감소한다.\n스킬 자동 시전 중에는 무적 효과를 보유한다.",
+     "potential": []
+    },
+    {
+     "name": "특수 스킬: 조화로운 노래",
+     "desc": "로빈이 <Term:1000051><color=#FFFFFF>[무대 뒤 협주]</color></Term> 상태일 때, 파티 내 조작 중인 다른 캐릭터의 공격이 적에게 명중 시 시전:\n전방을 공격해 <color=#FE437E>에테르 피해</color>를 준다.\n시전 시 <Term:1000052><color=#FFFFFF>[성채 게이지]</color></Term> 20pt를 획득하고, 파티 내 모든 캐릭터에게 자신의 초기 HP 최대치의 4%에 해당하는 <Term:1000056><color=#FFFFFF>[화음 실드]</color></Term>를 부여한다. 지속 시간: 15초\n[특수 스킬: 조화로운 노래]는 여진 공격이며, 10초마다 최대 1회 시전할 수 있다.\n스킬을 시전하는 동안 무적 효과를 보유한다.",
+     "potential": []
+    },
+    {
+     "name": "강화 특수 스킬: 음률의 공명",
+     "desc": "[특수 스킬: 조화로운 노래] 시전 시 에너지가 40pt 이상이면 스킬 업그레이드가 발동되어 <color=#FFFFFF>[강화 특수 스킬: 음률의 공명]</color>으로 업그레이드된다:\n총 40pt의 에너지를 지속적으로 소모하여 전방에 강력한 음파를 발사해 대량의 <color=#FE437E>에테르 피해</color>를 준다.\n로빈은 HP 최대치의 <color=#2BAD00>{CAL:0.44+AvatarSkillLevel(1)*0.08,100,2}%</color>만큼 강공격의 피해를 추가로 증가시킨다.\n시전 시 <Term:1000052><color=#FFFFFF>[성채 게이지]</color></Term> 20pt를 획득하고, 파티 내 모든 캐릭터에게 자신의 초기 HP 최대치의 8%에 해당하는 <Term:1000056><color=#FFFFFF>[화음 실드]</color></Term>를 부여한다. 지속 시간: 15초\n[강화 특수 스킬: 음률의 공명]은 여진 공격이다.\n스킬을 시전하는 동안 무적 효과를 보유한다.",
+     "potential": []
+    },
+    {
+     "name": "특수 스킬: 만물이 나와 노래하네",
+     "param": [
+      {
+       "name": "피해 배율",
+       "desc": "{Skill:1661004, Prop:1001}",
+       "param": {
+        "1661004": {
+         "main": 16920,
+         "growth": 1540,
+         "format": "%",
+         "damage_percentage": 16920,
+         "damage_percentage_growth": 1540,
+         "stun_ratio": 13300,
+         "stun_ratio_growth": 610,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 332475,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 12083,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 12084
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "그로기 배율",
+       "desc": "{Skill:1661004, Prop:1002}",
+       "param": {
+        "1661004": {
+         "main": 13300,
+         "growth": 610,
+         "format": "%",
+         "damage_percentage": 16920,
+         "damage_percentage_growth": 1540,
+         "stun_ratio": 13300,
+         "stun_ratio_growth": 610,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 332475,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 12083,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 12084
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "추가 방어력",
+       "desc": "{CAL:44+AvatarSkillLevel(1)*3,1,3}",
+       "potential": []
+      },
+      {
+       "name": "추가 방어력 최대치",
+       "desc": "{CAL:440+AvatarSkillLevel(1)*30,1,2}",
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "특수 스킬: 조화로운 노래",
+     "param": [
+      {
+       "name": "피해 배율",
+       "desc": "{Skill:1661005, Prop:1001}",
+       "param": {
+        "1661005": {
+         "main": 14000,
+         "growth": 1280,
+         "format": "%",
+         "damage_percentage": 14000,
+         "damage_percentage_growth": 1280,
+         "stun_ratio": 5500,
+         "stun_ratio_growth": 250,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5000,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 0
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "그로기 배율",
+       "desc": "{Skill:1661005, Prop:1002}",
+       "param": {
+        "1661005": {
+         "main": 5500,
+         "growth": 250,
+         "format": "%",
+         "damage_percentage": 14000,
+         "damage_percentage_growth": 1280,
+         "stun_ratio": 5500,
+         "stun_ratio_growth": 250,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5000,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 0
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "강화 특수 스킬: 음률의 공명",
+     "param": [
+      {
+       "name": "피해 배율",
+       "desc": "{Skill:1661006, Prop:1001}",
+       "param": {
+        "1661006": {
+         "main": 51800,
+         "growth": 4710,
+         "format": "%",
+         "damage_percentage": 51800,
+         "damage_percentage_growth": 4710,
+         "stun_ratio": 20350,
+         "stun_ratio_growth": 930,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 18500,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 0
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "그로기 배율",
+       "desc": "{Skill:1661006, Prop:1002}",
+       "param": {
+        "1661006": {
+         "main": 20350,
+         "growth": 930,
+         "format": "%",
+         "damage_percentage": 51800,
+         "damage_percentage_growth": 4710,
+         "stun_ratio": 20350,
+         "stun_ratio_growth": 930,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 18500,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 0
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "추가 피해 배율",
+       "desc": "{CAL:0.44+AvatarSkillLevel(1)*0.08,100,2}%",
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100115": 2
+    },
+    "2": {
+     "10": 3000,
+     "100115": 3
+    },
+    "3": {
+     "10": 6000,
+     "100125": 2
+    },
+    "4": {
+     "10": 9000,
+     "100125": 3
+    },
+    "5": {
+     "10": 12000,
+     "100125": 4
+    },
+    "6": {
+     "10": 18000,
+     "100125": 6
+    },
+    "7": {
+     "10": 45000,
+     "100135": 5
+    },
+    "8": {
+     "10": 67500,
+     "100135": 8
+    },
+    "9": {
+     "10": 90000,
+     "100135": 10
+    },
+    "10": {
+     "10": 112500,
+     "100135": 12
+    },
+    "11": {
+     "10": 135000,
+     "100135": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  },
+  "chain": {
+   "description": [
+    {
+     "name": "콤보 스킬: 강렬한 비트",
+     "desc": "<color=#FFFFFF>[콤보 스킬]</color> 발동 시 해당 캐릭터를 선택해 시전:\n전방으로 강력한 음파를 발사해 대량의 <color=#FE437E>에테르 피해</color>를 준다.\n스킬 시전 후 다음 캐릭터의 <color=#FFFFFF>[빠른 지원]</color>이 발동된다.\n스킬 시전 후, 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면 로빈이 자동으로 <color=#FFFFFF>[특수 스킬: 만물이 나와 노래하네]</color>를 시전하며, 시전하는 동안 무적 효과를 보유한다.\n스킬을 시전하는 동안 무적 효과를 보유한다.",
+     "potential": []
+    },
+    {
+     "name": "궁극기: 별의 협주곡",
+     "desc": "데시벨 레벨 <color=#FFFFFF>[Maximum]</color> 달성 시 <IconMap:Icon_UltimateReady>을 짧게 탭하여 시전:\n강력한 에너지 파동을 일으켜 대량의 <color=#FE437E>에테르 피해</color>를 준다.\n시전 시 <Term:1000053><color=#FFFFFF>[강세 박자]</color></Term> 1pt를 획득하며, 모든 파티원 중 [단조] 캐릭터는 예리를 고정으로 20pt 회복한다.\n스킬 시전 후 다음 캐릭터의 <color=#FFFFFF>[빠른 지원]</color>이 발동된다.\n스킬 시전 후, 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면 로빈이 자동으로 <color=#FFFFFF>[특수 스킬: 만물이 나와 노래하네]</color>를 시전하며, 시전하는 동안 무적 효과를 보유한다.\n스킬을 시전하는 동안 무적 효과를 보유한다.",
+     "potential": []
+    },
+    {
+     "name": "콤보 스킬: 강렬한 비트",
+     "param": [
+      {
+       "name": "피해 배율",
+       "desc": "{Skill:1661009, Prop:1001}",
+       "param": {
+        "1661009": {
+         "main": 68930,
+         "growth": 6270,
+         "format": "%",
+         "damage_percentage": 68930,
+         "damage_percentage_growth": 6270,
+         "stun_ratio": 10270,
+         "stun_ratio_growth": 470,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2085600,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 29283,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 9334
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "그로기 배율",
+       "desc": "{Skill:1661009, Prop:1002}",
+       "param": {
+        "1661009": {
+         "main": 10270,
+         "growth": 470,
+         "format": "%",
+         "damage_percentage": 68930,
+         "damage_percentage_growth": 6270,
+         "stun_ratio": 10270,
+         "stun_ratio_growth": 470,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2085600,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 29283,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 9334
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "궁극기: 별의 협주곡",
+     "param": [
+      {
+       "name": "피해 배율",
+       "desc": "{Skill:1661010, Prop:1001}",
+       "param": {
+        "1661010": {
+         "main": 228210,
+         "growth": 20750,
+         "format": "%",
+         "damage_percentage": 228210,
+         "damage_percentage_growth": 20750,
+         "stun_ratio": 11010,
+         "stun_ratio_growth": 510,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 10003,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 60004
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "그로기 배율",
+       "desc": "{Skill:1661010, Prop:1002}",
+       "param": {
+        "1661010": {
+         "main": 11010,
+         "growth": 510,
+         "format": "%",
+         "damage_percentage": 228210,
+         "damage_percentage_growth": 20750,
+         "stun_ratio": 11010,
+         "stun_ratio_growth": 510,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 10003,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 60004
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100115": 2
+    },
+    "2": {
+     "10": 3000,
+     "100115": 3
+    },
+    "3": {
+     "10": 6000,
+     "100125": 2
+    },
+    "4": {
+     "10": 9000,
+     "100125": 3
+    },
+    "5": {
+     "10": 12000,
+     "100125": 4
+    },
+    "6": {
+     "10": 18000,
+     "100125": 6
+    },
+    "7": {
+     "10": 45000,
+     "100135": 5
+    },
+    "8": {
+     "10": 67500,
+     "100135": 8
+    },
+    "9": {
+     "10": 90000,
+     "100135": 10
+    },
+    "10": {
+     "10": 112500,
+     "100135": 12
+    },
+    "11": {
+     "10": 135000,
+     "100135": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  },
+  "assist": {
+   "description": [
+    {
+     "name": "등장 스킬: 별빛의 순간",
+     "desc": "<Term:1000052><color=#FFFFFF>[성채 게이지]</color></Term>를 120pt 이상 보유하고 있을 때, <IconMap:Icon_Normal>을 홀드하거나 교전 상태에서 출전 캐릭터로 교체되면 [성채 게이지] 120pt를 소모해 시전:\n전방의 적에게 에너지 파동을 날려 대량의 <color=#FE437E>에테르 피해</color>를 준다.\n스킬 시전 시 [빠른 지원]을 시전한 것으로 간주한다.\n스킬 시전 시 [무대 뒤 협주] 상태에서 벗어나며, 파티 내 모든 캐릭터에게 자신의 초기 HP 최대치의 4%에 해당하는 <Term:1000056><color=#FFFFFF>[화음 실드]</color></Term>를 부여한다. 지속 시간: 15초\n스킬 시전 후 다음 캐릭터의 <color=#FFFFFF>[빠른 지원]</color>이 발동된다.\n스킬 시전 후, 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면 로빈이 자동으로 <color=#FFFFFF>[특수 스킬: 만물이 나와 노래하네]</color>를 시전한다.\n스킬을 시전하는 동안 무적 효과를 보유한다.",
+     "potential": []
+    },
+    {
+     "name": "빠른 지원: 임시 등장",
+     "desc": "현재 조작 중인 캐릭터가 넉업되면 <IconMap:Icon_Switch>을 짧게 탭하여 시전:\n전방의 적을 공격해 <color=#FE437E>에테르 피해</color>를 준다.\n스킬을 시전하는 동안 무적 효과를 보유한다.",
+     "potential": []
+    },
+    {
+     "name": "패링 지원: 메아리치는 음파",
+     "desc": "출전 캐릭터 피격 직전에 <IconMap:Icon_Switch>을 짧게 탭하여 시전:\n적의 공격을 패링하고 대량의 그로기 수치를 누적한다.\n우수한 패링 능력을 갖추고 있어 고강도 공격 패링 시 <color=#FFFFFF>[지원 포인트]</color>의 소모량이 감소한다.\n스킬을 시전하는 동안 무적 효과를 보유한다.",
+     "potential": []
+    },
+    {
+     "name": "지원 돌격: 반짝이는 응원",
+     "desc": "<color=#FFFFFF>[패링 지원]</color> 시전 후 <IconMap:Icon_Normal>을 짧게 탭하여 시전:\n전방의 적을 공격해 <color=#FE437E>에테르 피해</color>를 준다.\n스킬 시전 후 다음 캐릭터의 <color=#FFFFFF>[빠른 지원]</color>이 발동된다.\n스킬 시전 후, 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면 로빈이 자동으로 <color=#FFFFFF>[특수 스킬: 만물이 나와 노래하네]</color>를 시전하며, 시전하는 동안 무적 효과를 보유한다.\n스킬을 시전하는 동안 무적 효과를 보유한다.",
+     "potential": []
+    },
+    {
+     "name": "반격 지원: 끝나지 않는 화음",
+     "desc": "자신 혹은 출전 캐릭터가 일부 적의 제어 스킬 공격을 받기 직전에 <IconMap:Icon_Switch>을 짧게 탭하여 시전:\n몬스터와 힘겨루기 후 성공 시, 적의 제어 스킬을 무력화하고 <color=#FE437E>에테르 속성 피해</color>를 준다.\n<IconMap:Icon_Switch>을 짧게 탭하여 다음 캐릭터로 교체 시, 로빈의 [반격 지원] 발동 우선 순위가 감소한다.\n스킬 시전 시 <Term:1000053><color=#FFFFFF>[강세 박자]</color></Term>를 1pt 획득한다.\n스킬을 시전하는 동안 무적 효과를 보유한다.",
+     "potential": []
+    },
+    {
+     "name": "지원 돌격: 완벽한 박자",
+     "desc": "파티 내 다른 캐릭터가 <color=#FFFFFF>[반격 지원]</color>을 시전해 적의 제어 스킬을 성공적으로 무력화하면 시전:\n전방에 강력한 음파를 발사해 <color=#FE437E>에테르 피해</color>를 준다.\n스킬을 시전하는 동안 무적 효과를 보유한다.\n[지원 돌격: 완벽한 박자]는 여진 공격이다.",
+     "potential": []
+    },
+    {
+     "name": "등장 스킬: 별빛의 순간",
+     "param": [
+      {
+       "name": "피해 배율",
+       "desc": "{Skill:1661011, Prop:1001}",
+       "param": {
+        "1661011": {
+         "main": 148400,
+         "growth": 13500,
+         "format": "%",
+         "damage_percentage": 148400,
+         "damage_percentage_growth": 13500,
+         "stun_ratio": 17600,
+         "stun_ratio_growth": 800,
+         "sp_recovery": 57590,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 440000,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 15996,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 15997
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "그로기 배율",
+       "desc": "{Skill:1661011, Prop:1002}",
+       "param": {
+        "1661011": {
+         "main": 17600,
+         "growth": 800,
+         "format": "%",
+         "damage_percentage": 148400,
+         "damage_percentage_growth": 13500,
+         "stun_ratio": 17600,
+         "stun_ratio_growth": 800,
+         "sp_recovery": 57590,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 440000,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 15996,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 15997
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "빠른 지원: 임시 등장",
+     "param": [
+      {
+       "name": "피해 배율",
+       "desc": "{Skill:1661012, Prop:1001}",
+       "param": {
+        "1661012": {
+         "main": 3740,
+         "growth": 340,
+         "format": "%",
+         "damage_percentage": 3740,
+         "damage_percentage_growth": 340,
+         "stun_ratio": 2940,
+         "stun_ratio_growth": 140,
+         "sp_recovery": 9610,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 73425,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 2668,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 2669
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "그로기 배율",
+       "desc": "{Skill:1661012, Prop:1002}",
+       "param": {
+        "1661012": {
+         "main": 2940,
+         "growth": 140,
+         "format": "%",
+         "damage_percentage": 3740,
+         "damage_percentage_growth": 340,
+         "stun_ratio": 2940,
+         "stun_ratio_growth": 140,
+         "sp_recovery": 9610,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 73425,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 2668,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 2669
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "패링 지원: 메아리치는 음파",
+     "param": [
+      {
+       "name": "가벼운 패링 그로기 배율",
+       "desc": "{Skill:1661013, Prop:1002}",
+       "param": {
+        "1661013": {
+         "main": 27130,
+         "growth": 1240,
+         "format": "%",
+         "damage_percentage": 0,
+         "damage_percentage_growth": 0,
+         "stun_ratio": 27130,
+         "stun_ratio_growth": 1240,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 0,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 36664
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "강한 패링 그로기 배율",
+       "desc": "{Skill:1661014, Prop:1002}",
+       "param": {
+        "1661014": {
+         "main": 34280,
+         "growth": 1560,
+         "format": "%",
+         "damage_percentage": 0,
+         "damage_percentage_growth": 0,
+         "stun_ratio": 34280,
+         "stun_ratio_growth": 1560,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 0,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 41664
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "연속 패링 그로기 배율",
+       "desc": "{Skill:1661015, Prop:1002}",
+       "param": {
+        "1661015": {
+         "main": 16680,
+         "growth": 760,
+         "format": "%",
+         "damage_percentage": 0,
+         "damage_percentage_growth": 0,
+         "stun_ratio": 16680,
+         "stun_ratio_growth": 760,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 0,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 11664
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "지원 돌격: 반짝이는 응원",
+     "param": [
+      {
+       "name": "피해 배율",
+       "desc": "{Skill:1661016, Prop:1001}",
+       "param": {
+        "1661016": {
+         "main": 45930,
+         "growth": 4180,
+         "format": "%",
+         "damage_percentage": 45930,
+         "damage_percentage_growth": 4180,
+         "stun_ratio": 31330,
+         "stun_ratio_growth": 1430,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 1021350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 30642,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 15497
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "그로기 배율",
+       "desc": "{Skill:1661016, Prop:1002}",
+       "param": {
+        "1661016": {
+         "main": 31330,
+         "growth": 1430,
+         "format": "%",
+         "damage_percentage": 45930,
+         "damage_percentage_growth": 4180,
+         "stun_ratio": 31330,
+         "stun_ratio_growth": 1430,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 1021350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 30642,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 15497
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "반격 지원: 끝나지 않는 화음",
+     "param": [
+      {
+       "name": "피해 배율",
+       "desc": "{Skill:1661017, Prop:1001}",
+       "param": {
+        "1661017": {
+         "main": 121170,
+         "growth": 11020,
+         "format": "%",
+         "damage_percentage": 121170,
+         "damage_percentage_growth": 11020,
+         "stun_ratio": 72440,
+         "stun_ratio_growth": 3300,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2324850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 70523,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 67837
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "그로기 배율",
+       "desc": "{Skill:1661017, Prop:1002}",
+       "param": {
+        "1661017": {
+         "main": 72440,
+         "growth": 3300,
+         "format": "%",
+         "damage_percentage": 121170,
+         "damage_percentage_growth": 11020,
+         "stun_ratio": 72440,
+         "stun_ratio_growth": 3300,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2324850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 70523,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 67837
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "지원 돌격: 완벽한 박자",
+     "param": [
+      {
+       "name": "피해 배율",
+       "desc": "{Skill:1661019, Prop:1001}",
+       "param": {
+        "1661019": {
+         "main": 15900,
+         "growth": 1450,
+         "format": "%",
+         "damage_percentage": 15900,
+         "damage_percentage_growth": 1450,
+         "stun_ratio": 4170,
+         "stun_ratio_growth": 190,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 0,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 0
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "그로기 배율",
+       "desc": "{Skill:1661019, Prop:1002}",
+       "param": {
+        "1661019": {
+         "main": 4170,
+         "growth": 190,
+         "format": "%",
+         "damage_percentage": 15900,
+         "damage_percentage_growth": 1450,
+         "stun_ratio": 4170,
+         "stun_ratio_growth": 190,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 0,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 0
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100115": 2
+    },
+    "2": {
+     "10": 3000,
+     "100115": 3
+    },
+    "3": {
+     "10": 6000,
+     "100125": 2
+    },
+    "4": {
+     "10": 9000,
+     "100125": 3
+    },
+    "5": {
+     "10": 12000,
+     "100125": 4
+    },
+    "6": {
+     "10": 18000,
+     "100125": 6
+    },
+    "7": {
+     "10": 45000,
+     "100135": 5
+    },
+    "8": {
+     "10": 67500,
+     "100135": 8
+    },
+    "9": {
+     "10": 90000,
+     "100135": 10
+    },
+    "10": {
+     "10": 112500,
+     "100135": 12
+    },
+    "11": {
+     "10": 135000,
+     "100135": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  }
+ },
+ "talent": {
+  "1": {
+   "level": 1,
+   "name": "노래와 같은 삶",
+   "desc": "로빈이 <color=#FFFFFF>[등장 스킬: 별빛의 순간]</color>을 시전하면 <color=#FFFFFF>[협률의 비호]</color>를 2스택 획득하며, <color=#FFFFFF>[협률의 비호]</color>는 최대 2스택 보유할 수 있다. <Term:1000056><color=#FFFFFF>[화음 실드]</color></Term> 제공 시 <color=#FFFFFF>[협률의 비호]</color>를 보유하고 있으면 <color=#FFFFFF>[협률의 비호]</color>를 1스택 소모해 파티 내 모든 캐릭터에게 특수 <color=#FFFFFF>[화음 실드]</color>를 1개 제공한다. 특수 <color=#FFFFFF>[화음 실드]</color>는 현재 실드량을 초과하는 피해를 1회 막아주며, 이후 특수 <color=#FFFFFF>[화음 실드]</color>가 제거된다. 전장에 진입하면 <color=#FFFFFF>[협률의 비호]</color>를 2스택 획득하며, 해당 효과는 답사 모드에서 180초 동안 최대 1회 발동한다. <Term:1000053><color=#FFFFFF>[강세 박자]</color></Term>를 소모할 때마다 파티 내 모든 캐릭터가 주는 피해가 타깃의 방어력을 20% 무시한다. 지속 시간: 80초, 중복 발동 시 지속 시간이 갱신된다.",
+   "desc2": "그녀의 삶은 마치 한 곡의 은은하고 굴곡진 노래와도 같다.\n다소 우울하고 씁쓸함이 살짝 묻어나는 전주가 있고, 경쾌하고 아름다우며 생기 넘치는 주선율이 있으며, 물밑에서 소용돌이치는 의미심장한 간주도 있다. 그리고 모든 굴곡과 성찰, 잠복의 시간이 지나고 나면, 마침내 기대를 자아내는 화려한 개화의 순간을 맞이하게 될 것이다."
+  },
+  "2": {
+   "level": 2,
+   "name": "재능과 노력",
+   "desc": "로빈이 <color=#FFFFFF>[여진 공격]</color> 시전 시, 파티 내 모든 캐릭터가 주는 피해가 적의 모든 속성 피해 저항을 15% 무시한다. 지속 시간: 20초, 중복 발동 시 지속 시간이 갱신된다.",
+   "desc2": "타고난 재능은 태어날 때부터 주어진 선물이지만, 그것이 성공에 필요한 전부는 아니다. 흥미가 애정으로 승화되고, 그 애정이 책임을 수반하는 업이 되었을 때, 노력은 더 이상 선택이 아니라 반드시 거쳐야 할 길이 된다.\n체계적인 보컬 훈련, 악기 연주, 작사와 작곡, 그리고 자세와 무대 표현력 관리까지… 스킬 하나하나를 익히는 데에는 많은 시간과 정성이 필요하다. 관객이 볼 수 없는 곳에서 그녀가 묵묵히 쏟아 온 노력과 견뎌 낸 고생은 사람들의 상상을 훨씬 뛰어넘는다."
+  },
+  "3": {
+   "level": 3,
+   "name": "우리가 노래하는 이유",
+   "desc": "<color=#FFFFFF>[일반 공격]</color>, <color=#FFFFFF>[회피]</color>, <color=#FFFFFF>[지원 스킬]</color>, <color=#FFFFFF>[특수 스킬]</color>, <color=#FFFFFF>[콤보 스킬]</color>의 스킬 레벨+2",
+   "desc2": "정상을 향해 나아가는 커리어는 그동안 그녀가 쏟아온 노력에 대한 완벽한 답처럼 보였다. 하지만 곧 잠깐의 혼란이 찾아왔다. 끊임없는 고민과 성찰 끝에, 그녀는 노래에 대한 초심을 되찾았다. 자신의 진심을 노래하는 것에 그치지 않고, 노랫소리로 희망과 따스함을 전달해 더 많은 사람들의 마음을 밝히리라."
+  },
+  "4": {
+   "level": 4,
+   "name": "무대 위와 무대 뒤",
+   "desc": "로빈이 주는 피해가 10% 증가한다. <color=#FFFFFF>[특수 스킬: 조화로운 노래]</color> 시전 시, 스킬 업그레이드가 발동되지 않았다면, 에너지를 소모하지 않는 <color=#FFFFFF>[강화 특수 스킬: 음률의 공명]</color>으로 업그레이드한다. 해당 효과는 60초 동안 최대 1회 발동한다.",
+   "desc2": "시간이 흐르면서 자신의 역할에 대한 그녀의 생각도 조용히 변해 가고 있다.\n예전의 그녀는 주로 무대와 노래로 감정을 전달하며 스포트라이트 아래에서 모두의 이목을 받는 스타였다. 하지만 지금은 무대 위에서 감동을 전하는 것에 그치지 않고, 무대 뒤로 걸음을 옮겨 마음속의 열정과 책임감을 실제 행동으로 옮기기 시작했다."
+  },
+  "5": {
+   "level": 5,
+   "name": "노래가 끝나도, 우리는 제자리에",
+   "desc": "<color=#FFFFFF>[일반 공격]</color>, <color=#FFFFFF>[회피]</color>, <color=#FFFFFF>[지원 스킬]</color>, <color=#FFFFFF>[특수 스킬]</color>, <color=#FFFFFF>[콤보 스킬]</color>의 스킬 레벨+2",
+   "desc2": "노래는 언젠가 끝나기 마련이지만, 진정으로 마음을 울리는 선율은 마지막 음표가 사라진다고 해서 끝나지 않는다.\n무대에는 커튼콜이 찾아올지라도, 이야기는 여전히 계속된다. 지난날 불렀던 노래, 걸어온 길, 그리고 수많은 사람과 함께 간직한 감동은 세월 속에서도 바래지 않는 메아리로 남을 것이다."
+  },
+  "6": {
+   "level": 6,
+   "name": "하늘은 새들이 돌아갈 곳",
+   "desc": "<color=#FFFFFF>[강화 특수 스킬: 음률의 공명]</color>이 반드시 치명타를 발동한다. <color=#FFFFFF>[강화 특수 스킬: 음률의 공명]</color>의 HP 최대치를 기반으로 강공격 피해를 추가 증가시키는 효과가 기존의 200%로 증가한다. <Term:1000054><color=#FFFFFF>[수호의 아리아]</color></Term> 효과를 보유한 파티 내 모든 캐릭터가 주는 예리 피해가 15% 증가한다.",
+   "desc2": "하늘은 새들이 돌아갈 곳이지만, 그렇다고 비행이 끝나는 곳은 아니다. 그녀가 언제나 하늘을 올려다볼 용기와 먼 곳으로 떠날 자유를 간직하길. 어느 한 가지 정체성에 얽매일 필요 없이, 그저 마음속 선율을 따라 더 넓은 세계를 탐색해 나가길."
+  }
+ },
+ "passive": {
+  "level": {
+   "1661501": {
+    "level": 1,
+    "id": 1661501,
+    "name": [
+     "핵심 패시브: 폴리포닉 공명",
+     "추가 능력: 강음 공진"
+    ],
+    "desc": [
+     "로빈이 일부 스킬을 시전하면 파티 내 모든 캐릭터에게 로빈의 초기 HP 최대치를 기반으로 각기 다른 수치의 <Term:1000056><color=#FFFFFF>[화음 실드]</color></Term>를 부여한다. 지속 시간: 15초, 캐릭터가 [화음 실드]를 중복 획득하면 실드량이 누적되고 [화음 실드]의 지속 시간이 연장된다. 지속 시간은 최대 60초로 연장되며, 보유 실드량은 로빈의 초기 HP 최대치의 12%를 초과하지 않는다. 각 캐릭터가 획득하는 [화음 실드]의 실드량과 지속 시간은 독립 계산된다.\n파티 내 모든 캐릭터는 [화음 실드]를 획득할 때마다 <Term:1000055><color=#FFFFFF>[격앙된 아리아]</color></Term> 상태에 진입하며, 주는 피해가 <color=#2BAD00>10%</color> 증가한다. 지속 시간: 20초, 중복 발동 시 지속 시간이 갱신된다.\n[특수 스킬: 만물이 나와 노래하네] 시전 시 빠른 지원이 발동되며, 스킬 시전 후 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면, 로빈은 <Term:1000051><color=#FFFFFF>[무대 뒤 협주]</color></Term> 상태에 진입한다. 해당 상태일 때 로빈은 일반 교체 방식으로 직접 출전할 수 없다. 지속 시간: 80초\n[무대 뒤 협주] 상태에서 파티 내 모든 캐릭터가 <Term:1000054><color=#FFFFFF>[수호의 아리아]</color></Term> 효과를 획득하며, 파티 내 현재 조작 중인 다른 캐릭터의 공격이 적에게 명중하면 로빈이 [여진 공격]을 시전하고 <Term:1000052><color=#FFFFFF>[성채 게이지]</color></Term>를 획득한다. [성채 게이지]는 최대 160pt 보유할 수 있다.\n[성채 게이지]가 120pt 이상이면 일반 교체 기능이 해제되며, 이때 교전 상태라면 로빈은 일반 교체 방식으로 [등장 스킬: 별빛의 순간]을 시전할 수 있다. 시전 시 [성채 게이지]를 120pt 소모하고 [무대 뒤 협주] 상태가 종료된다.\n[등장 스킬: 별빛의 순간], [궁극기: 별의 협주곡], [반격 지원: 끝나지 않는 화음], [콤보 패링] 시전 시 <Term:1000053><color=#FFFFFF>[강세 박자]</color></Term>를 1pt 획득한다. [강세 박자]는 최대 1pt 보유할 수 있다.\n[무대 뒤 협주] 상태 진입 시 [강세 박자]를 보유하고 있다면, [강세 박자]를 1pt 소모하여 [수호의 아리아] 상태가 제공하는 방어력 증가 효과 및 효과 최대치를 추가로 25% 증가시킨다.\n[등장 스킬: 별빛의 순간], [궁극기: 별의 협주곡], [콤보 스킬: 강렬한 비트], [지원 돌격: 반짝이는 응원] 시전 시 빠른 지원이 발동되며, 스킬 시전 후 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면 로빈이 자동으로 전장에 남아 [특수 스킬: 만물이 나와 노래하네]를 시전한다.\n[콤보 패링]에 성공해 [지원 돌격]을 시전한 후, 로빈이 현재 조작 중인 캐릭터가 아니라면, 자동으로 [특수 스킬: 만물이 나와 노래하네]를 시전한다.\n자신 또는 출전 중인 캐릭터가 일부 적의 제어 스킬에 공격당하기 직전, <IconMap:Icon_Switch>을 짧게 탭하여 다음 캐릭터로 교체하면 로빈의 [반격 지원] 발동 우선 순위가 감소하며, 파티 내 다른 캐릭터가 <color=#FFFFFF>[반격 지원]</color>을 시전하고 적의 제어 스킬을 무력화하면 로빈은 대기 상태에서 [지원 돌격: 완벽한 박자]를 시전한다.\n파티 내 모든 캐릭터가 [파상]을 1회 발동할 때마다 로빈은 에너지 15pt를 고정 회복한다.",
+     "파티에 [단조] 혹은 [격파] 캐릭터 존재 시 발동:\n전장 진입 시 데시벨 3000pt를 획득한다. 해당 효과는 답사 모드에서 600초 동안 최대 1회 발동한다.\n파티 내 모든 [격파] 캐릭터의 공격력이 80pt 증가한다. 해당 효과는 로빈의 레벨이 오를수록 증가하며, 레벨당 12pt 증가한다. 최대 증가: 800pt"
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1661502": {
+    "level": 2,
+    "id": 1661502,
+    "name": [
+     "핵심 패시브: 폴리포닉 공명",
+     "추가 능력: 강음 공진"
+    ],
+    "desc": [
+     "로빈이 일부 스킬을 시전하면 파티 내 모든 캐릭터에게 로빈의 초기 HP 최대치를 기반으로 각기 다른 수치의 <Term:1000056><color=#FFFFFF>[화음 실드]</color></Term>를 부여한다. 지속 시간: 15초, 캐릭터가 [화음 실드]를 중복 획득하면 실드량이 누적되고 [화음 실드]의 지속 시간이 연장된다. 지속 시간은 최대 60초로 연장되며, 보유 실드량은 로빈의 초기 HP 최대치의 12%를 초과하지 않는다. 각 캐릭터가 획득하는 [화음 실드]의 실드량과 지속 시간은 독립 계산된다.\n파티 내 모든 캐릭터는 [화음 실드]를 획득할 때마다 <Term:1000055><color=#FFFFFF>[격앙된 아리아]</color></Term> 상태에 진입하며, 주는 피해가 <color=#2BAD00>11.7%</color> 증가한다. 지속 시간: 20초, 중복 발동 시 지속 시간이 갱신된다.\n[특수 스킬: 만물이 나와 노래하네] 시전 시 빠른 지원이 발동되며, 스킬 시전 후 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면, 로빈은 <Term:1000051><color=#FFFFFF>[무대 뒤 협주]</color></Term> 상태에 진입한다. 해당 상태일 때 로빈은 일반 교체 방식으로 직접 출전할 수 없다. 지속 시간: 80초\n[무대 뒤 협주] 상태에서 파티 내 모든 캐릭터가 <Term:1000054><color=#FFFFFF>[수호의 아리아]</color></Term> 효과를 획득하며, 파티 내 현재 조작 중인 다른 캐릭터의 공격이 적에게 명중하면 로빈이 [여진 공격]을 시전하고 <Term:1000052><color=#FFFFFF>[성채 게이지]</color></Term>를 획득한다. [성채 게이지]는 최대 160pt 보유할 수 있다.\n[성채 게이지]가 120pt 이상이면 일반 교체 기능이 해제되며, 이때 교전 상태라면 로빈은 일반 교체 방식으로 [등장 스킬: 별빛의 순간]을 시전할 수 있다. 시전 시 [성채 게이지]를 120pt 소모하고 [무대 뒤 협주] 상태가 종료된다.\n[등장 스킬: 별빛의 순간], [궁극기: 별의 협주곡], [반격 지원: 끝나지 않는 화음], [콤보 패링] 시전 시 <Term:1000053><color=#FFFFFF>[강세 박자]</color></Term>를 1pt 획득한다. [강세 박자]는 최대 1pt 보유할 수 있다.\n[무대 뒤 협주] 상태 진입 시 [강세 박자]를 보유하고 있다면, [강세 박자]를 1pt 소모하여 [수호의 아리아] 상태가 제공하는 방어력 증가 효과 및 효과 최대치를 추가로 25% 증가시킨다.\n[등장 스킬: 별빛의 순간], [궁극기: 별의 협주곡], [콤보 스킬: 강렬한 비트], [지원 돌격: 반짝이는 응원] 시전 시 빠른 지원이 발동되며, 스킬 시전 후 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면 로빈이 자동으로 전장에 남아 [특수 스킬: 만물이 나와 노래하네]를 시전한다.\n[콤보 패링]에 성공해 [지원 돌격]을 시전한 후, 로빈이 현재 조작 중인 캐릭터가 아니라면, 자동으로 [특수 스킬: 만물이 나와 노래하네]를 시전한다.\n자신 또는 출전 중인 캐릭터가 일부 적의 제어 스킬에 공격당하기 직전, <IconMap:Icon_Switch>을 짧게 탭하여 다음 캐릭터로 교체하면 로빈의 [반격 지원] 발동 우선 순위가 감소하며, 파티 내 다른 캐릭터가 <color=#FFFFFF>[반격 지원]</color>을 시전하고 적의 제어 스킬을 무력화하면 로빈은 대기 상태에서 [지원 돌격: 완벽한 박자]를 시전한다.\n파티 내 모든 캐릭터가 [파상]을 1회 발동할 때마다 로빈은 에너지 15pt를 고정 회복한다.",
+     "파티에 [단조] 혹은 [격파] 캐릭터 존재 시 발동:\n전장 진입 시 데시벨 3000pt를 획득한다. 해당 효과는 답사 모드에서 600초 동안 최대 1회 발동한다.\n파티 내 모든 [격파] 캐릭터의 공격력이 80pt 증가한다. 해당 효과는 로빈의 레벨이 오를수록 증가하며, 레벨당 12pt 증가한다. 최대 증가: 800pt"
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1661503": {
+    "level": 3,
+    "id": 1661503,
+    "name": [
+     "핵심 패시브: 폴리포닉 공명",
+     "추가 능력: 강음 공진"
+    ],
+    "desc": [
+     "로빈이 일부 스킬을 시전하면 파티 내 모든 캐릭터에게 로빈의 초기 HP 최대치를 기반으로 각기 다른 수치의 <Term:1000056><color=#FFFFFF>[화음 실드]</color></Term>를 부여한다. 지속 시간: 15초, 캐릭터가 [화음 실드]를 중복 획득하면 실드량이 누적되고 [화음 실드]의 지속 시간이 연장된다. 지속 시간은 최대 60초로 연장되며, 보유 실드량은 로빈의 초기 HP 최대치의 12%를 초과하지 않는다. 각 캐릭터가 획득하는 [화음 실드]의 실드량과 지속 시간은 독립 계산된다.\n파티 내 모든 캐릭터는 [화음 실드]를 획득할 때마다 <Term:1000055><color=#FFFFFF>[격앙된 아리아]</color></Term> 상태에 진입하며, 주는 피해가 <color=#2BAD00>13.3%</color> 증가한다. 지속 시간: 20초, 중복 발동 시 지속 시간이 갱신된다.\n[특수 스킬: 만물이 나와 노래하네] 시전 시 빠른 지원이 발동되며, 스킬 시전 후 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면, 로빈은 <Term:1000051><color=#FFFFFF>[무대 뒤 협주]</color></Term> 상태에 진입한다. 해당 상태일 때 로빈은 일반 교체 방식으로 직접 출전할 수 없다. 지속 시간: 80초\n[무대 뒤 협주] 상태에서 파티 내 모든 캐릭터가 <Term:1000054><color=#FFFFFF>[수호의 아리아]</color></Term> 효과를 획득하며, 파티 내 현재 조작 중인 다른 캐릭터의 공격이 적에게 명중하면 로빈이 [여진 공격]을 시전하고 <Term:1000052><color=#FFFFFF>[성채 게이지]</color></Term>를 획득한다. [성채 게이지]는 최대 160pt 보유할 수 있다.\n[성채 게이지]가 120pt 이상이면 일반 교체 기능이 해제되며, 이때 교전 상태라면 로빈은 일반 교체 방식으로 [등장 스킬: 별빛의 순간]을 시전할 수 있다. 시전 시 [성채 게이지]를 120pt 소모하고 [무대 뒤 협주] 상태가 종료된다.\n[등장 스킬: 별빛의 순간], [궁극기: 별의 협주곡], [반격 지원: 끝나지 않는 화음], [콤보 패링] 시전 시 <Term:1000053><color=#FFFFFF>[강세 박자]</color></Term>를 1pt 획득한다. [강세 박자]는 최대 1pt 보유할 수 있다.\n[무대 뒤 협주] 상태 진입 시 [강세 박자]를 보유하고 있다면, [강세 박자]를 1pt 소모하여 [수호의 아리아] 상태가 제공하는 방어력 증가 효과 및 효과 최대치를 추가로 25% 증가시킨다.\n[등장 스킬: 별빛의 순간], [궁극기: 별의 협주곡], [콤보 스킬: 강렬한 비트], [지원 돌격: 반짝이는 응원] 시전 시 빠른 지원이 발동되며, 스킬 시전 후 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면 로빈이 자동으로 전장에 남아 [특수 스킬: 만물이 나와 노래하네]를 시전한다.\n[콤보 패링]에 성공해 [지원 돌격]을 시전한 후, 로빈이 현재 조작 중인 캐릭터가 아니라면, 자동으로 [특수 스킬: 만물이 나와 노래하네]를 시전한다.\n자신 또는 출전 중인 캐릭터가 일부 적의 제어 스킬에 공격당하기 직전, <IconMap:Icon_Switch>을 짧게 탭하여 다음 캐릭터로 교체하면 로빈의 [반격 지원] 발동 우선 순위가 감소하며, 파티 내 다른 캐릭터가 <color=#FFFFFF>[반격 지원]</color>을 시전하고 적의 제어 스킬을 무력화하면 로빈은 대기 상태에서 [지원 돌격: 완벽한 박자]를 시전한다.\n파티 내 모든 캐릭터가 [파상]을 1회 발동할 때마다 로빈은 에너지 15pt를 고정 회복한다.",
+     "파티에 [단조] 혹은 [격파] 캐릭터 존재 시 발동:\n전장 진입 시 데시벨 3000pt를 획득한다. 해당 효과는 답사 모드에서 600초 동안 최대 1회 발동한다.\n파티 내 모든 [격파] 캐릭터의 공격력이 80pt 증가한다. 해당 효과는 로빈의 레벨이 오를수록 증가하며, 레벨당 12pt 증가한다. 최대 증가: 800pt"
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1661504": {
+    "level": 4,
+    "id": 1661504,
+    "name": [
+     "핵심 패시브: 폴리포닉 공명",
+     "추가 능력: 강음 공진"
+    ],
+    "desc": [
+     "로빈이 일부 스킬을 시전하면 파티 내 모든 캐릭터에게 로빈의 초기 HP 최대치를 기반으로 각기 다른 수치의 <Term:1000056><color=#FFFFFF>[화음 실드]</color></Term>를 부여한다. 지속 시간: 15초, 캐릭터가 [화음 실드]를 중복 획득하면 실드량이 누적되고 [화음 실드]의 지속 시간이 연장된다. 지속 시간은 최대 60초로 연장되며, 보유 실드량은 로빈의 초기 HP 최대치의 12%를 초과하지 않는다. 각 캐릭터가 획득하는 [화음 실드]의 실드량과 지속 시간은 독립 계산된다.\n파티 내 모든 캐릭터는 [화음 실드]를 획득할 때마다 <Term:1000055><color=#FFFFFF>[격앙된 아리아]</color></Term> 상태에 진입하며, 주는 피해가 <color=#2BAD00>15%</color> 증가한다. 지속 시간: 20초, 중복 발동 시 지속 시간이 갱신된다.\n[특수 스킬: 만물이 나와 노래하네] 시전 시 빠른 지원이 발동되며, 스킬 시전 후 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면, 로빈은 <Term:1000051><color=#FFFFFF>[무대 뒤 협주]</color></Term> 상태에 진입한다. 해당 상태일 때 로빈은 일반 교체 방식으로 직접 출전할 수 없다. 지속 시간: 80초\n[무대 뒤 협주] 상태에서 파티 내 모든 캐릭터가 <Term:1000054><color=#FFFFFF>[수호의 아리아]</color></Term> 효과를 획득하며, 파티 내 현재 조작 중인 다른 캐릭터의 공격이 적에게 명중하면 로빈이 [여진 공격]을 시전하고 <Term:1000052><color=#FFFFFF>[성채 게이지]</color></Term>를 획득한다. [성채 게이지]는 최대 160pt 보유할 수 있다.\n[성채 게이지]가 120pt 이상이면 일반 교체 기능이 해제되며, 이때 교전 상태라면 로빈은 일반 교체 방식으로 [등장 스킬: 별빛의 순간]을 시전할 수 있다. 시전 시 [성채 게이지]를 120pt 소모하고 [무대 뒤 협주] 상태가 종료된다.\n[등장 스킬: 별빛의 순간], [궁극기: 별의 협주곡], [반격 지원: 끝나지 않는 화음], [콤보 패링] 시전 시 <Term:1000053><color=#FFFFFF>[강세 박자]</color></Term>를 1pt 획득한다. [강세 박자]는 최대 1pt 보유할 수 있다.\n[무대 뒤 협주] 상태 진입 시 [강세 박자]를 보유하고 있다면, [강세 박자]를 1pt 소모하여 [수호의 아리아] 상태가 제공하는 방어력 증가 효과 및 효과 최대치를 추가로 25% 증가시킨다.\n[등장 스킬: 별빛의 순간], [궁극기: 별의 협주곡], [콤보 스킬: 강렬한 비트], [지원 돌격: 반짝이는 응원] 시전 시 빠른 지원이 발동되며, 스킬 시전 후 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면 로빈이 자동으로 전장에 남아 [특수 스킬: 만물이 나와 노래하네]를 시전한다.\n[콤보 패링]에 성공해 [지원 돌격]을 시전한 후, 로빈이 현재 조작 중인 캐릭터가 아니라면, 자동으로 [특수 스킬: 만물이 나와 노래하네]를 시전한다.\n자신 또는 출전 중인 캐릭터가 일부 적의 제어 스킬에 공격당하기 직전, <IconMap:Icon_Switch>을 짧게 탭하여 다음 캐릭터로 교체하면 로빈의 [반격 지원] 발동 우선 순위가 감소하며, 파티 내 다른 캐릭터가 <color=#FFFFFF>[반격 지원]</color>을 시전하고 적의 제어 스킬을 무력화하면 로빈은 대기 상태에서 [지원 돌격: 완벽한 박자]를 시전한다.\n파티 내 모든 캐릭터가 [파상]을 1회 발동할 때마다 로빈은 에너지 15pt를 고정 회복한다.",
+     "파티에 [단조] 혹은 [격파] 캐릭터 존재 시 발동:\n전장 진입 시 데시벨 3000pt를 획득한다. 해당 효과는 답사 모드에서 600초 동안 최대 1회 발동한다.\n파티 내 모든 [격파] 캐릭터의 공격력이 80pt 증가한다. 해당 효과는 로빈의 레벨이 오를수록 증가하며, 레벨당 12pt 증가한다. 최대 증가: 800pt"
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1661505": {
+    "level": 5,
+    "id": 1661505,
+    "name": [
+     "핵심 패시브: 폴리포닉 공명",
+     "추가 능력: 강음 공진"
+    ],
+    "desc": [
+     "로빈이 일부 스킬을 시전하면 파티 내 모든 캐릭터에게 로빈의 초기 HP 최대치를 기반으로 각기 다른 수치의 <Term:1000056><color=#FFFFFF>[화음 실드]</color></Term>를 부여한다. 지속 시간: 15초, 캐릭터가 [화음 실드]를 중복 획득하면 실드량이 누적되고 [화음 실드]의 지속 시간이 연장된다. 지속 시간은 최대 60초로 연장되며, 보유 실드량은 로빈의 초기 HP 최대치의 12%를 초과하지 않는다. 각 캐릭터가 획득하는 [화음 실드]의 실드량과 지속 시간은 독립 계산된다.\n파티 내 모든 캐릭터는 [화음 실드]를 획득할 때마다 <Term:1000055><color=#FFFFFF>[격앙된 아리아]</color></Term> 상태에 진입하며, 주는 피해가 <color=#2BAD00>16.7%</color> 증가한다. 지속 시간: 20초, 중복 발동 시 지속 시간이 갱신된다.\n[특수 스킬: 만물이 나와 노래하네] 시전 시 빠른 지원이 발동되며, 스킬 시전 후 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면, 로빈은 <Term:1000051><color=#FFFFFF>[무대 뒤 협주]</color></Term> 상태에 진입한다. 해당 상태일 때 로빈은 일반 교체 방식으로 직접 출전할 수 없다. 지속 시간: 80초\n[무대 뒤 협주] 상태에서 파티 내 모든 캐릭터가 <Term:1000054><color=#FFFFFF>[수호의 아리아]</color></Term> 효과를 획득하며, 파티 내 현재 조작 중인 다른 캐릭터의 공격이 적에게 명중하면 로빈이 [여진 공격]을 시전하고 <Term:1000052><color=#FFFFFF>[성채 게이지]</color></Term>를 획득한다. [성채 게이지]는 최대 160pt 보유할 수 있다.\n[성채 게이지]가 120pt 이상이면 일반 교체 기능이 해제되며, 이때 교전 상태라면 로빈은 일반 교체 방식으로 [등장 스킬: 별빛의 순간]을 시전할 수 있다. 시전 시 [성채 게이지]를 120pt 소모하고 [무대 뒤 협주] 상태가 종료된다.\n[등장 스킬: 별빛의 순간], [궁극기: 별의 협주곡], [반격 지원: 끝나지 않는 화음], [콤보 패링] 시전 시 <Term:1000053><color=#FFFFFF>[강세 박자]</color></Term>를 1pt 획득한다. [강세 박자]는 최대 1pt 보유할 수 있다.\n[무대 뒤 협주] 상태 진입 시 [강세 박자]를 보유하고 있다면, [강세 박자]를 1pt 소모하여 [수호의 아리아] 상태가 제공하는 방어력 증가 효과 및 효과 최대치를 추가로 25% 증가시킨다.\n[등장 스킬: 별빛의 순간], [궁극기: 별의 협주곡], [콤보 스킬: 강렬한 비트], [지원 돌격: 반짝이는 응원] 시전 시 빠른 지원이 발동되며, 스킬 시전 후 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면 로빈이 자동으로 전장에 남아 [특수 스킬: 만물이 나와 노래하네]를 시전한다.\n[콤보 패링]에 성공해 [지원 돌격]을 시전한 후, 로빈이 현재 조작 중인 캐릭터가 아니라면, 자동으로 [특수 스킬: 만물이 나와 노래하네]를 시전한다.\n자신 또는 출전 중인 캐릭터가 일부 적의 제어 스킬에 공격당하기 직전, <IconMap:Icon_Switch>을 짧게 탭하여 다음 캐릭터로 교체하면 로빈의 [반격 지원] 발동 우선 순위가 감소하며, 파티 내 다른 캐릭터가 <color=#FFFFFF>[반격 지원]</color>을 시전하고 적의 제어 스킬을 무력화하면 로빈은 대기 상태에서 [지원 돌격: 완벽한 박자]를 시전한다.\n파티 내 모든 캐릭터가 [파상]을 1회 발동할 때마다 로빈은 에너지 15pt를 고정 회복한다.",
+     "파티에 [단조] 혹은 [격파] 캐릭터 존재 시 발동:\n전장 진입 시 데시벨 3000pt를 획득한다. 해당 효과는 답사 모드에서 600초 동안 최대 1회 발동한다.\n파티 내 모든 [격파] 캐릭터의 공격력이 80pt 증가한다. 해당 효과는 로빈의 레벨이 오를수록 증가하며, 레벨당 12pt 증가한다. 최대 증가: 800pt"
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1661506": {
+    "level": 6,
+    "id": 1661506,
+    "name": [
+     "핵심 패시브: 폴리포닉 공명",
+     "추가 능력: 강음 공진"
+    ],
+    "desc": [
+     "로빈이 일부 스킬을 시전하면 파티 내 모든 캐릭터에게 로빈의 초기 HP 최대치를 기반으로 각기 다른 수치의 <Term:1000056><color=#FFFFFF>[화음 실드]</color></Term>를 부여한다. 지속 시간: 15초, 캐릭터가 [화음 실드]를 중복 획득하면 실드량이 누적되고 [화음 실드]의 지속 시간이 연장된다. 지속 시간은 최대 60초로 연장되며, 보유 실드량은 로빈의 초기 HP 최대치의 12%를 초과하지 않는다. 각 캐릭터가 획득하는 [화음 실드]의 실드량과 지속 시간은 독립 계산된다.\n파티 내 모든 캐릭터는 [화음 실드]를 획득할 때마다 <Term:1000055><color=#FFFFFF>[격앙된 아리아]</color></Term> 상태에 진입하며, 주는 피해가 <color=#2BAD00>18.3%</color> 증가한다. 지속 시간: 20초, 중복 발동 시 지속 시간이 갱신된다.\n[특수 스킬: 만물이 나와 노래하네] 시전 시 빠른 지원이 발동되며, 스킬 시전 후 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면, 로빈은 <Term:1000051><color=#FFFFFF>[무대 뒤 협주]</color></Term> 상태에 진입한다. 해당 상태일 때 로빈은 일반 교체 방식으로 직접 출전할 수 없다. 지속 시간: 80초\n[무대 뒤 협주] 상태에서 파티 내 모든 캐릭터가 <Term:1000054><color=#FFFFFF>[수호의 아리아]</color></Term> 효과를 획득하며, 파티 내 현재 조작 중인 다른 캐릭터의 공격이 적에게 명중하면 로빈이 [여진 공격]을 시전하고 <Term:1000052><color=#FFFFFF>[성채 게이지]</color></Term>를 획득한다. [성채 게이지]는 최대 160pt 보유할 수 있다.\n[성채 게이지]가 120pt 이상이면 일반 교체 기능이 해제되며, 이때 교전 상태라면 로빈은 일반 교체 방식으로 [등장 스킬: 별빛의 순간]을 시전할 수 있다. 시전 시 [성채 게이지]를 120pt 소모하고 [무대 뒤 협주] 상태가 종료된다.\n[등장 스킬: 별빛의 순간], [궁극기: 별의 협주곡], [반격 지원: 끝나지 않는 화음], [콤보 패링] 시전 시 <Term:1000053><color=#FFFFFF>[강세 박자]</color></Term>를 1pt 획득한다. [강세 박자]는 최대 1pt 보유할 수 있다.\n[무대 뒤 협주] 상태 진입 시 [강세 박자]를 보유하고 있다면, [강세 박자]를 1pt 소모하여 [수호의 아리아] 상태가 제공하는 방어력 증가 효과 및 효과 최대치를 추가로 25% 증가시킨다.\n[등장 스킬: 별빛의 순간], [궁극기: 별의 협주곡], [콤보 스킬: 강렬한 비트], [지원 돌격: 반짝이는 응원] 시전 시 빠른 지원이 발동되며, 스킬 시전 후 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면 로빈이 자동으로 전장에 남아 [특수 스킬: 만물이 나와 노래하네]를 시전한다.\n[콤보 패링]에 성공해 [지원 돌격]을 시전한 후, 로빈이 현재 조작 중인 캐릭터가 아니라면, 자동으로 [특수 스킬: 만물이 나와 노래하네]를 시전한다.\n자신 또는 출전 중인 캐릭터가 일부 적의 제어 스킬에 공격당하기 직전, <IconMap:Icon_Switch>을 짧게 탭하여 다음 캐릭터로 교체하면 로빈의 [반격 지원] 발동 우선 순위가 감소하며, 파티 내 다른 캐릭터가 <color=#FFFFFF>[반격 지원]</color>을 시전하고 적의 제어 스킬을 무력화하면 로빈은 대기 상태에서 [지원 돌격: 완벽한 박자]를 시전한다.\n파티 내 모든 캐릭터가 [파상]을 1회 발동할 때마다 로빈은 에너지 15pt를 고정 회복한다.",
+     "파티에 [단조] 혹은 [격파] 캐릭터 존재 시 발동:\n전장 진입 시 데시벨 3000pt를 획득한다. 해당 효과는 답사 모드에서 600초 동안 최대 1회 발동한다.\n파티 내 모든 [격파] 캐릭터의 공격력이 80pt 증가한다. 해당 효과는 로빈의 레벨이 오를수록 증가하며, 레벨당 12pt 증가한다. 최대 증가: 800pt"
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1661507": {
+    "level": 7,
+    "id": 1661507,
+    "name": [
+     "핵심 패시브: 폴리포닉 공명",
+     "추가 능력: 강음 공진"
+    ],
+    "desc": [
+     "로빈이 일부 스킬을 시전하면 파티 내 모든 캐릭터에게 로빈의 초기 HP 최대치를 기반으로 각기 다른 수치의 <Term:1000056><color=#FFFFFF>[화음 실드]</color></Term>를 부여한다. 지속 시간: 15초, 캐릭터가 [화음 실드]를 중복 획득하면 실드량이 누적되고 [화음 실드]의 지속 시간이 연장된다. 지속 시간은 최대 60초로 연장되며, 보유 실드량은 로빈의 초기 HP 최대치의 12%를 초과하지 않는다. 각 캐릭터가 획득하는 [화음 실드]의 실드량과 지속 시간은 독립 계산된다.\n파티 내 모든 캐릭터는 [화음 실드]를 획득할 때마다 <Term:1000055><color=#FFFFFF>[격앙된 아리아]</color></Term> 상태에 진입하며, 주는 피해가 <color=#2BAD00>20%</color> 증가한다. 지속 시간: 20초, 중복 발동 시 지속 시간이 갱신된다.\n[특수 스킬: 만물이 나와 노래하네] 시전 시 빠른 지원이 발동되며, 스킬 시전 후 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면, 로빈은 <Term:1000051><color=#FFFFFF>[무대 뒤 협주]</color></Term> 상태에 진입한다. 해당 상태일 때 로빈은 일반 교체 방식으로 직접 출전할 수 없다. 지속 시간: 80초\n[무대 뒤 협주] 상태에서 파티 내 모든 캐릭터가 <Term:1000054><color=#FFFFFF>[수호의 아리아]</color></Term> 효과를 획득하며, 파티 내 현재 조작 중인 다른 캐릭터의 공격이 적에게 명중하면 로빈이 [여진 공격]을 시전하고 <Term:1000052><color=#FFFFFF>[성채 게이지]</color></Term>를 획득한다. [성채 게이지]는 최대 160pt 보유할 수 있다.\n[성채 게이지]가 120pt 이상이면 일반 교체 기능이 해제되며, 이때 교전 상태라면 로빈은 일반 교체 방식으로 [등장 스킬: 별빛의 순간]을 시전할 수 있다. 시전 시 [성채 게이지]를 120pt 소모하고 [무대 뒤 협주] 상태가 종료된다.\n[등장 스킬: 별빛의 순간], [궁극기: 별의 협주곡], [반격 지원: 끝나지 않는 화음], [콤보 패링] 시전 시 <Term:1000053><color=#FFFFFF>[강세 박자]</color></Term>를 1pt 획득한다. [강세 박자]는 최대 1pt 보유할 수 있다.\n[무대 뒤 협주] 상태 진입 시 [강세 박자]를 보유하고 있다면, [강세 박자]를 1pt 소모하여 [수호의 아리아] 상태가 제공하는 방어력 증가 효과 및 효과 최대치를 추가로 25% 증가시킨다.\n[등장 스킬: 별빛의 순간], [궁극기: 별의 협주곡], [콤보 스킬: 강렬한 비트], [지원 돌격: 반짝이는 응원] 시전 시 빠른 지원이 발동되며, 스킬 시전 후 로빈을 현재 조작 중이 아닌 캐릭터로 교체하면 로빈이 자동으로 전장에 남아 [특수 스킬: 만물이 나와 노래하네]를 시전한다.\n[콤보 패링]에 성공해 [지원 돌격]을 시전한 후, 로빈이 현재 조작 중인 캐릭터가 아니라면, 자동으로 [특수 스킬: 만물이 나와 노래하네]를 시전한다.\n자신 또는 출전 중인 캐릭터가 일부 적의 제어 스킬에 공격당하기 직전, <IconMap:Icon_Switch>을 짧게 탭하여 다음 캐릭터로 교체하면 로빈의 [반격 지원] 발동 우선 순위가 감소하며, 파티 내 다른 캐릭터가 <color=#FFFFFF>[반격 지원]</color>을 시전하고 적의 제어 스킬을 무력화하면 로빈은 대기 상태에서 [지원 돌격: 완벽한 박자]를 시전한다.\n파티 내 모든 캐릭터가 [파상]을 1회 발동할 때마다 로빈은 에너지 15pt를 고정 회복한다.",
+     "파티에 [단조] 혹은 [격파] 캐릭터 존재 시 발동:\n전장 진입 시 데시벨 3000pt를 획득한다. 해당 효과는 답사 모드에서 600초 동안 최대 1회 발동한다.\n파티 내 모든 [격파] 캐릭터의 공격력이 80pt 증가한다. 해당 효과는 로빈의 레벨이 오를수록 증가하며, 레벨당 12pt 증가한다. 최대 증가: 800pt"
+    ],
+    "extra_property": {},
+    "potential": []
+   }
+  },
+  "materials": {
+   "1": {
+    "10": 5000
+   },
+   "2": {
+    "10": 12000,
+    "110517": 2
+   },
+   "3": {
+    "10": 28000,
+    "110517": 4
+   },
+   "4": {
+    "10": 60000,
+    "110012": 2,
+    "110517": 9
+   },
+   "5": {
+    "10": 100000,
+    "110012": 3,
+    "110517": 15
+   },
+   "6": {
+    "10": 200000,
+    "110012": 4,
+    "110517": 30
+   }
+  }
+ },
+ "skin": {
+  "3116610": {
+   "name": "로빈·협음의 깃털",
+   "desc": "새가 날 때부터 족쇄를 차고 있지 않았다면, 운명을 옭아매는 것은 대체 무엇일까…\n깊고 어두운 밤을 지나, 삶 속 슬픔을 부드럽게 닦아낸다.",
+   "obtain_desc": "",
+   "image": "IconRole1661"
+  },
+  "3116611": {
+   "name": "로빈·은하의 리듬",
+   "desc": "리듬을 느낄 때 별들이 이미 가까이 있어.\n더 높은 하늘에 닿아보자. 이젠 자유로워.",
+   "obtain_desc": "",
+   "image": "IconRole1661_01"
+  }
+ },
+ "special_element_type": {},
+ "skill_list": {
+  "1661001": {
+   "name": "일반 공격: 가벼운 연음",
+   "desc": "<IconMap:Icon_Normal>",
+   "element_type": 205,
+   "hit_type": 102,
+   "potential": []
+  },
+  "1661002": {
+   "name": "특수 스킬: 만물이 나와 노래하네",
+   "desc": "<IconMap:Icon_Special>",
+   "element_type": 205,
+   "hit_type": 102,
+   "potential": []
+  },
+  "1661003": {
+   "name": "대시 공격: 흩날리는 스텝",
+   "desc": "<IconMap:Icon_Evade> ; <IconMap:Icon_Normal>",
+   "element_type": 205,
+   "hit_type": 102,
+   "potential": []
+  },
+  "1661004": {
+   "name": "회피 반격: 반짝이는 박자",
+   "desc": "<IconMap:Icon_Evade> (극한) ; <IconMap:Icon_Normal>",
+   "element_type": 205,
+   "hit_type": 102,
+   "potential": []
+  },
+  "1661005": {
+   "name": "등장 스킬: 별빛의 순간",
+   "desc": "<IconMap:Icon_Normal> (개인 자원이 120pt 이상일 때 홀드) 혹은 <IconMap:Icon_Switch> (개인 자원이 120pt 이상일 때)",
+   "element_type": 205,
+   "hit_type": 102,
+   "potential": []
+  },
+  "1661006": {
+   "name": "콤보 스킬: 강렬한 비트",
+   "desc": "<IconMap:Icon_QTE>",
+   "element_type": 205,
+   "hit_type": 103,
+   "potential": []
+  },
+  "1661007": {
+   "name": "궁극기: 별의 협주곡",
+   "desc": "<IconMap:Icon_UltimateReady>",
+   "element_type": 205,
+   "hit_type": 102,
+   "potential": []
+  },
+  "1661008": {
+   "name": "빠른 지원: 임시 등장",
+   "desc": "<IconMap:Icon_Switch>(빠른 지원 발동 시)",
+   "element_type": 205,
+   "hit_type": 102,
+   "potential": []
+  },
+  "1661009": {
+   "name": "패링 지원: 메아리치는 음파",
+   "desc": "<IconMap:Icon_Switch>(패링 지원 발동 시)",
+   "element_type": 0,
+   "hit_type": 0,
+   "potential": []
+  },
+  "1661010": {
+   "name": "반격 지원: 끝나지 않는 화음",
+   "desc": "<IconMap:Icon_Switch>(반격 지원 발동 시)",
+   "element_type": 0,
+   "hit_type": 0,
+   "potential": []
+  },
+  "1661011": {
+   "name": "지원 돌격: 반짝이는 응원",
+   "desc": "<IconMap:Icon_Normal> (패링 지원 혹은 반격 지원 시전 후)",
+   "element_type": 205,
+   "hit_type": 102,
+   "potential": []
+  }
+ },
+ "skill_priority": [
+  {
+   "id": 1661001,
+   "avatar_id": 1661,
+   "first_priority": [
+    5,
+    1
+   ],
+   "second_priority": [
+    6,
+    3
+   ],
+   "third_priority": [
+    0,
+    2
+   ],
+   "potential_levels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "fairy_recommend": {
+  "slot4": 33700,
+  "slot2": 33100,
+  "slot_sub": 31600,
+  "part_sub_list": [
+   11102,
+   11103
+  ],
+  "alt_build": [
+   {
+    "suit_list": [
+     33700,
+     33100
+    ],
+    "part_sub_list": [
+     11102
+    ]
+   },
+   {
+    "suit_list": [],
+    "part_sub_list": [
+     11102
+    ]
+   },
+   {
+    "suit_list": [],
+    "part_sub_list": [
+     11102
+    ]
+   }
+  ],
+  "part4": {
+   "prop": 11102,
+   "name": "HP",
+   "format": "{0:0.#%}",
+   "icon": "UI/Sprite/A1DynamicLoad/IconAttribute/UnPacker/Role/IconHpMax.png"
+  },
+  "part5": {
+   "prop": 30502,
+   "name": "에너지 자동 회복",
+   "format": "{0:0.#%}",
+   "icon": "UI/Sprite/A1DynamicLoad/IconAttribute/UnPacker/Role/IconSpRecover.png"
+  },
+  "part6": {
+   "prop": 31903,
+   "name": "에테르 피해 보너스",
+   "format": "{0:0.#%}",
+   "icon": "UI/Sprite/A1DynamicLoad/IconGeneralBuff/Packer/IconDungeonBuffEther.png"
+  },
+  "part_sub": {
+   "prop": 20103,
+   "name": "치명타 확률",
+   "format": "{0:0.#%}",
+   "icon": "UI/Sprite/A1DynamicLoad/IconAttribute/UnPacker/Role/IconCrit.png"
+  }
+ },
+ "strategy": [
+  "04",
+  "<IconMap:Icon_GeneralBuff_DungeonBuffEther>에테르 속성, <IconMap:Icon_AvatarClass_Defense>오프필드 방어 서포터",
+  "<IconMap:Icon_AvatarClass_Armorer>[단조] 에이전트에게 <Term:3000040><color=#FFFFFF>[예리]</color></Term> 추가 회복",
+  "모든 파티원의 방어력을 증가시키고, 실드와 피해 증가 효과 제공"
+ ],
+ "potential": [],
+ "potential_detail": {},
+ "level": {
+  "1": {
+   "hp_max": 0,
+   "attack": 0,
+   "defence": 0,
+   "level_max": 10,
+   "level_min": 0,
+   "materials": {
+    "10": 24000,
+    "100215": 4
+   }
+  },
+  "2": {
+   "hp_max": 483,
+   "attack": 39,
+   "defence": 39,
+   "level_max": 20,
+   "level_min": 10,
+   "materials": {
+    "10": 56000,
+    "100225": 12
+   }
+  },
+  "3": {
+   "hp_max": 966,
+   "attack": 77,
+   "defence": 78,
+   "level_max": 30,
+   "level_min": 20,
+   "materials": {
+    "10": 120000,
+    "100225": 20
+   }
+  },
+  "4": {
+   "hp_max": 1449,
+   "attack": 116,
+   "defence": 117,
+   "level_max": 40,
+   "level_min": 30,
+   "materials": {
+    "10": 200000,
+    "100235": 10
+   }
+  },
+  "5": {
+   "hp_max": 1932,
+   "attack": 154,
+   "defence": 156,
+   "level_max": 50,
+   "level_min": 40,
+   "materials": {
+    "10": 400000,
+    "100235": 20
+   }
+  },
+  "6": {
+   "hp_max": 2415,
+   "attack": 193,
+   "defence": 195,
+   "level_max": 60,
+   "level_min": 50,
+   "materials": {}
+  }
+ },
+ "extra_level": {
+  "1": {
+   "max_level": 15,
+   "extra": {
+    "11102": {
+     "prop": 11102,
+     "name": "HP",
+     "format": "{0:0.#%}",
+     "value": 600
+    },
+    "12101": {
+     "prop": 12101,
+     "name": "기본 공격력",
+     "format": "{0:0.#}",
+     "value": 0
+    }
+   }
+  },
+  "2": {
+   "max_level": 25,
+   "extra": {
+    "11102": {
+     "prop": 11102,
+     "name": "HP",
+     "format": "{0:0.#%}",
+     "value": 600
+    },
+    "12101": {
+     "prop": 12101,
+     "name": "기본 공격력",
+     "format": "{0:0.#}",
+     "value": 25
+    }
+   }
+  },
+  "3": {
+   "max_level": 35,
+   "extra": {
+    "11102": {
+     "prop": 11102,
+     "name": "HP",
+     "format": "{0:0.#%}",
+     "value": 1200
+    },
+    "12101": {
+     "prop": 12101,
+     "name": "기본 공격력",
+     "format": "{0:0.#}",
+     "value": 25
+    }
+   }
+  },
+  "4": {
+   "max_level": 45,
+   "extra": {
+    "11102": {
+     "prop": 11102,
+     "name": "HP",
+     "format": "{0:0.#%}",
+     "value": 1200
+    },
+    "12101": {
+     "prop": 12101,
+     "name": "기본 공격력",
+     "format": "{0:0.#}",
+     "value": 50
+    }
+   }
+  },
+  "5": {
+   "max_level": 55,
+   "extra": {
+    "11102": {
+     "prop": 11102,
+     "name": "HP",
+     "format": "{0:0.#%}",
+     "value": 1800
+    },
+    "12101": {
+     "prop": 12101,
+     "name": "기본 공격력",
+     "format": "{0:0.#}",
+     "value": 50
+    }
+   }
+  },
+  "6": {
+   "max_level": 60,
+   "extra": {
+    "11102": {
+     "prop": 11102,
+     "name": "HP",
+     "format": "{0:0.#%}",
+     "value": 1800
+    },
+    "12101": {
+     "prop": 12101,
+     "name": "기본 공격력",
+     "format": "{0:0.#}",
+     "value": 75
+    }
+   }
+  }
+ },
+ "level_exp": [
+  50,
+  150,
+  250,
+  400,
+  600,
+  800,
+  1000,
+  1250,
+  1500,
+  1800,
+  1935,
+  2065,
+  2200,
+  2335,
+  2465,
+  2600,
+  2735,
+  2865,
+  3000,
+  4680,
+  4975,
+  5265,
+  5560,
+  5855,
+  6145,
+  6440,
+  6735,
+  7025,
+  7320,
+  10800,
+  11400,
+  12000,
+  12600,
+  13200,
+  13800,
+  14400,
+  15000,
+  15600,
+  16200,
+  17100,
+  18300,
+  19500,
+  20700,
+  21900,
+  23100,
+  24300,
+  25500,
+  26700,
+  27900,
+  34200,
+  36600,
+  39000,
+  41400,
+  43800,
+  46200,
+  48600,
+  51000,
+  53400,
+  55800,
+  0
+ ],
+ "live2_d": "UISpine_Robin"
+}

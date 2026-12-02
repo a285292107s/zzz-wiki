@@ -3,6 +3,9 @@
 Status: implemented
 Class: feature
 
+> 本记录中「hero 只平移、不缩放」一条已被[决策记录 0031](./0031-hero-framing-zoom.md)取代
+> （hero 现与其它画幅一样支持缩放）；其余内容仍然有效。
+
 ## Problem
 
 取景校准此前只有一套参数（`pos / zoom / originY`），是按 9:16 卡片调的。可这张图要出现在
@@ -80,5 +83,6 @@ Class: feature
 
 - 展示口径与核验流程：[`IMG_GUIDE.md`](../../IMG_GUIDE.md)「取景校准」。
 - 可选的第五项 `flipH`（成品左右翻转、按画幅存）：[决策记录 0016](./0016-flip-as-framing-parameter.md)。
+- hero 放开缩放、四件套进飞行目的地：[决策记录 0031](./0031-hero-framing-zoom.md)。
 - 数据形状：`src/domain/featuredPool.ts`；画幅清单：`src/utils/cameraRect.ts` 的 `FRAMING_MODES`。
 - 名录卡片仍是 9:16 母版，卡片版式本身见[决策记录 0012](./0012-agents-view-switch-on-page.md)。

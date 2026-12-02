@@ -106,7 +106,21 @@
     {
      "name": "일반 공격: 떠오르는 치맛자락·낙하",
      "desc": "<color=#FFFFFF>[떠오르는 치맛자락]</color> 상태에서 <IconMap:Icon_Normal>을 짧게 탭하여 시전:\n전방에 범위 공격으로 <color=#FE437E>에테르 피해</color>를 준다.\n스킬 시전 후 모든 <color=#FFFFFF>[비상의 깃]</color>을 소모하고, 소모한 <color=#FFFFFF>[비상의 깃]</color> 1pt당 <color=#FFFFFF>[수호의 깃]</color>을 1pt 획득한다.\n스킬을 시전하는 동안 무적 효과를 보유한다.\n<color=#FFFFFF>[떠오르는 치맛자락]</color> 상태에서 캐릭터 교체 시, 비비안은 자동으로 <color=#FFFFFF>[일반 공격: 떠오르는 치맛자락·낙하]</color>를 시전한다.\n<color=#FFFFFF>[떠오르는 치맛자락]</color> 상태에서 <IconMap:Icon_Evade>을 짧게 탭하면 <color=#FFFFFF>[떠오르는 치맛자락]</color> 상태가 종료된다.",
-     "potential": []
+     "potential": [
+      0
+     ]
+    },
+    {
+     "name": "일반 공격: 떠오르는 치맛자락·낙하",
+     "desc": "<color=#FFFFFF>[떠오르는 치맛자락]</color> 상태에서 <IconMap:Icon_Normal>을 짧게 탭하여 시전:\n전방에 범위 공격으로 <color=#FE437E>에테르 피해</color>를 준다.\n스킬 시전 후 <color=#FFFFFF>[수호의 깃]</color>이 최대치에 도달할 때까지 <color=#FFFFFF>[비상의 깃]</color>을 소모하여 <color=#FFFFFF>[수호의 깃]</color>을 보충하며, 소모한 <color=#FFFFFF>[비상의 깃]</color> 1pt당 <color=#FFFFFF>[수호의 깃]</color>을 1pt 획득한다.\n스킬을 시전하는 동안 무적 효과를 보유한다.\n<color=#FFFFFF>[떠오르는 치맛자락]</color> 상태에서 캐릭터 교체 시, 비비안은 자동으로 <color=#FFFFFF>[일반 공격: 떠오르는 치맛자락·낙하]</color>를 시전한다.\n<color=#FFFFFF>[떠오르는 치맛자락]</color> 상태에서 <IconMap:Icon_Evade>을 짧게 탭하면 <color=#FFFFFF>[떠오르는 치맛자락]</color> 상태가 종료된다.",
+     "potential": [
+      133100,
+      133101,
+      133102,
+      133103,
+      133104,
+      133105
+     ]
     },
     {
      "name": "일반 공격: 흩날리는 깃과 꽃",
@@ -752,6 +766,30 @@
      "potential": []
     },
     {
+     "name": "강화 특수 스킬: 떠오르는 치맛자락·낙하 습격",
+     "desc": "<color=#FFFFFF>[강화 특수 스킬: 제비꽃의 애도]</color> 혹은 <color=#FFFFFF>[강화 특수 스킬: 숙녀의 예법·우아한 선회]</color> 시전 후 짧은 시간 내 에너지가 충분한 상태에서 <IconMap:Icon_SpecialReady>을 짧게 탭하여 시전:\n전방에 범위 공격으로 <color=#FE437E>에테르 피해</color>를 준다.\n스킬 시전 시 <color=#FFFFFF>[비상의 깃]</color>을 1pt 회복한다.\n스킬 시전 후 <color=#FFFFFF>[수호의 깃]</color>이 최대치에 도달할 때까지 <color=#FFFFFF>[비상의 깃]</color>을 소모하여 <color=#FFFFFF>[수호의 깃]</color>을 보충하며, <color=#FFFFFF>[비상의 깃]</color>을 1pt 소모할 때마다 <color=#FFFFFF>[수호의 깃]</color>을 1pt 획득한다.\n스킬을 시전하는 동안 무적 효과를 보유한다.",
+     "potential": [
+      133100,
+      133101,
+      133102,
+      133103,
+      133104,
+      133105
+     ]
+    },
+    {
+     "name": "강화 특수 스킬: 숙녀의 예법·우아한 선회",
+     "desc": "<color=#FFFFFF>[강화 특수 스킬: 떠오르는 치맛자락·낙하 습격]</color> 시전 후 짧은 시간 내에 에너지가 충분한 상태에서 <IconMap:Icon_SpecialReady>을 짧게 탭하여 시전:\n전방으로 돌진 공격해 <color=#FE437E>에테르 피해</color>를 준다.\n스킬 시전 시 <color=#FFFFFF>[비상의 깃]</color>을 1pt 회복한다.\n스킬을 시전하는 동안 무적 효과를 보유한다.\n돌진 기간 동안 극한 회피를 발동하면, 추가로 <color=#FFFFFF>[비상의 깃]</color>을 1pt 회복한다.\n스킬 시전 후 <color=#FFFFFF>[떠오르는 치맛자락]</color> 상태에 진입한다.",
+     "potential": [
+      133100,
+      133101,
+      133102,
+      133103,
+      133104,
+      133105
+     ]
+    },
+    {
      "name": "특수 스킬: 은빛 날개의 노래",
      "param": [
       {
@@ -871,6 +909,188 @@
       }
      ],
      "potential": []
+    },
+    {
+     "name": "강화 특수 스킬: 떠오르는 치맛자락·낙하 습격",
+     "param": [
+      {
+       "name": "피해 배율",
+       "desc": "{Skill:1331021, Prop:1001}",
+       "param": {
+        "1331021": {
+         "main": 52840,
+         "growth": 4810,
+         "format": "%",
+         "damage_percentage": 52840,
+         "damage_percentage_growth": 4810,
+         "stun_ratio": 42520,
+         "stun_ratio_growth": 1940,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 1579050,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 34673,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 10500
+        }
+       },
+       "potential": [
+        133100,
+        133101,
+        133102,
+        133103,
+        133104,
+        133105
+       ]
+      },
+      {
+       "name": "그로기 배율",
+       "desc": "{Skill:1331021, Prop:1002}",
+       "param": {
+        "1331021": {
+         "main": 42520,
+         "growth": 1940,
+         "format": "%",
+         "damage_percentage": 52840,
+         "damage_percentage_growth": 4810,
+         "stun_ratio": 42520,
+         "stun_ratio_growth": 1940,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 1579050,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 34673,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 10500
+        }
+       },
+       "potential": [
+        133100,
+        133101,
+        133102,
+        133103,
+        133104,
+        133105
+       ]
+      },
+      {
+       "name": "에너지 소모",
+       "desc": "20pt",
+       "potential": [
+        133100,
+        133101,
+        133102,
+        133103,
+        133104,
+        133105
+       ]
+      }
+     ],
+     "potential": [
+      133100,
+      133101,
+      133102,
+      133103,
+      133104,
+      133105
+     ]
+    },
+    {
+     "name": "강화 특수 스킬: 숙녀의 예법·우아한 선회",
+     "param": [
+      {
+       "name": "피해 배율",
+       "desc": "{Skill:1331022, Prop:1001}",
+       "param": {
+        "1331022": {
+         "main": 22000,
+         "growth": 2000,
+         "format": "%",
+         "damage_percentage": 22000,
+         "damage_percentage_growth": 2000,
+         "stun_ratio": 0,
+         "stun_ratio_growth": 1940,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 1579050,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 34673,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 10500
+        }
+       },
+       "potential": [
+        133100,
+        133101,
+        133102,
+        133103,
+        133104,
+        133105
+       ]
+      },
+      {
+       "name": "그로기 배율",
+       "desc": "{Skill:1331022, Prop:1002}",
+       "param": {
+        "1331022": {
+         "main": 0,
+         "growth": 1940,
+         "format": "%",
+         "damage_percentage": 22000,
+         "damage_percentage_growth": 2000,
+         "stun_ratio": 0,
+         "stun_ratio_growth": 1940,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 1579050,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 34673,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 10500
+        }
+       },
+       "potential": [
+        133100,
+        133101,
+        133102,
+        133103,
+        133104,
+        133105
+       ]
+      },
+      {
+       "name": "에너지 소모",
+       "desc": "20pt",
+       "potential": [
+        133100,
+        133101,
+        133102,
+        133103,
+        133104,
+        133105
+       ]
+      }
+     ],
+     "potential": [
+      133100,
+      133101,
+      133102,
+      133103,
+      133104,
+      133105
+     ]
     }
    ],
    "material": {
@@ -1390,7 +1610,7 @@
   "4": {
    "level": 4,
    "name": "〈갈대숲의 바람〉",
-   "desc": "<color=#FFFFFF>[일반 공격: 떠오르는 치맛자락·낙하]</color> 및 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>이 명중 시 반드시 치명타를 발동하며, 비비안의 공격력이 12% 증가한다. 지속 시간: 12초, 중복 발동 시 지속 시간이 갱신된다. 전장 진입 시, 비비안이 즉시 <color=#FFFFFF>[수호의 깃]</color>을 5pt 획득한다.",
+   "desc": "<color=#FFFFFF>[일반 공격: 떠오르는 치맛자락·낙하]</color>, <color=#FFFFFF>[강화 특수 스킬: 떠오르는 치맛자락·낙하 습격]</color> 및 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>이 명중 시 반드시 치명타를 발동하며, 비비안의 공격력이 12% 증가한다. 지속 시간: 12초, 중복 발동 시 지속 시간이 갱신된다. 전장 진입 시, 비비안이 즉시 <color=#FFFFFF>[수호의 깃]</color>을 5pt 획득한다.",
    "desc2": "「제 진심을 달빛에 담아, 당신의 걸음걸음마다 고이 깔겠어요」\n당신을 쫓는 길 위에서, 그녀는 홀로 설 수 있게 되었다.\n그녀는 많은 사랑을 가진 것도 아니고, 가진 것도 많지 않다.\n하지만 그대를 위해, 오직 그대를 위해, 그녀는 어둠 속에 달빛을 내려, 갈라진 틈을 채울 것이다.\n당신은 그녀의 유일한 관용이자, 그녀의 가장 큰 용기이기에."
   },
   "5": {
@@ -1402,7 +1622,7 @@
   "6": {
    "level": 6,
    "name": "〈비비안〉",
-   "desc": "비비안이 주는 <color=#FE437E>에테르 피해</color>가 40% 증가한다. <color=#FFFFFF>[일반 공격: 숙녀의 예법·스텝]</color> 돌진 기간 동안 극한 회피 발동, <color=#FFFFFF>[강화 특수 스킬: 제비꽃의 애도]</color> 시전 시 각각 <color=#FFFFFF>[비상의 깃]</color>을 추가로 1pt 회복한다. <color=#FFFFFF>[일반 공격: 떠오르는 치맛자락·낙하]</color> 시전 시 모든 <color=#FFFFFF>[수호의 깃]</color>을 소모하고 낙하 공격의 범위가 대폭 증가하며, 명중 시 특수한 <color=#FFFFFF>[난개]</color>를 1회 발동하고 추가로 소모한 <color=#FFFFFF>[수호의 깃]</color>이 이번에 결산하는 <color=#FFFFFF>[난개]</color>의 추가 이상 피해 비율을 증가시킨다. <color=#FFFFFF>[수호의 깃]</color>은 최대 5pt 소모할 수 있으며, 피해 비율을 기존의 5배까지 증가시킨다.",
+   "desc": "비비안이 주는 <color=#FE437E>에테르 피해</color>가 40% 증가한다. <color=#FFFFFF>[일반 공격: 숙녀의 예법·스텝]</color> 혹은 <color=#FFFFFF>[강화 특수 스킬: 숙녀의 예법·우아한 선회]</color> 돌진 기간 동안 극한 회피 발동, <color=#FFFFFF>[강화 특수 스킬: 제비꽃의 애도]</color> 시전 시, 각각 <color=#FFFFFF>[비상의 깃]</color>을 추가로 1pt 회복한다. <color=#FFFFFF>[일반 공격: 떠오르는 치맛자락·낙하]</color> 혹은 <color=#FFFFFF>[강화 특수 스킬: 떠오르는 치맛자락·낙하 습격]</color> 시전 시 모든 <color=#FFFFFF>[수호의 깃]</color>을 소모하고 낙하 공격의 범위가 대폭 증가하며, 명중 시 특수한 <color=#FFFFFF>[난개]</color>를 1회 발동하고 추가로 소모한 <color=#FFFFFF>[수호의 깃]</color>이 이번에 결산하는 <color=#FFFFFF>[난개]</color>의 추가 이상 피해 비율을 증가시킨다. <color=#FFFFFF>[수호의 깃]</color>은 최대 5pt 소모할 수 있으며, 피해 비율을 기존의 5배까지 증가시킨다.",
    "desc2": "「비비안은 당신에게 바치는 서정시예요」\n「우리는 세상의 모든 시간을 가졌죠」\n「그러니, 남은 생을 당신의 주석으로 쓰는 걸 허락해 주세요」"
   }
  },
@@ -1420,7 +1640,9 @@
      "파티에 다른 <color=#FFFFFF>[이상]</color> 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:\n파티 내 다른 캐릭터가 적에게 속성 이상 효과를 부여할 시, 비비안은 <color=#FFFFFF>[수호의 깃]</color>을 1pt 소모하고, 타깃에게 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 1회 시전한다. 0.5초 동안 최대 1회 발동한다.\n파티 내 모든 캐릭터가 주는 <color=#FE437E>[침식]</color> 피해 및 <color=#FE437E>[침식]</color> 상태가 결산된 <color=#FFFFFF>[혼돈]</color> 피해가 <color=#2BAD00>12%</color> 증가한다."
     ],
     "extra_property": {},
-    "potential": []
+    "potential": [
+     0
+    ]
    },
    "1331502": {
     "level": 2,
@@ -1434,7 +1656,9 @@
      "파티에 다른 <color=#FFFFFF>[이상]</color> 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:\n파티 내 다른 캐릭터가 적에게 속성 이상 효과를 부여할 시, 비비안은 <color=#FFFFFF>[수호의 깃]</color>을 1pt 소모하고, 타깃에게 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 1회 시전한다. 0.5초 동안 최대 1회 발동한다.\n파티 내 모든 캐릭터가 주는 <color=#FE437E>[침식]</color> 피해 및 <color=#FE437E>[침식]</color> 상태가 결산된 <color=#FFFFFF>[혼돈]</color> 피해가 <color=#2BAD00>12%</color> 증가한다."
     ],
     "extra_property": {},
-    "potential": []
+    "potential": [
+     0
+    ]
    },
    "1331503": {
     "level": 3,
@@ -1448,7 +1672,9 @@
      "파티에 다른 <color=#FFFFFF>[이상]</color> 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:\n파티 내 다른 캐릭터가 적에게 속성 이상 효과를 부여할 시, 비비안은 <color=#FFFFFF>[수호의 깃]</color>을 1pt 소모하고, 타깃에게 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 1회 시전한다. 0.5초 동안 최대 1회 발동한다.\n파티 내 모든 캐릭터가 주는 <color=#FE437E>[침식]</color> 피해 및 <color=#FE437E>[침식]</color> 상태가 결산된 <color=#FFFFFF>[혼돈]</color> 피해가 <color=#2BAD00>12%</color> 증가한다."
     ],
     "extra_property": {},
-    "potential": []
+    "potential": [
+     0
+    ]
    },
    "1331504": {
     "level": 4,
@@ -1462,7 +1688,9 @@
      "파티에 다른 <color=#FFFFFF>[이상]</color> 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:\n파티 내 다른 캐릭터가 적에게 속성 이상 효과를 부여할 시, 비비안은 <color=#FFFFFF>[수호의 깃]</color>을 1pt 소모하고, 타깃에게 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 1회 시전한다. 0.5초 동안 최대 1회 발동한다.\n파티 내 모든 캐릭터가 주는 <color=#FE437E>[침식]</color> 피해 및 <color=#FE437E>[침식]</color> 상태가 결산된 <color=#FFFFFF>[혼돈]</color> 피해가 <color=#2BAD00>12%</color> 증가한다."
     ],
     "extra_property": {},
-    "potential": []
+    "potential": [
+     0
+    ]
    },
    "1331505": {
     "level": 5,
@@ -1476,7 +1704,9 @@
      "파티에 다른 <color=#FFFFFF>[이상]</color> 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:\n파티 내 다른 캐릭터가 적에게 속성 이상 효과를 부여할 시, 비비안은 <color=#FFFFFF>[수호의 깃]</color>을 1pt 소모하고, 타깃에게 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 1회 시전한다. 0.5초 동안 최대 1회 발동한다.\n파티 내 모든 캐릭터가 주는 <color=#FE437E>[침식]</color> 피해 및 <color=#FE437E>[침식]</color> 상태가 결산된 <color=#FFFFFF>[혼돈]</color> 피해가 <color=#2BAD00>12%</color> 증가한다."
     ],
     "extra_property": {},
-    "potential": []
+    "potential": [
+     0
+    ]
    },
    "1331506": {
     "level": 6,
@@ -1490,7 +1720,9 @@
      "파티에 다른 <color=#FFFFFF>[이상]</color> 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:\n파티 내 다른 캐릭터가 적에게 속성 이상 효과를 부여할 시, 비비안은 <color=#FFFFFF>[수호의 깃]</color>을 1pt 소모하고, 타깃에게 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 1회 시전한다. 0.5초 동안 최대 1회 발동한다.\n파티 내 모든 캐릭터가 주는 <color=#FE437E>[침식]</color> 피해 및 <color=#FE437E>[침식]</color> 상태가 결산된 <color=#FFFFFF>[혼돈]</color> 피해가 <color=#2BAD00>12%</color> 증가한다."
     ],
     "extra_property": {},
-    "potential": []
+    "potential": [
+     0
+    ]
    },
    "1331507": {
     "level": 7,
@@ -1504,7 +1736,156 @@
      "파티에 다른 <color=#FFFFFF>[이상]</color> 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:\n파티 내 다른 캐릭터가 적에게 속성 이상 효과를 부여할 시, 비비안은 <color=#FFFFFF>[수호의 깃]</color>을 1pt 소모하고, 타깃에게 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 1회 시전한다. 0.5초 동안 최대 1회 발동한다.\n파티 내 모든 캐릭터가 주는 <color=#FE437E>[침식]</color> 피해 및 <color=#FE437E>[침식]</color> 상태가 결산된 <color=#FFFFFF>[혼돈]</color> 피해가 <color=#2BAD00>12%</color> 증가한다."
     ],
     "extra_property": {},
-    "potential": []
+    "potential": [
+     0
+    ]
+   },
+   "1331508": {
+    "level": 1,
+    "id": 1331508,
+    "name": [
+     "핵심 패시브: 운명의 비가",
+     "추가 능력: 예언의 눈물"
+    ],
+    "desc": [
+     "<color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>이 <color=#FE437E>에테르 이상 상태</color>, <color=#2EB6FF>전기 속성 이상 상태</color>, <color=#FF5521>불 속성 이상 상태</color>, <color=#F0D12B>물리 속성 이상 상태</color>, <color=#98EFF0>얼음 속성 이상 상태</color>, <color=#A6C5FD>바람 속성 이상 상태</color>인 타깃에게 명중 시 <color=#FFFFFF>[난개]</color>를 1회 발동하여 속성 이상 피해를 추가로 1회 더 결산하며, 추가 속성 이상 피해는 이상 마스터리 10pt당 기존 속성 이상 피해의 <color=#FE437E>3.07%</color>/<color=#2EB6FF>1.6%</color>/<color=#FF5521>4%</color>/<color=#F0D12B>0.37%</color>/<color=#98EFF0>0.54%</color>/<color=#A6C5FD>0.16%</color>이다.\n<color=#FFFFFF>[일반 공격: 떠오르는 치맛자락·낙하]</color>, <color=#FFFFFF>[강화 특수 스킬: 떠오르는 치맛자락·낙하 습격]</color> 혹은 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>이 속성 이상 상태인 타깃에게 명중 시, 타깃에게 <color=#FFFFFF>[비비안의 예언]</color>을 부여하여 0.55초마다 비비안 공격력의 55%만큼 <color=#FE437E>에테르 피해</color>를 받는다. 해당 피해는 속성 이상 효과의 추가 피해를 발동할 수 있다. 타깃이 더 이상 속성 이상 상태가 아니면 <color=#FFFFFF>[비비안의 예언]</color>이 종료된다.\n전장 진입 시 비비안이 <color=#FFFFFF>[비상의 깃]</color> 2pt를 획득한다.\n임의의 방식으로 <color=#FFFFFF>[비상의 깃]</color>을 획득할 때, <color=#FFFFFF>[비상의 깃]</color>이 1pt 초과할 때마다 <color=#FFFFFF>[비상의 깃·충만]</color> 1스택을 획득하며, 최대 3스택까지 중첩된다. <color=#FFFFFF>[비상의 깃]</color>이 5pt 미만일 경우 <color=#FFFFFF>[비상의 깃·충만]</color>을 최대 3스택 소모하며, 1스택 소모할 때마다 <color=#FFFFFF>[비상의 깃]</color> 1pt를 획득한다.\n파티 내 다른 캐릭터가 <color=#FFFFFF>[강화 특수 스킬]</color> 시전 시 전장에 속성 이상 상태인 적이 존재하고, 비비안이 <color=#FFFFFF>[비상의 깃]</color>을 1pt 이상 보유하고 있으며 <color=#FFFFFF>[수호의 깃]</color>이 5pt 미만이면, <color=#FFFFFF>[비상의 깃]</color> 1pt를 소모해 <color=#FFFFFF>[수호의 깃]</color> 1pt를 획득한다. 1.5초마다 최대 1회 발동한다.\n파티 내 다른 캐릭터가 <color=#FFFFFF>[극한 지원]</color> 시전 시 <color=#FFFFFF>[비상의 깃]</color> 1pt를 획득하며, 10초마다 최대 1회 발동한다.",
+     "파티에 다른 <color=#FFFFFF>[이상]</color> 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:\n파티 내 다른 캐릭터가 적에게 속성 이상 효과를 부여할 시, 비비안은 <color=#FFFFFF>[수호의 깃]</color>을 1pt 소모하고, 타깃에게 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 1회 시전한다. 0.5초 동안 최대 1회 발동한다.\n파티 내 모든 캐릭터가 주는 <color=#FE437E>[침식]</color> 피해 및 <color=#FE437E>[침식]</color> 상태가 결산된 <color=#FFFFFF>[혼돈]</color> 피해가 <color=#2BAD00>12%</color> 증가한다."
+    ],
+    "extra_property": {},
+    "potential": [
+     133100,
+     133101,
+     133102,
+     133103,
+     133104,
+     133105
+    ]
+   },
+   "1331509": {
+    "level": 2,
+    "id": 1331509,
+    "name": [
+     "핵심 패시브: 운명의 비가",
+     "추가 능력: 예언의 눈물"
+    ],
+    "desc": [
+     "<color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>이 <color=#FE437E>에테르 이상 상태</color>, <color=#2EB6FF>전기 속성 이상 상태</color>, <color=#FF5521>불 속성 이상 상태</color>, <color=#F0D12B>물리 속성 이상 상태</color>, <color=#98EFF0>얼음 속성 이상 상태</color>, <color=#A6C5FD>바람 속성 이상 상태</color>인 타깃에게 명중 시 <color=#FFFFFF>[난개]</color>를 1회 발동하여 속성 이상 피해를 추가로 1회 더 결산하며, 추가 속성 이상 피해는 이상 마스터리 10pt당 기존 속성 이상 피해의 <color=#FE437E>3.59%</color>/<color=#2EB6FF>1.86%</color>/<color=#FF5521>4.66%</color>/<color=#F0D12B>0.44%</color>/<color=#98EFF0>0.63%</color>/<color=#A6C5FD>0.18%</color>이다.\n<color=#FFFFFF>[일반 공격: 떠오르는 치맛자락·낙하]</color>, <color=#FFFFFF>[강화 특수 스킬: 떠오르는 치맛자락·낙하 습격]</color> 혹은 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>이 속성 이상 상태인 타깃에게 명중 시, 타깃에게 <color=#FFFFFF>[비비안의 예언]</color>을 부여하여 0.55초마다 비비안 공격력의 55%만큼 <color=#FE437E>에테르 피해</color>를 받는다. 해당 피해는 속성 이상 효과의 추가 피해를 발동할 수 있다. 타깃이 더 이상 속성 이상 상태가 아니면 <color=#FFFFFF>[비비안의 예언]</color>이 종료된다.\n전장 진입 시 비비안이 <color=#FFFFFF>[비상의 깃]</color> 2pt를 획득한다.\n임의의 방식으로 <color=#FFFFFF>[비상의 깃]</color>을 획득할 때, <color=#FFFFFF>[비상의 깃]</color>이 1pt 초과할 때마다 <color=#FFFFFF>[비상의 깃·충만]</color> 1스택을 획득하며, 최대 3스택까지 중첩된다. <color=#FFFFFF>[비상의 깃]</color>이 5pt 미만일 경우 <color=#FFFFFF>[비상의 깃·충만]</color>을 최대 3스택 소모하며, 1스택 소모할 때마다 <color=#FFFFFF>[비상의 깃]</color> 1pt를 획득한다.\n파티 내 다른 캐릭터가 <color=#FFFFFF>[강화 특수 스킬]</color> 시전 시 전장에 속성 이상 상태인 적이 존재하고, 비비안이 <color=#FFFFFF>[비상의 깃]</color>을 1pt 이상 보유하고 있으며 <color=#FFFFFF>[수호의 깃]</color>이 5pt 미만이면, <color=#FFFFFF>[비상의 깃]</color> 1pt를 소모해 <color=#FFFFFF>[수호의 깃]</color> 1pt를 획득한다. 1.5초마다 최대 1회 발동한다.\n파티 내 다른 캐릭터가 <color=#FFFFFF>[극한 지원]</color> 시전 시 <color=#FFFFFF>[비상의 깃]</color> 1pt를 획득하며, 10초마다 최대 1회 발동한다.",
+     "파티에 다른 <color=#FFFFFF>[이상]</color> 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:\n파티 내 다른 캐릭터가 적에게 속성 이상 효과를 부여할 시, 비비안은 <color=#FFFFFF>[수호의 깃]</color>을 1pt 소모하고, 타깃에게 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 1회 시전한다. 0.5초 동안 최대 1회 발동한다.\n파티 내 모든 캐릭터가 주는 <color=#FE437E>[침식]</color> 피해 및 <color=#FE437E>[침식]</color> 상태가 결산된 <color=#FFFFFF>[혼돈]</color> 피해가 <color=#2BAD00>12%</color> 증가한다."
+    ],
+    "extra_property": {},
+    "potential": [
+     133100,
+     133101,
+     133102,
+     133103,
+     133104,
+     133105
+    ]
+   },
+   "1331510": {
+    "level": 3,
+    "id": 1331510,
+    "name": [
+     "핵심 패시브: 운명의 비가",
+     "추가 능력: 예언의 눈물"
+    ],
+    "desc": [
+     "<color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>이 <color=#FE437E>에테르 이상 상태</color>, <color=#2EB6FF>전기 속성 이상 상태</color>, <color=#FF5521>불 속성 이상 상태</color>, <color=#F0D12B>물리 속성 이상 상태</color>, <color=#98EFF0>얼음 속성 이상 상태</color>, <color=#A6C5FD>바람 속성 이상 상태</color>인 타깃에게 명중 시 <color=#FFFFFF>[난개]</color>를 1회 발동하여 속성 이상 피해를 추가로 1회 더 결산하며, 추가 속성 이상 피해는 이상 마스터리 10pt당 기존 속성 이상 피해의 <color=#FE437E>4.11%</color>/<color=#2EB6FF>2.12%</color>/<color=#FF5521>5.32%</color>/<color=#F0D12B>0.51%</color>/<color=#98EFF0>0.72%</color>/<color=#A6C5FD>0.21%</color>이다.\n<color=#FFFFFF>[일반 공격: 떠오르는 치맛자락·낙하]</color>, <color=#FFFFFF>[강화 특수 스킬: 떠오르는 치맛자락·낙하 습격]</color> 혹은 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>이 속성 이상 상태인 타깃에게 명중 시, 타깃에게 <color=#FFFFFF>[비비안의 예언]</color>을 부여하여 0.55초마다 비비안 공격력의 55%만큼 <color=#FE437E>에테르 피해</color>를 받는다. 해당 피해는 속성 이상 효과의 추가 피해를 발동할 수 있다. 타깃이 더 이상 속성 이상 상태가 아니면 <color=#FFFFFF>[비비안의 예언]</color>이 종료된다.\n전장 진입 시 비비안이 <color=#FFFFFF>[비상의 깃]</color> 2pt를 획득한다.\n임의의 방식으로 <color=#FFFFFF>[비상의 깃]</color>을 획득할 때, <color=#FFFFFF>[비상의 깃]</color>이 1pt 초과할 때마다 <color=#FFFFFF>[비상의 깃·충만]</color> 1스택을 획득하며, 최대 3스택까지 중첩된다. <color=#FFFFFF>[비상의 깃]</color>이 5pt 미만일 경우 <color=#FFFFFF>[비상의 깃·충만]</color>을 최대 3스택 소모하며, 1스택 소모할 때마다 <color=#FFFFFF>[비상의 깃]</color> 1pt를 획득한다.\n파티 내 다른 캐릭터가 <color=#FFFFFF>[강화 특수 스킬]</color> 시전 시 전장에 속성 이상 상태인 적이 존재하고, 비비안이 <color=#FFFFFF>[비상의 깃]</color>을 1pt 이상 보유하고 있으며 <color=#FFFFFF>[수호의 깃]</color>이 5pt 미만이면, <color=#FFFFFF>[비상의 깃]</color> 1pt를 소모해 <color=#FFFFFF>[수호의 깃]</color> 1pt를 획득한다. 1.5초마다 최대 1회 발동한다.\n파티 내 다른 캐릭터가 <color=#FFFFFF>[극한 지원]</color> 시전 시 <color=#FFFFFF>[비상의 깃]</color> 1pt를 획득하며, 10초마다 최대 1회 발동한다.",
+     "파티에 다른 <color=#FFFFFF>[이상]</color> 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:\n파티 내 다른 캐릭터가 적에게 속성 이상 효과를 부여할 시, 비비안은 <color=#FFFFFF>[수호의 깃]</color>을 1pt 소모하고, 타깃에게 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 1회 시전한다. 0.5초 동안 최대 1회 발동한다.\n파티 내 모든 캐릭터가 주는 <color=#FE437E>[침식]</color> 피해 및 <color=#FE437E>[침식]</color> 상태가 결산된 <color=#FFFFFF>[혼돈]</color> 피해가 <color=#2BAD00>12%</color> 증가한다."
+    ],
+    "extra_property": {},
+    "potential": [
+     133100,
+     133101,
+     133102,
+     133103,
+     133104,
+     133105
+    ]
+   },
+   "1331511": {
+    "level": 4,
+    "id": 1331511,
+    "name": [
+     "핵심 패시브: 운명의 비가",
+     "추가 능력: 예언의 눈물"
+    ],
+    "desc": [
+     "<color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>이 <color=#FE437E>에테르 이상 상태</color>, <color=#2EB6FF>전기 속성 이상 상태</color>, <color=#FF5521>불 속성 이상 상태</color>, <color=#F0D12B>물리 속성 이상 상태</color>, <color=#98EFF0>얼음 속성 이상 상태</color>, <color=#A6C5FD>바람 속성 이상 상태</color>인 타깃에게 명중 시 <color=#FFFFFF>[난개]</color>를 1회 발동하여 속성 이상 피해를 추가로 1회 더 결산하며, 추가 속성 이상 피해는 이상 마스터리 10pt당 기존 속성 이상 피해의 <color=#FE437E>4.63%</color>/<color=#2EB6FF>2.38%</color>/<color=#FF5521>5.98%</color>/<color=#F0D12B>0.58%</color>/<color=#98EFF0>0.81%</color>/<color=#A6C5FD>0.24%</color>이다.\n<color=#FFFFFF>[일반 공격: 떠오르는 치맛자락·낙하]</color>, <color=#FFFFFF>[강화 특수 스킬: 떠오르는 치맛자락·낙하 습격]</color> 혹은 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>이 속성 이상 상태인 타깃에게 명중 시, 타깃에게 <color=#FFFFFF>[비비안의 예언]</color>을 부여하여 0.55초마다 비비안 공격력의 55%만큼 <color=#FE437E>에테르 피해</color>를 받는다. 해당 피해는 속성 이상 효과의 추가 피해를 발동할 수 있다. 타깃이 더 이상 속성 이상 상태가 아니면 <color=#FFFFFF>[비비안의 예언]</color>이 종료된다.\n전장 진입 시 비비안이 <color=#FFFFFF>[비상의 깃]</color> 2pt를 획득한다.\n임의의 방식으로 <color=#FFFFFF>[비상의 깃]</color>을 획득할 때, <color=#FFFFFF>[비상의 깃]</color>이 1pt 초과할 때마다 <color=#FFFFFF>[비상의 깃·충만]</color> 1스택을 획득하며, 최대 3스택까지 중첩된다. <color=#FFFFFF>[비상의 깃]</color>이 5pt 미만일 경우 <color=#FFFFFF>[비상의 깃·충만]</color>을 최대 3스택 소모하며, 1스택 소모할 때마다 <color=#FFFFFF>[비상의 깃]</color> 1pt를 획득한다.\n파티 내 다른 캐릭터가 <color=#FFFFFF>[강화 특수 스킬]</color> 시전 시 전장에 속성 이상 상태인 적이 존재하고, 비비안이 <color=#FFFFFF>[비상의 깃]</color>을 1pt 이상 보유하고 있으며 <color=#FFFFFF>[수호의 깃]</color>이 5pt 미만이면, <color=#FFFFFF>[비상의 깃]</color> 1pt를 소모해 <color=#FFFFFF>[수호의 깃]</color> 1pt를 획득한다. 1.5초마다 최대 1회 발동한다.\n파티 내 다른 캐릭터가 <color=#FFFFFF>[극한 지원]</color> 시전 시 <color=#FFFFFF>[비상의 깃]</color> 1pt를 획득하며, 10초마다 최대 1회 발동한다.",
+     "파티에 다른 <color=#FFFFFF>[이상]</color> 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:\n파티 내 다른 캐릭터가 적에게 속성 이상 효과를 부여할 시, 비비안은 <color=#FFFFFF>[수호의 깃]</color>을 1pt 소모하고, 타깃에게 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 1회 시전한다. 0.5초 동안 최대 1회 발동한다.\n파티 내 모든 캐릭터가 주는 <color=#FE437E>[침식]</color> 피해 및 <color=#FE437E>[침식]</color> 상태가 결산된 <color=#FFFFFF>[혼돈]</color> 피해가 <color=#2BAD00>12%</color> 증가한다."
+    ],
+    "extra_property": {},
+    "potential": [
+     133100,
+     133101,
+     133102,
+     133103,
+     133104,
+     133105
+    ]
+   },
+   "1331512": {
+    "level": 5,
+    "id": 1331512,
+    "name": [
+     "핵심 패시브: 운명의 비가",
+     "추가 능력: 예언의 눈물"
+    ],
+    "desc": [
+     "<color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>이 <color=#FE437E>에테르 이상 상태</color>, <color=#2EB6FF>전기 속성 이상 상태</color>, <color=#FF5521>불 속성 이상 상태</color>, <color=#F0D12B>물리 속성 이상 상태</color>, <color=#98EFF0>얼음 속성 이상 상태</color>, <color=#A6C5FD>바람 속성 이상 상태</color>인 타깃에게 명중 시 <color=#FFFFFF>[난개]</color>를 1회 발동하여 속성 이상 피해를 추가로 1회 더 결산하며, 추가 속성 이상 피해는 이상 마스터리 10pt당 기존 속성 이상 피해의 <color=#FE437E>5.15%</color>/<color=#2EB6FF>2.64%</color>/<color=#FF5521>6.64%</color>/<color=#F0D12B>0.65%</color>/<color=#98EFF0>0.9%</color>/<color=#A6C5FD>0.26%</color>이다.\n<color=#FFFFFF>[일반 공격: 떠오르는 치맛자락·낙하]</color>, <color=#FFFFFF>[강화 특수 스킬: 떠오르는 치맛자락·낙하 습격]</color> 혹은 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>이 속성 이상 상태인 타깃에게 명중 시, 타깃에게 <color=#FFFFFF>[비비안의 예언]</color>을 부여하여 0.55초마다 비비안 공격력의 55%만큼 <color=#FE437E>에테르 피해</color>를 받는다. 해당 피해는 속성 이상 효과의 추가 피해를 발동할 수 있다. 타깃이 더 이상 속성 이상 상태가 아니면 <color=#FFFFFF>[비비안의 예언]</color>이 종료된다.\n전장 진입 시 비비안이 <color=#FFFFFF>[비상의 깃]</color> 2pt를 획득한다.\n임의의 방식으로 <color=#FFFFFF>[비상의 깃]</color>을 획득할 때, <color=#FFFFFF>[비상의 깃]</color>이 1pt 초과할 때마다 <color=#FFFFFF>[비상의 깃·충만]</color> 1스택을 획득하며, 최대 3스택까지 중첩된다. <color=#FFFFFF>[비상의 깃]</color>이 5pt 미만일 경우 <color=#FFFFFF>[비상의 깃·충만]</color>을 최대 3스택 소모하며, 1스택 소모할 때마다 <color=#FFFFFF>[비상의 깃]</color> 1pt를 획득한다.\n파티 내 다른 캐릭터가 <color=#FFFFFF>[강화 특수 스킬]</color> 시전 시 전장에 속성 이상 상태인 적이 존재하고, 비비안이 <color=#FFFFFF>[비상의 깃]</color>을 1pt 이상 보유하고 있으며 <color=#FFFFFF>[수호의 깃]</color>이 5pt 미만이면, <color=#FFFFFF>[비상의 깃]</color> 1pt를 소모해 <color=#FFFFFF>[수호의 깃]</color> 1pt를 획득한다. 1.5초마다 최대 1회 발동한다.\n파티 내 다른 캐릭터가 <color=#FFFFFF>[극한 지원]</color> 시전 시 <color=#FFFFFF>[비상의 깃]</color> 1pt를 획득하며, 10초마다 최대 1회 발동한다.",
+     "파티에 다른 <color=#FFFFFF>[이상]</color> 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:\n파티 내 다른 캐릭터가 적에게 속성 이상 효과를 부여할 시, 비비안은 <color=#FFFFFF>[수호의 깃]</color>을 1pt 소모하고, 타깃에게 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 1회 시전한다. 0.5초 동안 최대 1회 발동한다.\n파티 내 모든 캐릭터가 주는 <color=#FE437E>[침식]</color> 피해 및 <color=#FE437E>[침식]</color> 상태가 결산된 <color=#FFFFFF>[혼돈]</color> 피해가 <color=#2BAD00>12%</color> 증가한다."
+    ],
+    "extra_property": {},
+    "potential": [
+     133100,
+     133101,
+     133102,
+     133103,
+     133104,
+     133105
+    ]
+   },
+   "1331513": {
+    "level": 6,
+    "id": 1331513,
+    "name": [
+     "핵심 패시브: 운명의 비가",
+     "추가 능력: 예언의 눈물"
+    ],
+    "desc": [
+     "<color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>이 <color=#FE437E>에테르 이상 상태</color>, <color=#2EB6FF>전기 속성 이상 상태</color>, <color=#FF5521>불 속성 이상 상태</color>, <color=#F0D12B>물리 속성 이상 상태</color>, <color=#98EFF0>얼음 속성 이상 상태</color>, <color=#A6C5FD>바람 속성 이상 상태</color>인 타깃에게 명중 시 <color=#FFFFFF>[난개]</color>를 1회 발동하여 속성 이상 피해를 추가로 1회 더 결산하며, 추가 속성 이상 피해는 이상 마스터리 10pt당 기존 속성 이상 피해의 <color=#FE437E>5.65%</color>/<color=#2EB6FF>2.9%</color>/<color=#FF5521>7.3%</color>/<color=#F0D12B>0.7%</color>/<color=#98EFF0>0.99%</color>/<color=#A6C5FD>0.29%</color>이다.\n<color=#FFFFFF>[일반 공격: 떠오르는 치맛자락·낙하]</color>, <color=#FFFFFF>[강화 특수 스킬: 떠오르는 치맛자락·낙하 습격]</color> 혹은 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>이 속성 이상 상태인 타깃에게 명중 시, 타깃에게 <color=#FFFFFF>[비비안의 예언]</color>을 부여하여 0.55초마다 비비안 공격력의 55%만큼 <color=#FE437E>에테르 피해</color>를 받는다. 해당 피해는 속성 이상 효과의 추가 피해를 발동할 수 있다. 타깃이 더 이상 속성 이상 상태가 아니면 <color=#FFFFFF>[비비안의 예언]</color>이 종료된다.\n전장 진입 시 비비안이 <color=#FFFFFF>[비상의 깃]</color> 2pt를 획득한다.\n임의의 방식으로 <color=#FFFFFF>[비상의 깃]</color>을 획득할 때, <color=#FFFFFF>[비상의 깃]</color>이 1pt 초과할 때마다 <color=#FFFFFF>[비상의 깃·충만]</color> 1스택을 획득하며, 최대 3스택까지 중첩된다. <color=#FFFFFF>[비상의 깃]</color>이 5pt 미만일 경우 <color=#FFFFFF>[비상의 깃·충만]</color>을 최대 3스택 소모하며, 1스택 소모할 때마다 <color=#FFFFFF>[비상의 깃]</color> 1pt를 획득한다.\n파티 내 다른 캐릭터가 <color=#FFFFFF>[강화 특수 스킬]</color> 시전 시 전장에 속성 이상 상태인 적이 존재하고, 비비안이 <color=#FFFFFF>[비상의 깃]</color>을 1pt 이상 보유하고 있으며 <color=#FFFFFF>[수호의 깃]</color>이 5pt 미만이면, <color=#FFFFFF>[비상의 깃]</color> 1pt를 소모해 <color=#FFFFFF>[수호의 깃]</color> 1pt를 획득한다. 1.5초마다 최대 1회 발동한다.\n파티 내 다른 캐릭터가 <color=#FFFFFF>[극한 지원]</color> 시전 시 <color=#FFFFFF>[비상의 깃]</color> 1pt를 획득하며, 10초마다 최대 1회 발동한다.",
+     "파티에 다른 <color=#FFFFFF>[이상]</color> 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:\n파티 내 다른 캐릭터가 적에게 속성 이상 효과를 부여할 시, 비비안은 <color=#FFFFFF>[수호의 깃]</color>을 1pt 소모하고, 타깃에게 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 1회 시전한다. 0.5초 동안 최대 1회 발동한다.\n파티 내 모든 캐릭터가 주는 <color=#FE437E>[침식]</color> 피해 및 <color=#FE437E>[침식]</color> 상태가 결산된 <color=#FFFFFF>[혼돈]</color> 피해가 <color=#2BAD00>12%</color> 증가한다."
+    ],
+    "extra_property": {},
+    "potential": [
+     133100,
+     133101,
+     133102,
+     133103,
+     133104,
+     133105
+    ]
+   },
+   "1331514": {
+    "level": 7,
+    "id": 1331514,
+    "name": [
+     "핵심 패시브: 운명의 비가",
+     "추가 능력: 예언의 눈물"
+    ],
+    "desc": [
+     "<color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>이 <color=#FE437E>에테르 이상 상태</color>, <color=#2EB6FF>전기 속성 이상 상태</color>, <color=#FF5521>불 속성 이상 상태</color>, <color=#F0D12B>물리 속성 이상 상태</color>, <color=#98EFF0>얼음 속성 이상 상태</color>, <color=#A6C5FD>바람 속성 이상 상태</color>인 타깃에게 명중 시 <color=#FFFFFF>[난개]</color>를 1회 발동하여 속성 이상 피해를 추가로 1회 더 결산하며, 추가 속성 이상 피해는 이상 마스터리 10pt당 기존 속성 이상 피해의 <color=#FE437E>6.15%</color>/<color=#2EB6FF>3.2%</color>/<color=#FF5521>8%</color>/<color=#F0D12B>0.75%</color>/<color=#98EFF0>1.08%</color>/<color=#A6C5FD>0.32%</color>이다.\n<color=#FFFFFF>[일반 공격: 떠오르는 치맛자락·낙하]</color>, <color=#FFFFFF>[강화 특수 스킬: 떠오르는 치맛자락·낙하 습격]</color> 혹은 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>이 속성 이상 상태인 타깃에게 명중 시, 타깃에게 <color=#FFFFFF>[비비안의 예언]</color>을 부여하여 0.55초마다 비비안 공격력의 55%만큼 <color=#FE437E>에테르 피해</color>를 받는다. 해당 피해는 속성 이상 효과의 추가 피해를 발동할 수 있다. 타깃이 더 이상 속성 이상 상태가 아니면 <color=#FFFFFF>[비비안의 예언]</color>이 종료된다.\n전장 진입 시 비비안이 <color=#FFFFFF>[비상의 깃]</color> 2pt를 획득한다.\n임의의 방식으로 <color=#FFFFFF>[비상의 깃]</color>을 획득할 때, <color=#FFFFFF>[비상의 깃]</color>이 1pt 초과할 때마다 <color=#FFFFFF>[비상의 깃·충만]</color> 1스택을 획득하며, 최대 3스택까지 중첩된다. <color=#FFFFFF>[비상의 깃]</color>이 5pt 미만일 경우 <color=#FFFFFF>[비상의 깃·충만]</color>을 최대 3스택 소모하며, 1스택 소모할 때마다 <color=#FFFFFF>[비상의 깃]</color> 1pt를 획득한다.\n파티 내 다른 캐릭터가 <color=#FFFFFF>[강화 특수 스킬]</color> 시전 시 전장에 속성 이상 상태인 적이 존재하고, 비비안이 <color=#FFFFFF>[비상의 깃]</color>을 1pt 이상 보유하고 있으며 <color=#FFFFFF>[수호의 깃]</color>이 5pt 미만이면, <color=#FFFFFF>[비상의 깃]</color> 1pt를 소모해 <color=#FFFFFF>[수호의 깃]</color> 1pt를 획득한다. 1.5초마다 최대 1회 발동한다.\n파티 내 다른 캐릭터가 <color=#FFFFFF>[극한 지원]</color> 시전 시 <color=#FFFFFF>[비상의 깃]</color> 1pt를 획득하며, 10초마다 최대 1회 발동한다.",
+     "파티에 다른 <color=#FFFFFF>[이상]</color> 캐릭터 혹은 자신과 속성이 같은 캐릭터가 존재할 시 발동:\n파티 내 다른 캐릭터가 적에게 속성 이상 효과를 부여할 시, 비비안은 <color=#FFFFFF>[수호의 깃]</color>을 1pt 소모하고, 타깃에게 <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 1회 시전한다. 0.5초 동안 최대 1회 발동한다.\n파티 내 모든 캐릭터가 주는 <color=#FE437E>[침식]</color> 피해 및 <color=#FE437E>[침식]</color> 상태가 결산된 <color=#FFFFFF>[혼돈]</color> 피해가 <color=#2BAD00>12%</color> 증가한다."
+    ],
+    "extra_property": {},
+    "potential": [
+     133100,
+     133101,
+     133102,
+     133103,
+     133104,
+     133105
+    ]
    }
   },
   "materials": {
@@ -1642,6 +2023,34 @@
    "element_type": 205,
    "hit_type": 101,
    "potential": []
+  },
+  "1331014": {
+   "name": "강화 특수 스킬: 떠오르는 치맛자락·낙하 습격",
+   "desc": "<IconMap:Icon_SpecialReady>(강화 특수 스킬 시전 후)",
+   "element_type": 205,
+   "hit_type": 101,
+   "potential": [
+    133100,
+    133101,
+    133102,
+    133103,
+    133104,
+    133105
+   ]
+  },
+  "1331015": {
+   "name": "강화 특수 스킬: 숙녀의 예법·우아한 선회",
+   "desc": "<IconMap:Icon_SpecialReady>(강화 특수 스킬 시전 후) ; <IconMap:Icon_SpecialReady>",
+   "element_type": 205,
+   "hit_type": 101,
+   "potential": [
+    133100,
+    133101,
+    133102,
+    133103,
+    133104,
+    133105
+   ]
   }
  },
  "skill_priority": [
@@ -1733,8 +2142,123 @@
   "<Term:3000002><color=#FFFFFF>[난개]</color></Term> 발동 시 추가로 이상 피해를 줍니다",
   "후방 공격으로 빠르게 <Term:3000005><color=#FFFFFF>[이상 축적치]</color></Term>를 누적합니다"
  ],
- "potential": [],
- "potential_detail": {},
+ "potential": [
+  133100,
+  133101,
+  133102,
+  133103,
+  133104,
+  133105
+ ],
+ "potential_detail": {
+  "133100": {
+   "id": 133100,
+   "name": "",
+   "desc": "",
+   "image": "Vivian",
+   "level_show_name": "동경의 윤곽 I",
+   "level": 1,
+   "ability_list": [
+    13311401
+   ],
+   "potential_materials": [
+    {
+     "item_id": 20133,
+     "number": 1
+    }
+   ]
+  },
+  "133101": {
+   "id": 133101,
+   "name": "잠재력 각성: 별과 달의 시",
+   "desc": "<color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>으로 주는 이상 축적 효율이 <color=#2BAD00>11%</color> 증가하고, <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 시전할 때마다 모든 파티원이 주는 피해가 7% 증가하며, 비비안의 이상 장악력이 <color=#2BAD00>2</color>pt 증가한다. 최대 중첩: 3스택, 지속 시간: 30초, 중복 발동 시 지속 시간이 갱신된다.\n비비안이 주는 <color=#FFFFFF>[난개]</color> 피해 비율이 <color=#2BAD00>20%</color> 증가한다. 모든 파티원이 주는 <color=#FFFFFF>[혼돈]</color> 피해가 15% 증가한다.",
+   "image": "Vivian",
+   "level_show_name": "동경의 윤곽 Ⅱ",
+   "level": 2,
+   "ability_list": [
+    13311401,
+    13311501
+   ],
+   "potential_materials": [
+    {
+     "item_id": 20133,
+     "number": 1
+    }
+   ]
+  },
+  "133102": {
+   "id": 133102,
+   "name": "잠재력 각성: 별과 달의 시",
+   "desc": "<color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>으로 주는 이상 축적 효율이 <color=#2BAD00>17%</color> 증가하고, <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 시전할 때마다 모든 파티원이 주는 피해가 7% 증가하며, 비비안의 이상 장악력이 <color=#2BAD00>3</color>pt 증가한다. 최대 중첩: 3스택, 지속 시간: 30초, 중복 발동 시 지속 시간이 갱신된다.\n비비안이 주는 <color=#FFFFFF>[난개]</color> 피해 비율이 <color=#2BAD00>31%</color> 증가한다. 모든 파티원이 주는 <color=#FFFFFF>[혼돈]</color> 피해가 15% 증가한다.",
+   "image": "Vivian",
+   "level_show_name": "동경의 윤곽 Ⅲ",
+   "level": 3,
+   "ability_list": [
+    13311401,
+    13311502
+   ],
+   "potential_materials": [
+    {
+     "item_id": 20133,
+     "number": 1
+    }
+   ]
+  },
+  "133103": {
+   "id": 133103,
+   "name": "잠재력 각성: 별과 달의 시",
+   "desc": "<color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>으로 주는 이상 축적 효율이 <color=#2BAD00>23%</color> 증가하고, <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 시전할 때마다 모든 파티원이 주는 피해가 7% 증가하며, 비비안의 이상 장악력이 <color=#2BAD00>4</color>pt 증가한다. 최대 중첩: 3스택, 지속 시간: 30초, 중복 발동 시 지속 시간이 갱신된다.\n비비안이 주는 <color=#FFFFFF>[난개]</color> 피해 비율이 <color=#2BAD00>42%</color> 증가한다. 모든 파티원이 주는 <color=#FFFFFF>[혼돈]</color> 피해가 15% 증가한다.",
+   "image": "Vivian",
+   "level_show_name": "동경의 윤곽 Ⅳ",
+   "level": 4,
+   "ability_list": [
+    13311401,
+    13311503
+   ],
+   "potential_materials": [
+    {
+     "item_id": 20133,
+     "number": 1
+    }
+   ]
+  },
+  "133104": {
+   "id": 133104,
+   "name": "잠재력 각성: 별과 달의 시",
+   "desc": "<color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>으로 주는 이상 축적 효율이 <color=#2BAD00>29%</color> 증가하고, <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 시전할 때마다 모든 파티원이 주는 피해가 7% 증가하며, 비비안의 이상 장악력이 <color=#2BAD00>5</color>pt 증가한다. 최대 중첩: 3스택, 지속 시간: 30초, 중복 발동 시 지속 시간이 갱신된다.\n비비안이 주는 <color=#FFFFFF>[난개]</color> 피해 비율이 <color=#2BAD00>53%</color> 증가한다. 모든 파티원이 주는 <color=#FFFFFF>[혼돈]</color> 피해가 15% 증가한다.",
+   "image": "Vivian",
+   "level_show_name": "동경의 윤곽 V",
+   "level": 5,
+   "ability_list": [
+    13311401,
+    13311504
+   ],
+   "potential_materials": [
+    {
+     "item_id": 20133,
+     "number": 1
+    }
+   ]
+  },
+  "133105": {
+   "id": 133105,
+   "name": "잠재력 각성: 별과 달의 시",
+   "desc": "<color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>으로 주는 이상 축적 효율이 <color=#2BAD00>35%</color> 증가하고, <color=#FFFFFF>[일반 공격: 흩날리는 깃과 꽃]</color>을 시전할 때마다 모든 파티원이 주는 피해가 7% 증가하며, 비비안의 이상 장악력이 <color=#2BAD00>6</color>pt 증가한다. 최대 중첩: 3스택, 지속 시간: 30초, 중복 발동 시 지속 시간이 갱신된다.\n비비안이 주는 <color=#FFFFFF>[난개]</color> 피해 비율이 <color=#2BAD00>65%</color> 증가한다. 모든 파티원이 주는 <color=#FFFFFF>[혼돈]</color> 피해가 15% 증가한다.",
+   "image": "Vivian",
+   "level_show_name": "동경의 윤곽 Ⅵ",
+   "level": 6,
+   "ability_list": [
+    13311401,
+    13311505
+   ],
+   "potential_materials": [
+    {
+     "item_id": 20133,
+     "number": 1
+    }
+   ]
+  }
+ },
  "level": {
   "1": {
    "hp_max": 0,

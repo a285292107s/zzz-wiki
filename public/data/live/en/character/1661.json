@@ -1,0 +1,1964 @@
+{
+ "id": 1661,
+ "icon": "IconRole1661",
+ "name": "Robin",
+ "code_name": "Robin",
+ "rarity": 4,
+ "weapon_type": {
+  "5": "Defense"
+ },
+ "element_type": {
+  "205": "Ether"
+ },
+ "hit_type": {
+  "102": "Strike"
+ },
+ "camp": {
+  "18": "Unknown Realm"
+ },
+ "gender": 2,
+ "partner_info": {
+  "birthday": "",
+  "full_name": "Robin",
+  "gender": "",
+  "icon_path": "UI/Sprite/A1DynamicLoad/IconRoleCircle/UnPacker/IconRoleCircle1661.png",
+  "inter_knot_icon": "Assets/NapResources/UI/Sprite/A1DynamicLoad/InterKnot/UnPacker/IconInterknotAvatar/IconInterKnotRole1661.png",
+  "impression_f": "Miss Robin is seriously so easy to get along with! She doesn't act like a big-shot superstar at all.\nWhen we were on set, she helped me, a showbiz newbie, a ton!",
+  "impression_m": "If we ever really make it into Ridu's acting scene someday, I guess we have Miss Robin to thank for that...",
+  "impressions": [],
+  "profile_desc": "Robin, a renowned actress in New Eridu, best known for her role in \"Ere Prophecy Ends.\" (Unverified: No information about her can be found in any of New Eridu's publicly accessible databases.)\n\nUpon meeting her for the first time, most people might find themselves a little puzzled. Despite having no recollection of anything she's ever appeared in, they somehow have no doubt that she's a \"big star.\"\n\nYet those doubts tend to fade as they get to know her better. Whether it's the professionalism she displays on set or the warmth and composure she brings to every interaction, Robin always seems to win over everyone around her with ease. And that perfectly measured smile of hers? It's simply irresistible.\n\nPerhaps that's what star power is all about.",
+  "role_icon": "IconRole/UnPacker/IconRole1661",
+  "stature": "",
+  "unlock_condition": [
+   "Obtain Agent",
+   "Complete Main Story Season 3 Chapter 5",
+   "Complete the \"Anby's Problem\" commission"
+  ],
+  "trust_lv": {}
+ },
+ "stats": {
+  "armor": 0,
+  "armor_growth": 0,
+  "attack": 108,
+  "attack_growth": 63517,
+  "avatar_piece_id": 5661,
+  "break_stun": 90,
+  "crit": 500,
+  "crit_damage": 5000,
+  "crit_dmg_res": 0,
+  "crit_res": 0,
+  "defence": 57,
+  "defence_growth": 76993,
+  "element_abnormal_power": 96,
+  "element_mystery": 95,
+  "endurance": 0,
+  "hp_growth": 955238,
+  "hp_max": 704,
+  "pen_delta": 0,
+  "pen_rate": 0,
+  "rbl": 1,
+  "rbl_correction_factor": 10000,
+  "rbl_probability": 0,
+  "shield": 0,
+  "shield_growth": 0,
+  "sp_bar_point": 120,
+  "sp_recover": 120,
+  "stun": 0,
+  "tags": [
+   "Robin",
+   "Punch",
+   "Pierce",
+   "Ether",
+   "Female",
+   "Camp18",
+   "Size2",
+   "AidTypeParry",
+   "Robin",
+   "EtherEyesSize2"
+  ],
+  "rp_max": 0,
+  "rp_recover": 0,
+  "ep_max": 0,
+  "ep_recover": 0,
+  "sharp_critical_damage": 0
+ },
+ "skill": {
+  "basic": {
+   "description": [
+    {
+     "name": "Basic Attack: Gentle Notes",
+     "desc": "Press <IconMap:Icon_Normal> to activate:\nPerforms up to three attacks forward, dealing <color=#FE437E>Ether DMG</color>.",
+     "potential": []
+    },
+    {
+     "name": "Basic Attack: Gentle Notes",
+     "param": [
+      {
+       "name": "1st-Hit DMG Multiplier",
+       "desc": "{Skill:1661001, Prop:1001}",
+       "param": {
+        "1661001": {
+         "main": 3750,
+         "growth": 350,
+         "format": "%",
+         "damage_percentage": 3750,
+         "damage_percentage_growth": 350,
+         "stun_ratio": 2390,
+         "stun_ratio_growth": 110,
+         "sp_recovery": 10500,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 80300,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 2170,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 2915
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "2nd-Hit DMG Multiplier",
+       "desc": "{Skill:1661002, Prop:1001}",
+       "param": {
+        "1661002": {
+         "main": 4400,
+         "growth": 400,
+         "format": "%",
+         "damage_percentage": 4400,
+         "damage_percentage_growth": 400,
+         "stun_ratio": 3400,
+         "stun_ratio_growth": 160,
+         "sp_recovery": 13460,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 102850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 3084,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 3739
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "3rd-Hit DMG Multiplier",
+       "desc": "{Skill:1661003, Prop:1001}",
+       "param": {
+        "1661003": {
+         "main": 11520,
+         "growth": 1050,
+         "format": "%",
+         "damage_percentage": 11520,
+         "damage_percentage_growth": 1050,
+         "stun_ratio": 9280,
+         "stun_ratio_growth": 430,
+         "sp_recovery": 36030,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 275275,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 8429,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 10008
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "1st-Hit Daze Multiplier",
+       "desc": "{Skill:1661001, Prop:1002}",
+       "param": {
+        "1661001": {
+         "main": 2390,
+         "growth": 110,
+         "format": "%",
+         "damage_percentage": 3750,
+         "damage_percentage_growth": 350,
+         "stun_ratio": 2390,
+         "stun_ratio_growth": 110,
+         "sp_recovery": 10500,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 80300,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 2170,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 2915
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "2nd-Hit Daze Multiplier",
+       "desc": "{Skill:1661002, Prop:1002}",
+       "param": {
+        "1661002": {
+         "main": 3400,
+         "growth": 160,
+         "format": "%",
+         "damage_percentage": 4400,
+         "damage_percentage_growth": 400,
+         "stun_ratio": 3400,
+         "stun_ratio_growth": 160,
+         "sp_recovery": 13460,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 102850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 3084,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 3739
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "3rd-Hit Daze Multiplier",
+       "desc": "{Skill:1661003, Prop:1002}",
+       "param": {
+        "1661003": {
+         "main": 9280,
+         "growth": 430,
+         "format": "%",
+         "damage_percentage": 11520,
+         "damage_percentage_growth": 1050,
+         "stun_ratio": 9280,
+         "stun_ratio_growth": 430,
+         "sp_recovery": 36030,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 275275,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 8429,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 10008
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100115": 2
+    },
+    "2": {
+     "10": 3000,
+     "100115": 3
+    },
+    "3": {
+     "10": 6000,
+     "100125": 2
+    },
+    "4": {
+     "10": 9000,
+     "100125": 3
+    },
+    "5": {
+     "10": 12000,
+     "100125": 4
+    },
+    "6": {
+     "10": 18000,
+     "100125": 6
+    },
+    "7": {
+     "10": 45000,
+     "100135": 5
+    },
+    "8": {
+     "10": 67500,
+     "100135": 8
+    },
+    "9": {
+     "10": 90000,
+     "100135": 10
+    },
+    "10": {
+     "10": 112500,
+     "100135": 12
+    },
+    "11": {
+     "10": 135000,
+     "100135": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  },
+  "dodge": {
+   "description": [
+    {
+     "name": "Dodge: Sway to the Music",
+     "desc": "Press <IconMap:Icon_Evade> to activate:\nA quick dash dodge.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Dash Attack: Musical Featherstep",
+     "desc": "Press <IconMap:Icon_Normal> during a dodge to activate:\nAttacks ahead, dealing <color=#FE437E>Ether DMG</color>.",
+     "potential": []
+    },
+    {
+     "name": "Dodge Counter: Twinkling Rhythm",
+     "desc": "Press <IconMap:Icon_Normal> during a <color=#FFFFFF>Perfect Dodge</color> to activate:\nAttacks enemies ahead, dealing <color=#FE437E>Ether DMG</color>.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Dash Attack: Musical Featherstep",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1661007, Prop:1001}",
+       "param": {
+        "1661007": {
+         "main": 12610,
+         "growth": 1150,
+         "format": "%",
+         "damage_percentage": 12610,
+         "damage_percentage_growth": 1150,
+         "stun_ratio": 4960,
+         "stun_ratio_growth": 230,
+         "sp_recovery": 16210,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 124025,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 4500,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 4501
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1661007, Prop:1002}",
+       "param": {
+        "1661007": {
+         "main": 4960,
+         "growth": 230,
+         "format": "%",
+         "damage_percentage": 12610,
+         "damage_percentage_growth": 1150,
+         "stun_ratio": 4960,
+         "stun_ratio_growth": 230,
+         "sp_recovery": 16210,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 124025,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 4500,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 4501
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "Dodge Counter: Twinkling Rhythm",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1661008, Prop:1001}",
+       "param": {
+        "1661008": {
+         "main": 33120,
+         "growth": 3020,
+         "format": "%",
+         "damage_percentage": 33120,
+         "damage_percentage_growth": 3020,
+         "stun_ratio": 22560,
+         "stun_ratio_growth": 1030,
+         "sp_recovery": 37820,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 289025,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 10503,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 25504
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1661008, Prop:1002}",
+       "param": {
+        "1661008": {
+         "main": 22560,
+         "growth": 1030,
+         "format": "%",
+         "damage_percentage": 33120,
+         "damage_percentage_growth": 3020,
+         "stun_ratio": 22560,
+         "stun_ratio_growth": 1030,
+         "sp_recovery": 37820,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 289025,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 10503,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 25504
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100115": 2
+    },
+    "2": {
+     "10": 3000,
+     "100115": 3
+    },
+    "3": {
+     "10": 6000,
+     "100125": 2
+    },
+    "4": {
+     "10": 9000,
+     "100125": 3
+    },
+    "5": {
+     "10": 12000,
+     "100125": 4
+    },
+    "6": {
+     "10": 18000,
+     "100125": 6
+    },
+    "7": {
+     "10": 45000,
+     "100135": 5
+    },
+    "8": {
+     "10": 67500,
+     "100135": 8
+    },
+    "9": {
+     "10": 90000,
+     "100135": 10
+    },
+    "10": {
+     "10": 112500,
+     "100135": 12
+    },
+    "11": {
+     "10": 135000,
+     "100135": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  },
+  "special": {
+   "description": [
+    {
+     "name": "Special Attack: All Voices Sing With Me",
+     "desc": "Press <IconMap:Icon_Special> to activate, or automatically activates while remaining on the field when Robin is switched out and is no longer the active Agent after using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Chain Attack: Booming Beat, or Assist Follow-Up: Shining Aid:\nLeaps high into the air before unleashing an energy blast around herself, dealing <color=#FE437E>Ether DMG</color>.\nManually activating this skill triggers the next character's <color=#FFFFFF>Quick Assist</color>.\nIf Robin is switched out and is no longer the active Agent after using this skill, or if the skill activates automatically, Robin enters the <Term:1000051><color=#FFFFFF>Backstage Concerto</color></Term> state for 80s. Repeated triggers reset the duration. All squad members also gain <Term:1000056><color=#FFFFFF>Harmonic Shield</color></Term> equal to 2% of Robin's Max initial HP for 15s.\nWhile Robin is in the Backstage Concerto state, she can only be actively switched in through Entry Skill: Moment of Starglow, Chain Attack: Booming Beat, Counter Assist: Neverending Harmony, or a Chain Parry. She exits the Backstage Concerto state upon switching in.\nWhile Backstage Concerto is active, all squad members gain the <Term:1000054><color=#FFFFFF>Guardian Aria</color></Term> effect, increasing their DEF. When Robin's initial Max HP exceeds 16,000, every additional 1,000 HP increases DEF by <color=#2BAD00>{CAL:44+AvatarSkillLevel(1)*3,1,3}</color>, up to a maximum of <color=#2BAD00>{CAL:440+AvatarSkillLevel(1)*30,1,2}</color>. This effect persists for 15s after Robin exits the Backstage Concerto state. The DEF bonus reaches its maximum when Robin's Max initial HP reaches 26,000.\nAnti-Interrupt Level is increased, and DMG taken is reduced by 40% when this skill is activated manually.\nCharacter is invulnerable when this skill activates automatically.",
+     "potential": []
+    },
+    {
+     "name": "Special Attack: Songs in Harmony",
+     "desc": "While Robin is in the <Term:1000051><color=#FFFFFF>Backstage Concerto</color></Term> state, this skill activates when an attack from another active character in the squad hits an enemy:\nLaunches an attack forward, dealing <color=#FE437E>Ether DMG</color>.\nUpon activation, gains 20 <Term:1000052><color=#FFFFFF>Starglow</color></Term> and grants all squad members <Term:1000056><color=#FFFFFF>Harmonic Shield</color></Term> equal to 4% of Robin's Max initial HP for 15s.\nSpecial Attack: Songs in Harmony is an Aftershock and can be triggered once every 10s.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "EX Special Attack: Seismic Chorus",
+     "desc": "When using Special Attack: Songs in Harmony with at least 40 Energy, the skill is upgraded to <color=#FFFFFF>EX Special Attack: Seismic Chorus</color>:\nContinuously consumes a total of 40 Energy to unleash a powerful sound wave forward, dealing massive <color=#FE437E>Ether DMG</color>.\nRobin's heavy attack DMG is additionally increased based on <color=#2BAD00>{CAL:0.44+AvatarSkillLevel(1)*0.08,100,2}%</color> of her Max HP.\nUpon activation, gains 20 <Term:1000052><color=#FFFFFF>Starglow</color></Term> and grants all squad members <Term:1000056><color=#FFFFFF>Harmonic Shield</color></Term> equal to 8% of Robin's Max initial HP for 15s.\nEX Special Attack: Seismic Chorus is an Aftershock.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Special Attack: All Voices Sing With Me",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1661004, Prop:1001}",
+       "param": {
+        "1661004": {
+         "main": 16920,
+         "growth": 1540,
+         "format": "%",
+         "damage_percentage": 16920,
+         "damage_percentage_growth": 1540,
+         "stun_ratio": 13300,
+         "stun_ratio_growth": 610,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 332475,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 12083,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 12084
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1661004, Prop:1002}",
+       "param": {
+        "1661004": {
+         "main": 13300,
+         "growth": 610,
+         "format": "%",
+         "damage_percentage": 16920,
+         "damage_percentage_growth": 1540,
+         "stun_ratio": 13300,
+         "stun_ratio_growth": 610,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 332475,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 12083,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 12084
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Additional DEF",
+       "desc": "{CAL:44+AvatarSkillLevel(1)*3,1,3}",
+       "potential": []
+      },
+      {
+       "name": "Maximum Additional DEF",
+       "desc": "{CAL:440+AvatarSkillLevel(1)*30,1,2}",
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "Special Attack: Songs in Harmony",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1661005, Prop:1001}",
+       "param": {
+        "1661005": {
+         "main": 14000,
+         "growth": 1280,
+         "format": "%",
+         "damage_percentage": 14000,
+         "damage_percentage_growth": 1280,
+         "stun_ratio": 5500,
+         "stun_ratio_growth": 250,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5000,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 0
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1661005, Prop:1002}",
+       "param": {
+        "1661005": {
+         "main": 5500,
+         "growth": 250,
+         "format": "%",
+         "damage_percentage": 14000,
+         "damage_percentage_growth": 1280,
+         "stun_ratio": 5500,
+         "stun_ratio_growth": 250,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 5000,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 0
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "EX Special Attack: Seismic Chorus",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1661006, Prop:1001}",
+       "param": {
+        "1661006": {
+         "main": 51800,
+         "growth": 4710,
+         "format": "%",
+         "damage_percentage": 51800,
+         "damage_percentage_growth": 4710,
+         "stun_ratio": 20350,
+         "stun_ratio_growth": 930,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 18500,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 0
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1661006, Prop:1002}",
+       "param": {
+        "1661006": {
+         "main": 20350,
+         "growth": 930,
+         "format": "%",
+         "damage_percentage": 51800,
+         "damage_percentage_growth": 4710,
+         "stun_ratio": 20350,
+         "stun_ratio_growth": 930,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 18500,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 0
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Additional DMG Multiplier",
+       "desc": "{CAL:0.44+AvatarSkillLevel(1)*0.08,100,2}%",
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100115": 2
+    },
+    "2": {
+     "10": 3000,
+     "100115": 3
+    },
+    "3": {
+     "10": 6000,
+     "100125": 2
+    },
+    "4": {
+     "10": 9000,
+     "100125": 3
+    },
+    "5": {
+     "10": 12000,
+     "100125": 4
+    },
+    "6": {
+     "10": 18000,
+     "100125": 6
+    },
+    "7": {
+     "10": 45000,
+     "100135": 5
+    },
+    "8": {
+     "10": 67500,
+     "100135": 8
+    },
+    "9": {
+     "10": 90000,
+     "100135": 10
+    },
+    "10": {
+     "10": 112500,
+     "100135": 12
+    },
+    "11": {
+     "10": 135000,
+     "100135": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  },
+  "chain": {
+   "description": [
+    {
+     "name": "Chain Attack: Booming Beat",
+     "desc": "When a <color=#FFFFFF>Chain Attack</color> is triggered, select the character to activate:\nFires a powerful sound wave forward, dealing massive <color=#FE437E>Ether DMG</color>.\nAfter using this skill, the next character's <color=#FFFFFF>Quick Assist</color> is triggered.\nAfter using this skill, if Robin is switched out and is no longer the active Agent, she automatically uses <color=#FFFFFF>Special Attack: All Voices Sing With Me</color> and is invulnerable for the duration.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Ultimate: Stellar Concerto",
+     "desc": "When Decibel Rating is at <color=#FFFFFF>Maximum</color>, press <IconMap:Icon_UltimateReady> to activate:\nUnleashes a powerful energy blast, dealing massive <color=#FE437E>Ether DMG</color>.\nUpon activation, gains 1 <Term:1000053><color=#FFFFFF>Accent Beat</color></Term>, and all Armorer characters in the squad recover a fixed 20 Sharpness.\nAfter using this skill, the next character's <color=#FFFFFF>Quick Assist</color> is triggered.\nAfter using this skill, if Robin is switched out and is no longer the active Agent, she automatically uses <color=#FFFFFF>Special Attack: All Voices Sing With Me</color> and is invulnerable for the duration.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Chain Attack: Booming Beat",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1661009, Prop:1001}",
+       "param": {
+        "1661009": {
+         "main": 68930,
+         "growth": 6270,
+         "format": "%",
+         "damage_percentage": 68930,
+         "damage_percentage_growth": 6270,
+         "stun_ratio": 10270,
+         "stun_ratio_growth": 470,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2085600,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 29283,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 9334
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1661009, Prop:1002}",
+       "param": {
+        "1661009": {
+         "main": 10270,
+         "growth": 470,
+         "format": "%",
+         "damage_percentage": 68930,
+         "damage_percentage_growth": 6270,
+         "stun_ratio": 10270,
+         "stun_ratio_growth": 470,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2085600,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 29283,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 9334
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "Ultimate: Stellar Concerto",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1661010, Prop:1001}",
+       "param": {
+        "1661010": {
+         "main": 228210,
+         "growth": 20750,
+         "format": "%",
+         "damage_percentage": 228210,
+         "damage_percentage_growth": 20750,
+         "stun_ratio": 11010,
+         "stun_ratio_growth": 510,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 10003,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 60004
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1661010, Prop:1002}",
+       "param": {
+        "1661010": {
+         "main": 11010,
+         "growth": 510,
+         "format": "%",
+         "damage_percentage": 228210,
+         "damage_percentage_growth": 20750,
+         "stun_ratio": 11010,
+         "stun_ratio_growth": 510,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 10003,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 60004
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100115": 2
+    },
+    "2": {
+     "10": 3000,
+     "100115": 3
+    },
+    "3": {
+     "10": 6000,
+     "100125": 2
+    },
+    "4": {
+     "10": 9000,
+     "100125": 3
+    },
+    "5": {
+     "10": 12000,
+     "100125": 4
+    },
+    "6": {
+     "10": 18000,
+     "100125": 6
+    },
+    "7": {
+     "10": 45000,
+     "100135": 5
+    },
+    "8": {
+     "10": 67500,
+     "100135": 8
+    },
+    "9": {
+     "10": 90000,
+     "100135": 10
+    },
+    "10": {
+     "10": 112500,
+     "100135": 12
+    },
+    "11": {
+     "10": 135000,
+     "100135": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  },
+  "assist": {
+   "description": [
+    {
+     "name": "Entry Skill: Moment of Starglow",
+     "desc": "When Robin has at least 120 <Term:1000052><color=#FFFFFF>Starglow</color></Term>, hold <IconMap:Icon_Normal> or switch her onto the field during combat to consume 120 Starglow and activate:\nUnleashes a powerful energy blast against enemies ahead, dealing massive <color=#FE437E>Ether DMG</color>.\nActivating this skill counts as using a Quick Assist.\nUpon activation, Robin exits the Backstage Concerto state and grants all squad members <Term:1000056><color=#FFFFFF>Harmonic Shield</color></Term> equal to 4% of her Max initial HP for 15s.\nAfter using this skill, the next character's <color=#FFFFFF>Quick Assist</color> is triggered.\nAfter using this skill, if Robin is switched out and is no longer the active Agent, she automatically uses <color=#FFFFFF>Special Attack: All Voices Sing With Me</color>.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Quick Assist: Last-Minute Entrance",
+     "desc": "When the active character is launched, press <IconMap:Icon_Switch> to activate:\nAttack enemies in front, dealing <color=#FE437E>Ether DMG</color>.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Defensive Assist: Soundwave Reverb",
+     "desc": "When the on-field character is about to be attacked, press <IconMap:Icon_Switch> to activate:\nParries the enemy's attack, dealing massive Daze.\nThis skill excels at parrying enemy attacks and reduces the consumption of <color=#FFFFFF>Assist Points</color> when the character is under intense attacks.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Assist Follow-Up: Shining Aid",
+     "desc": "Press <IconMap:Icon_Normal> after a <color=#FFFFFF>Defensive Assist</color> to activate:\nAttacks enemies ahead, dealing <color=#FE437E>Ether DMG</color>.\nTriggers the next character's <color=#FFFFFF>Quick Assist</color> upon activation.\nAfter using this skill, if Robin is switched out and is no longer the active Agent, she automatically uses <color=#FFFFFF>Special Attack: All Voices Sing With Me</color> and is invulnerable for the duration.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Counter Assist: Neverending Harmony",
+     "desc": "When Robin or the on-field character is about to be hit by certain enemies' Control Skills, press <IconMap:Icon_Switch> to activate:\nEngages the enemy in a power struggle. Win the struggle to neutralize the enemy's Control Skill and deal <color=#FE437E>Ether DMG</color>.\nWhen pressing <IconMap:Icon_Switch> to switch to the next character, Robin has a lower priority for triggering a Counter Assist.\nGrants 1 <Term:1000053><color=#FFFFFF>Accent Beat</color></Term> upon activation.\nCharacter is invulnerable while using this skill.",
+     "potential": []
+    },
+    {
+     "name": "Assist Follow-Up: Perfect Rhythm",
+     "desc": "Activates when another squad member uses a <color=#FFFFFF>Counter Assist</color> and successfully counters an enemy's Control Skill:\nFires a powerful sound wave forward, dealing <color=#FE437E>Ether DMG</color>.\nCharacter is invulnerable while using this skill.\nAssist Follow-Up: Perfect Rhythm is an Aftershock.",
+     "potential": []
+    },
+    {
+     "name": "Entry Skill: Moment of Starglow",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1661011, Prop:1001}",
+       "param": {
+        "1661011": {
+         "main": 148400,
+         "growth": 13500,
+         "format": "%",
+         "damage_percentage": 148400,
+         "damage_percentage_growth": 13500,
+         "stun_ratio": 17600,
+         "stun_ratio_growth": 800,
+         "sp_recovery": 57590,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 440000,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 15996,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 15997
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1661011, Prop:1002}",
+       "param": {
+        "1661011": {
+         "main": 17600,
+         "growth": 800,
+         "format": "%",
+         "damage_percentage": 148400,
+         "damage_percentage_growth": 13500,
+         "stun_ratio": 17600,
+         "stun_ratio_growth": 800,
+         "sp_recovery": 57590,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 440000,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 15996,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 15997
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "Quick Assist: Last-Minute Entrance",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1661012, Prop:1001}",
+       "param": {
+        "1661012": {
+         "main": 3740,
+         "growth": 340,
+         "format": "%",
+         "damage_percentage": 3740,
+         "damage_percentage_growth": 340,
+         "stun_ratio": 2940,
+         "stun_ratio_growth": 140,
+         "sp_recovery": 9610,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 73425,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 2668,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 2669
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1661012, Prop:1002}",
+       "param": {
+        "1661012": {
+         "main": 2940,
+         "growth": 140,
+         "format": "%",
+         "damage_percentage": 3740,
+         "damage_percentage_growth": 340,
+         "stun_ratio": 2940,
+         "stun_ratio_growth": 140,
+         "sp_recovery": 9610,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 73425,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 2668,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 2669
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "Defensive Assist: Soundwave Reverb",
+     "param": [
+      {
+       "name": "Light Defensive Daze Multiplier",
+       "desc": "{Skill:1661013, Prop:1002}",
+       "param": {
+        "1661013": {
+         "main": 27130,
+         "growth": 1240,
+         "format": "%",
+         "damage_percentage": 0,
+         "damage_percentage_growth": 0,
+         "stun_ratio": 27130,
+         "stun_ratio_growth": 1240,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 0,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 36664
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Heavy Defensive Daze Multiplier",
+       "desc": "{Skill:1661014, Prop:1002}",
+       "param": {
+        "1661014": {
+         "main": 34280,
+         "growth": 1560,
+         "format": "%",
+         "damage_percentage": 0,
+         "damage_percentage_growth": 0,
+         "stun_ratio": 34280,
+         "stun_ratio_growth": 1560,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 0,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 41664
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Chain Defensive Daze Multiplier",
+       "desc": "{Skill:1661015, Prop:1002}",
+       "param": {
+        "1661015": {
+         "main": 16680,
+         "growth": 760,
+         "format": "%",
+         "damage_percentage": 0,
+         "damage_percentage_growth": 0,
+         "stun_ratio": 16680,
+         "stun_ratio_growth": 760,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 0,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 11664
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "Assist Follow-Up: Shining Aid",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1661016, Prop:1001}",
+       "param": {
+        "1661016": {
+         "main": 45930,
+         "growth": 4180,
+         "format": "%",
+         "damage_percentage": 45930,
+         "damage_percentage_growth": 4180,
+         "stun_ratio": 31330,
+         "stun_ratio_growth": 1430,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 1021350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 30642,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 15497
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1661016, Prop:1002}",
+       "param": {
+        "1661016": {
+         "main": 31330,
+         "growth": 1430,
+         "format": "%",
+         "damage_percentage": 45930,
+         "damage_percentage_growth": 4180,
+         "stun_ratio": 31330,
+         "stun_ratio_growth": 1430,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 1021350,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 30642,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 15497
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "Counter Assist: Neverending Harmony",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1661017, Prop:1001}",
+       "param": {
+        "1661017": {
+         "main": 121170,
+         "growth": 11020,
+         "format": "%",
+         "damage_percentage": 121170,
+         "damage_percentage_growth": 11020,
+         "stun_ratio": 72440,
+         "stun_ratio_growth": 3300,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2324850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 70523,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 67837
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1661017, Prop:1002}",
+       "param": {
+        "1661017": {
+         "main": 72440,
+         "growth": 3300,
+         "format": "%",
+         "damage_percentage": 121170,
+         "damage_percentage_growth": 11020,
+         "stun_ratio": 72440,
+         "stun_ratio_growth": 3300,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2324850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 70523,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 67837
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "Assist Follow-Up: Perfect Rhythm",
+     "param": [
+      {
+       "name": "DMG Multiplier",
+       "desc": "{Skill:1661019, Prop:1001}",
+       "param": {
+        "1661019": {
+         "main": 15900,
+         "growth": 1450,
+         "format": "%",
+         "damage_percentage": 15900,
+         "damage_percentage_growth": 1450,
+         "stun_ratio": 4170,
+         "stun_ratio_growth": 190,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 0,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 0
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "Daze Multiplier",
+       "desc": "{Skill:1661019, Prop:1002}",
+       "param": {
+        "1661019": {
+         "main": 4170,
+         "growth": 190,
+         "format": "%",
+         "damage_percentage": 15900,
+         "damage_percentage_growth": 1450,
+         "stun_ratio": 4170,
+         "stun_ratio_growth": 190,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 0,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 0,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 0
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    }
+   ],
+   "material": {
+    "1": {
+     "10": 2000,
+     "100115": 2
+    },
+    "2": {
+     "10": 3000,
+     "100115": 3
+    },
+    "3": {
+     "10": 6000,
+     "100125": 2
+    },
+    "4": {
+     "10": 9000,
+     "100125": 3
+    },
+    "5": {
+     "10": 12000,
+     "100125": 4
+    },
+    "6": {
+     "10": 18000,
+     "100125": 6
+    },
+    "7": {
+     "10": 45000,
+     "100135": 5
+    },
+    "8": {
+     "10": 67500,
+     "100135": 8
+    },
+    "9": {
+     "10": 90000,
+     "100135": 10
+    },
+    "10": {
+     "10": 112500,
+     "100135": 12
+    },
+    "11": {
+     "10": 135000,
+     "100135": 15,
+     "100941": 1
+    },
+    "12": {}
+   }
+  }
+ },
+ "talent": {
+  "1": {
+   "level": 1,
+   "name": "Life Is Like a Song",
+   "desc": "When Robin uses <color=#FFFFFF>Entry Skill: Moment of Starglow</color>, she gains 2 stacks of <color=#FFFFFF>Harmonic Protection</color>, stacking up to 2 times. When granting <Term:1000056><color=#FFFFFF>Harmonic Shield</color></Term>, if Robin has <color=#FFFFFF>Harmonic Protection</color>, she consumes 1 stack of <color=#FFFFFF>Harmonic Protection</color> to grant all squad members a special <color=#FFFFFF>Harmonic Shield</color>. The special <color=#FFFFFF>Harmonic Shield</color> blocks one instance of DMG exceeding the current Shield amount before being removed. Upon entering the battlefield, Robin gains 2 stacks of <color=#FFFFFF>Harmonic Protection</color>. In Investigation Zone Mode, this effect can trigger once every 180s. Whenever <Term:1000053><color=#FFFFFF>Accent Beat</color></Term> is consumed, DMG dealt by all squad members ignores 20% of the target's DEF for 80s. Repeated triggers reset the duration.",
+   "desc2": "Her life is like a beautiful ballad, filled with twists and turns.\nIt begins with a somewhat somber prelude tinged with bitterness, followed by a graceful, lively melody, and an interlude rich with hidden undercurrents and unspoken meaning. And after every rise and fall, every moment of reflection and quiet anticipation, a glorious finale awaits."
+  },
+  "2": {
+   "level": 2,
+   "name": "Talent and Dedication",
+   "desc": "When Robin uses an <color=#FFFFFF>Aftershock</color>, DMG dealt by all squad members ignores 15% of the enemy's All-Attribute DMG RES for 20s. Repeated triggers reset the duration.",
+   "desc2": "Talent is a gift we're born with, but it isn't everything we need to succeed. When an interest grows into a passion, and that passion becomes a career that carries real responsibility, dedication is no longer a choice. It's the only way forward.\nProper vocal training, learning instruments, writing lyrics and composing music, refining one's poise and stage presence... Every skill demands an immense investment of time and effort. Behind the scenes, the dedication she quietly pours into her craft and the hardships she endures far exceed anything the public could imagine."
+  },
+  "3": {
+   "level": 3,
+   "name": "Why Do We Sing?",
+   "desc": "<color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>Dodge</color>, <color=#FFFFFF>Assist</color>, <color=#FFFFFF>Special Attack</color>, and <color=#FFFFFF>Chain Attack</color> Lv. +2",
+   "desc2": "Reaching the pinnacle of her career seemed like the perfect reward for all her years of hard work. Yet with success came a brief period of uncertainty. Through continued reflection and soul-searching, she rediscovered why she had started singing in the first place: not just to express her own feelings, but to share hope and warmth through her music, touching and inspiring even more hearts."
+  },
+  "4": {
+   "level": 4,
+   "name": "Onstage and Backstage",
+   "desc": "Robin's DMG increases by 10%. When using <color=#FFFFFF>Special Attack: Songs in Harmony</color>, if the skill upgrade is not triggered, it is instead upgraded to <color=#FFFFFF>EX Special Attack: Seismic Chorus</color> at no Energy cost. This effect can trigger once every 60s.",
+   "desc2": "Over time, her understanding of her own role has quietly begun to evolve.\nIn the past, she expressed her feelings through her performances and music, becoming a dazzling star in the spotlight. But now, she's no longer content with simply touching hearts from the stage. She's begun stepping behind the scenes, turning the passion and responsibility she feels into meaningful action."
+  },
+  "5": {
+   "level": 5,
+   "name": "The Song Ends, but We Remain",
+   "desc": "<color=#FFFFFF>Basic Attack</color>, <color=#FFFFFF>Dodge</color>, <color=#FFFFFF>Assist</color>, <color=#FFFFFF>Special Attack</color>, and <color=#FFFFFF>Chain Attack</color> Lv. +2",
+   "desc2": "Every song must eventually come to an end, but a truly moving melody never fades with its final note.\nThe curtain may fall on the stage, but the story goes on. The songs once sung, the paths once traveled, and the cherished memories shared with countless others will all become echoes that never fade with time."
+  },
+  "6": {
+   "level": 6,
+   "name": "The Sky Is Where Birds Belong",
+   "desc": "<color=#FFFFFF>EX Special Attack: Seismic Chorus</color> is guaranteed to CRIT. The additional heavy attack DMG bonus based on Max HP for <color=#FFFFFF>EX Special Attack: Seismic Chorus</color> increases to 200% of its original value. Sharp DMG dealt by all squad members with <Term:1000054><color=#FFFFFF>Guardian Aria</color></Term> increases by 15%.",
+   "desc2": "The sky is where birds belong, but that doesn't mean their journey ends there. May she always have the courage to look up at the sky and the freedom to soar toward distant horizons. She needn't confine herself to any single identity. All she has to do is follow the melody in her heart and explore the wider world."
+  }
+ },
+ "passive": {
+  "level": {
+   "1661501": {
+    "level": 1,
+    "id": 1661501,
+    "name": [
+     "Core Passive: Polyphonic Resonance",
+     "Additional Ability: Rhythmic Resonance"
+    ],
+    "desc": [
+     "When Robin uses certain skills, she grants all squad members varying amounts of <Term:1000056><color=#FFFFFF>Harmonic Shield</color></Term> based on her Max initial HP, lasting 15s. Repeatedly gaining Harmonic Shield allows characters to stack Shield and extend the duration of Harmonic Shield, up to a maximum of 60s. The total Shield cannot exceed 12% of Robin's Max initial HP. Each character's Harmonic Shield amount and duration are calculated independently.\nWhenever a squad member gains Harmonic Shield, they enter the <Term:1000055><color=#FFFFFF>Rousing Aria</color></Term> state, increasing their DMG by <color=#2BAD00>10%</color> for 20s. Repeated triggers reset the duration.\nUsing Special Attack: All Voices Sing With Me triggers a Quick Assist. If Robin is subsequently switched out and is no longer the active Agent, Robin enters the <Term:1000051><color=#FFFFFF>Backstage Concerto</color></Term> state for 80s, during which she cannot be actively switched in through normal character switching.\nWhile in Backstage Concerto, all squad members gain the <Term:1000054><color=#FFFFFF>Guardian Aria</color></Term> effect, and when another active character in the squad hits an enemy with an attack, Robin performs an Aftershock and gains <Term:1000052><color=#FFFFFF>Starglow</color></Term>. Up to 160 points of Starglow can be held.\nWhen Starglow reaches at least 120, normal character switching is unlocked. If Robin is in combat, she can then use Entry Skill: Moment of Starglow by switching her in normally, consuming 120 of Starglow and exiting the Backstage Concerto state.\nUsing Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants 1 <Term:1000053><color=#FFFFFF>Accent Beat</color></Term>. A maximum of 1 Accent Beat can be held.\nWhen entering the Backstage Concerto state, if Robin has Accent Beat, she consumes 1 Accent Beat, increasing both the DEF bonus provided by Guardian Aria and its maximum increase by an additional 25%.\nAfter using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Chain Attack: Booming Beat, or Assist Follow-Up: Shining Aid, a Quick Assist is triggered. If Robin is subsequently switched out and is no longer the active Agent, she automatically remains on the field and uses Special Attack: All Voices Sing With Me.\nAfter using an Assist Follow-Up following a successful Chain Parry, Robin automatically uses Special Attack: All Voices Sing With Me if she is not the currently active character.\nWhen this character or the on-field character is about to be hit by certain enemies' Control Skills, pressing <IconMap:Icon_Switch> to switch to the next character gives Robin lower priority for triggering a Counter Assist. When another squad member uses a <color=#FFFFFF>Counter Assist</color> and successfully counters an enemy's Control Skill, Robin performs Assist Follow-Up: Perfect Rhythm from off-field.\nEach time any squad member triggers Maim, Robin restores a fixed 15 Energy.",
+     "When another character in your squad is an Armorer or Stun character:\nUpon entering the battlefield, gain 3,000 Decibels. In Investigation Zone Mode, this effect can trigger once every 600s.\nAll Stun characters in the squad gain 80 ATK. This bonus increases by 12 for each of Robin's levels, up to a maximum increase of 800 ATK."
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1661502": {
+    "level": 2,
+    "id": 1661502,
+    "name": [
+     "Core Passive: Polyphonic Resonance",
+     "Additional Ability: Rhythmic Resonance"
+    ],
+    "desc": [
+     "When Robin uses certain skills, she grants all squad members varying amounts of <Term:1000056><color=#FFFFFF>Harmonic Shield</color></Term> based on her Max initial HP, lasting 15s. Repeatedly gaining Harmonic Shield allows characters to stack Shield and extend the duration of Harmonic Shield, up to a maximum of 60s. The total Shield cannot exceed 12% of Robin's Max initial HP. Each character's Harmonic Shield amount and duration are calculated independently.\nWhenever a squad member gains Harmonic Shield, they enter the <Term:1000055><color=#FFFFFF>Rousing Aria</color></Term> state, increasing their DMG by <color=#2BAD00>11.7%</color> for 20s. Repeated triggers reset the duration.\nUsing Special Attack: All Voices Sing With Me triggers a Quick Assist. If Robin is subsequently switched out and is no longer the active Agent, Robin enters the <Term:1000051><color=#FFFFFF>Backstage Concerto</color></Term> state for 80s, during which she cannot be actively switched in through normal character switching.\nWhile in Backstage Concerto, all squad members gain the <Term:1000054><color=#FFFFFF>Guardian Aria</color></Term> effect, and when another active character in the squad hits an enemy with an attack, Robin performs an Aftershock and gains <Term:1000052><color=#FFFFFF>Starglow</color></Term>. Up to 160 points of Starglow can be held.\nWhen Starglow reaches at least 120, normal character switching is unlocked. If Robin is in combat, she can then use Entry Skill: Moment of Starglow by switching her in normally, consuming 120 of Starglow and exiting the Backstage Concerto state.\nUsing Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants 1 <Term:1000053><color=#FFFFFF>Accent Beat</color></Term>. A maximum of 1 Accent Beat can be held.\nWhen entering the Backstage Concerto state, if Robin has Accent Beat, she consumes 1 Accent Beat, increasing both the DEF bonus provided by Guardian Aria and its maximum increase by an additional 25%.\nAfter using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Chain Attack: Booming Beat, or Assist Follow-Up: Shining Aid, a Quick Assist is triggered. If Robin is subsequently switched out and is no longer the active Agent, she automatically remains on the field and uses Special Attack: All Voices Sing With Me.\nAfter using an Assist Follow-Up following a successful Chain Parry, Robin automatically uses Special Attack: All Voices Sing With Me if she is not the currently active character.\nWhen this character or the on-field character is about to be hit by certain enemies' Control Skills, pressing <IconMap:Icon_Switch> to switch to the next character gives Robin lower priority for triggering a Counter Assist. When another squad member uses a <color=#FFFFFF>Counter Assist</color> and successfully counters an enemy's Control Skill, Robin performs Assist Follow-Up: Perfect Rhythm from off-field.\nEach time any squad member triggers Maim, Robin restores a fixed 15 Energy.",
+     "When another character in your squad is an Armorer or Stun character:\nUpon entering the battlefield, gain 3,000 Decibels. In Investigation Zone Mode, this effect can trigger once every 600s.\nAll Stun characters in the squad gain 80 ATK. This bonus increases by 12 for each of Robin's levels, up to a maximum increase of 800 ATK."
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1661503": {
+    "level": 3,
+    "id": 1661503,
+    "name": [
+     "Core Passive: Polyphonic Resonance",
+     "Additional Ability: Rhythmic Resonance"
+    ],
+    "desc": [
+     "When Robin uses certain skills, she grants all squad members varying amounts of <Term:1000056><color=#FFFFFF>Harmonic Shield</color></Term> based on her Max initial HP, lasting 15s. Repeatedly gaining Harmonic Shield allows characters to stack Shield and extend the duration of Harmonic Shield, up to a maximum of 60s. The total Shield cannot exceed 12% of Robin's Max initial HP. Each character's Harmonic Shield amount and duration are calculated independently.\nWhenever a squad member gains Harmonic Shield, they enter the <Term:1000055><color=#FFFFFF>Rousing Aria</color></Term> state, increasing their DMG by <color=#2BAD00>13.3%</color> for 20s. Repeated triggers reset the duration.\nUsing Special Attack: All Voices Sing With Me triggers a Quick Assist. If Robin is subsequently switched out and is no longer the active Agent, Robin enters the <Term:1000051><color=#FFFFFF>Backstage Concerto</color></Term> state for 80s, during which she cannot be actively switched in through normal character switching.\nWhile in Backstage Concerto, all squad members gain the <Term:1000054><color=#FFFFFF>Guardian Aria</color></Term> effect, and when another active character in the squad hits an enemy with an attack, Robin performs an Aftershock and gains <Term:1000052><color=#FFFFFF>Starglow</color></Term>. Up to 160 points of Starglow can be held.\nWhen Starglow reaches at least 120, normal character switching is unlocked. If Robin is in combat, she can then use Entry Skill: Moment of Starglow by switching her in normally, consuming 120 of Starglow and exiting the Backstage Concerto state.\nUsing Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants 1 <Term:1000053><color=#FFFFFF>Accent Beat</color></Term>. A maximum of 1 Accent Beat can be held.\nWhen entering the Backstage Concerto state, if Robin has Accent Beat, she consumes 1 Accent Beat, increasing both the DEF bonus provided by Guardian Aria and its maximum increase by an additional 25%.\nAfter using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Chain Attack: Booming Beat, or Assist Follow-Up: Shining Aid, a Quick Assist is triggered. If Robin is subsequently switched out and is no longer the active Agent, she automatically remains on the field and uses Special Attack: All Voices Sing With Me.\nAfter using an Assist Follow-Up following a successful Chain Parry, Robin automatically uses Special Attack: All Voices Sing With Me if she is not the currently active character.\nWhen this character or the on-field character is about to be hit by certain enemies' Control Skills, pressing <IconMap:Icon_Switch> to switch to the next character gives Robin lower priority for triggering a Counter Assist. When another squad member uses a <color=#FFFFFF>Counter Assist</color> and successfully counters an enemy's Control Skill, Robin performs Assist Follow-Up: Perfect Rhythm from off-field.\nEach time any squad member triggers Maim, Robin restores a fixed 15 Energy.",
+     "When another character in your squad is an Armorer or Stun character:\nUpon entering the battlefield, gain 3,000 Decibels. In Investigation Zone Mode, this effect can trigger once every 600s.\nAll Stun characters in the squad gain 80 ATK. This bonus increases by 12 for each of Robin's levels, up to a maximum increase of 800 ATK."
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1661504": {
+    "level": 4,
+    "id": 1661504,
+    "name": [
+     "Core Passive: Polyphonic Resonance",
+     "Additional Ability: Rhythmic Resonance"
+    ],
+    "desc": [
+     "When Robin uses certain skills, she grants all squad members varying amounts of <Term:1000056><color=#FFFFFF>Harmonic Shield</color></Term> based on her Max initial HP, lasting 15s. Repeatedly gaining Harmonic Shield allows characters to stack Shield and extend the duration of Harmonic Shield, up to a maximum of 60s. The total Shield cannot exceed 12% of Robin's Max initial HP. Each character's Harmonic Shield amount and duration are calculated independently.\nWhenever a squad member gains Harmonic Shield, they enter the <Term:1000055><color=#FFFFFF>Rousing Aria</color></Term> state, increasing their DMG by <color=#2BAD00>15%</color> for 20s. Repeated triggers reset the duration.\nUsing Special Attack: All Voices Sing With Me triggers a Quick Assist. If Robin is subsequently switched out and is no longer the active Agent, Robin enters the <Term:1000051><color=#FFFFFF>Backstage Concerto</color></Term> state for 80s, during which she cannot be actively switched in through normal character switching.\nWhile in Backstage Concerto, all squad members gain the <Term:1000054><color=#FFFFFF>Guardian Aria</color></Term> effect, and when another active character in the squad hits an enemy with an attack, Robin performs an Aftershock and gains <Term:1000052><color=#FFFFFF>Starglow</color></Term>. Up to 160 points of Starglow can be held.\nWhen Starglow reaches at least 120, normal character switching is unlocked. If Robin is in combat, she can then use Entry Skill: Moment of Starglow by switching her in normally, consuming 120 of Starglow and exiting the Backstage Concerto state.\nUsing Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants 1 <Term:1000053><color=#FFFFFF>Accent Beat</color></Term>. A maximum of 1 Accent Beat can be held.\nWhen entering the Backstage Concerto state, if Robin has Accent Beat, she consumes 1 Accent Beat, increasing both the DEF bonus provided by Guardian Aria and its maximum increase by an additional 25%.\nAfter using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Chain Attack: Booming Beat, or Assist Follow-Up: Shining Aid, a Quick Assist is triggered. If Robin is subsequently switched out and is no longer the active Agent, she automatically remains on the field and uses Special Attack: All Voices Sing With Me.\nAfter using an Assist Follow-Up following a successful Chain Parry, Robin automatically uses Special Attack: All Voices Sing With Me if she is not the currently active character.\nWhen this character or the on-field character is about to be hit by certain enemies' Control Skills, pressing <IconMap:Icon_Switch> to switch to the next character gives Robin lower priority for triggering a Counter Assist. When another squad member uses a <color=#FFFFFF>Counter Assist</color> and successfully counters an enemy's Control Skill, Robin performs Assist Follow-Up: Perfect Rhythm from off-field.\nEach time any squad member triggers Maim, Robin restores a fixed 15 Energy.",
+     "When another character in your squad is an Armorer or Stun character:\nUpon entering the battlefield, gain 3,000 Decibels. In Investigation Zone Mode, this effect can trigger once every 600s.\nAll Stun characters in the squad gain 80 ATK. This bonus increases by 12 for each of Robin's levels, up to a maximum increase of 800 ATK."
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1661505": {
+    "level": 5,
+    "id": 1661505,
+    "name": [
+     "Core Passive: Polyphonic Resonance",
+     "Additional Ability: Rhythmic Resonance"
+    ],
+    "desc": [
+     "When Robin uses certain skills, she grants all squad members varying amounts of <Term:1000056><color=#FFFFFF>Harmonic Shield</color></Term> based on her Max initial HP, lasting 15s. Repeatedly gaining Harmonic Shield allows characters to stack Shield and extend the duration of Harmonic Shield, up to a maximum of 60s. The total Shield cannot exceed 12% of Robin's Max initial HP. Each character's Harmonic Shield amount and duration are calculated independently.\nWhenever a squad member gains Harmonic Shield, they enter the <Term:1000055><color=#FFFFFF>Rousing Aria</color></Term> state, increasing their DMG by <color=#2BAD00>16.7%</color> for 20s. Repeated triggers reset the duration.\nUsing Special Attack: All Voices Sing With Me triggers a Quick Assist. If Robin is subsequently switched out and is no longer the active Agent, Robin enters the <Term:1000051><color=#FFFFFF>Backstage Concerto</color></Term> state for 80s, during which she cannot be actively switched in through normal character switching.\nWhile in Backstage Concerto, all squad members gain the <Term:1000054><color=#FFFFFF>Guardian Aria</color></Term> effect, and when another active character in the squad hits an enemy with an attack, Robin performs an Aftershock and gains <Term:1000052><color=#FFFFFF>Starglow</color></Term>. Up to 160 points of Starglow can be held.\nWhen Starglow reaches at least 120, normal character switching is unlocked. If Robin is in combat, she can then use Entry Skill: Moment of Starglow by switching her in normally, consuming 120 of Starglow and exiting the Backstage Concerto state.\nUsing Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants 1 <Term:1000053><color=#FFFFFF>Accent Beat</color></Term>. A maximum of 1 Accent Beat can be held.\nWhen entering the Backstage Concerto state, if Robin has Accent Beat, she consumes 1 Accent Beat, increasing both the DEF bonus provided by Guardian Aria and its maximum increase by an additional 25%.\nAfter using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Chain Attack: Booming Beat, or Assist Follow-Up: Shining Aid, a Quick Assist is triggered. If Robin is subsequently switched out and is no longer the active Agent, she automatically remains on the field and uses Special Attack: All Voices Sing With Me.\nAfter using an Assist Follow-Up following a successful Chain Parry, Robin automatically uses Special Attack: All Voices Sing With Me if she is not the currently active character.\nWhen this character or the on-field character is about to be hit by certain enemies' Control Skills, pressing <IconMap:Icon_Switch> to switch to the next character gives Robin lower priority for triggering a Counter Assist. When another squad member uses a <color=#FFFFFF>Counter Assist</color> and successfully counters an enemy's Control Skill, Robin performs Assist Follow-Up: Perfect Rhythm from off-field.\nEach time any squad member triggers Maim, Robin restores a fixed 15 Energy.",
+     "When another character in your squad is an Armorer or Stun character:\nUpon entering the battlefield, gain 3,000 Decibels. In Investigation Zone Mode, this effect can trigger once every 600s.\nAll Stun characters in the squad gain 80 ATK. This bonus increases by 12 for each of Robin's levels, up to a maximum increase of 800 ATK."
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1661506": {
+    "level": 6,
+    "id": 1661506,
+    "name": [
+     "Core Passive: Polyphonic Resonance",
+     "Additional Ability: Rhythmic Resonance"
+    ],
+    "desc": [
+     "When Robin uses certain skills, she grants all squad members varying amounts of <Term:1000056><color=#FFFFFF>Harmonic Shield</color></Term> based on her Max initial HP, lasting 15s. Repeatedly gaining Harmonic Shield allows characters to stack Shield and extend the duration of Harmonic Shield, up to a maximum of 60s. The total Shield cannot exceed 12% of Robin's Max initial HP. Each character's Harmonic Shield amount and duration are calculated independently.\nWhenever a squad member gains Harmonic Shield, they enter the <Term:1000055><color=#FFFFFF>Rousing Aria</color></Term> state, increasing their DMG by <color=#2BAD00>18.3%</color> for 20s. Repeated triggers reset the duration.\nUsing Special Attack: All Voices Sing With Me triggers a Quick Assist. If Robin is subsequently switched out and is no longer the active Agent, Robin enters the <Term:1000051><color=#FFFFFF>Backstage Concerto</color></Term> state for 80s, during which she cannot be actively switched in through normal character switching.\nWhile in Backstage Concerto, all squad members gain the <Term:1000054><color=#FFFFFF>Guardian Aria</color></Term> effect, and when another active character in the squad hits an enemy with an attack, Robin performs an Aftershock and gains <Term:1000052><color=#FFFFFF>Starglow</color></Term>. Up to 160 points of Starglow can be held.\nWhen Starglow reaches at least 120, normal character switching is unlocked. If Robin is in combat, she can then use Entry Skill: Moment of Starglow by switching her in normally, consuming 120 of Starglow and exiting the Backstage Concerto state.\nUsing Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants 1 <Term:1000053><color=#FFFFFF>Accent Beat</color></Term>. A maximum of 1 Accent Beat can be held.\nWhen entering the Backstage Concerto state, if Robin has Accent Beat, she consumes 1 Accent Beat, increasing both the DEF bonus provided by Guardian Aria and its maximum increase by an additional 25%.\nAfter using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Chain Attack: Booming Beat, or Assist Follow-Up: Shining Aid, a Quick Assist is triggered. If Robin is subsequently switched out and is no longer the active Agent, she automatically remains on the field and uses Special Attack: All Voices Sing With Me.\nAfter using an Assist Follow-Up following a successful Chain Parry, Robin automatically uses Special Attack: All Voices Sing With Me if she is not the currently active character.\nWhen this character or the on-field character is about to be hit by certain enemies' Control Skills, pressing <IconMap:Icon_Switch> to switch to the next character gives Robin lower priority for triggering a Counter Assist. When another squad member uses a <color=#FFFFFF>Counter Assist</color> and successfully counters an enemy's Control Skill, Robin performs Assist Follow-Up: Perfect Rhythm from off-field.\nEach time any squad member triggers Maim, Robin restores a fixed 15 Energy.",
+     "When another character in your squad is an Armorer or Stun character:\nUpon entering the battlefield, gain 3,000 Decibels. In Investigation Zone Mode, this effect can trigger once every 600s.\nAll Stun characters in the squad gain 80 ATK. This bonus increases by 12 for each of Robin's levels, up to a maximum increase of 800 ATK."
+    ],
+    "extra_property": {},
+    "potential": []
+   },
+   "1661507": {
+    "level": 7,
+    "id": 1661507,
+    "name": [
+     "Core Passive: Polyphonic Resonance",
+     "Additional Ability: Rhythmic Resonance"
+    ],
+    "desc": [
+     "When Robin uses certain skills, she grants all squad members varying amounts of <Term:1000056><color=#FFFFFF>Harmonic Shield</color></Term> based on her Max initial HP, lasting 15s. Repeatedly gaining Harmonic Shield allows characters to stack Shield and extend the duration of Harmonic Shield, up to a maximum of 60s. The total Shield cannot exceed 12% of Robin's Max initial HP. Each character's Harmonic Shield amount and duration are calculated independently.\nWhenever a squad member gains Harmonic Shield, they enter the <Term:1000055><color=#FFFFFF>Rousing Aria</color></Term> state, increasing their DMG by <color=#2BAD00>20%</color> for 20s. Repeated triggers reset the duration.\nUsing Special Attack: All Voices Sing With Me triggers a Quick Assist. If Robin is subsequently switched out and is no longer the active Agent, Robin enters the <Term:1000051><color=#FFFFFF>Backstage Concerto</color></Term> state for 80s, during which she cannot be actively switched in through normal character switching.\nWhile in Backstage Concerto, all squad members gain the <Term:1000054><color=#FFFFFF>Guardian Aria</color></Term> effect, and when another active character in the squad hits an enemy with an attack, Robin performs an Aftershock and gains <Term:1000052><color=#FFFFFF>Starglow</color></Term>. Up to 160 points of Starglow can be held.\nWhen Starglow reaches at least 120, normal character switching is unlocked. If Robin is in combat, she can then use Entry Skill: Moment of Starglow by switching her in normally, consuming 120 of Starglow and exiting the Backstage Concerto state.\nUsing Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Counter Assist: Neverending Harmony, or a Chain Parry grants 1 <Term:1000053><color=#FFFFFF>Accent Beat</color></Term>. A maximum of 1 Accent Beat can be held.\nWhen entering the Backstage Concerto state, if Robin has Accent Beat, she consumes 1 Accent Beat, increasing both the DEF bonus provided by Guardian Aria and its maximum increase by an additional 25%.\nAfter using Entry Skill: Moment of Starglow, Ultimate: Stellar Concerto, Chain Attack: Booming Beat, or Assist Follow-Up: Shining Aid, a Quick Assist is triggered. If Robin is subsequently switched out and is no longer the active Agent, she automatically remains on the field and uses Special Attack: All Voices Sing With Me.\nAfter using an Assist Follow-Up following a successful Chain Parry, Robin automatically uses Special Attack: All Voices Sing With Me if she is not the currently active character.\nWhen this character or the on-field character is about to be hit by certain enemies' Control Skills, pressing <IconMap:Icon_Switch> to switch to the next character gives Robin lower priority for triggering a Counter Assist. When another squad member uses a <color=#FFFFFF>Counter Assist</color> and successfully counters an enemy's Control Skill, Robin performs Assist Follow-Up: Perfect Rhythm from off-field.\nEach time any squad member triggers Maim, Robin restores a fixed 15 Energy.",
+     "When another character in your squad is an Armorer or Stun character:\nUpon entering the battlefield, gain 3,000 Decibels. In Investigation Zone Mode, this effect can trigger once every 600s.\nAll Stun characters in the squad gain 80 ATK. This bonus increases by 12 for each of Robin's levels, up to a maximum increase of 800 ATK."
+    ],
+    "extra_property": {},
+    "potential": []
+   }
+  },
+  "materials": {
+   "1": {
+    "10": 5000
+   },
+   "2": {
+    "10": 12000,
+    "110517": 2
+   },
+   "3": {
+    "10": 28000,
+    "110517": 4
+   },
+   "4": {
+    "10": 60000,
+    "110012": 2,
+    "110517": 9
+   },
+   "5": {
+    "10": 100000,
+    "110012": 3,
+    "110517": 15
+   },
+   "6": {
+    "10": 200000,
+    "110012": 4,
+    "110517": 30
+   }
+  }
+ },
+ "skin": {
+  "3116610": {
+   "name": "Robin: Featherlight Harmony",
+   "desc": "Birds are born with no shackles, then what fetters my fate...\nSoaring past the night, gently wipe the sorrow off my life.",
+   "obtain_desc": "",
+   "image": "IconRole1661"
+  },
+  "3116611": {
+   "name": "Robin: Cosmic Beat",
+   "desc": "Look, stars are near when you feel the beat.\nWe're bound for a greater height, no more ties.",
+   "obtain_desc": "",
+   "image": "IconRole1661_01"
+  }
+ },
+ "special_element_type": {},
+ "skill_list": {
+  "1661001": {
+   "name": "Basic Attack: Gentle Notes",
+   "desc": "<IconMap:Icon_Normal>",
+   "element_type": 205,
+   "hit_type": 102,
+   "potential": []
+  },
+  "1661002": {
+   "name": "Special Attack: All Voices Sing With Me",
+   "desc": "<IconMap:Icon_Special>",
+   "element_type": 205,
+   "hit_type": 102,
+   "potential": []
+  },
+  "1661003": {
+   "name": "Dash Attack: Musical Featherstep",
+   "desc": "<IconMap:Icon_Evade> ; <IconMap:Icon_Normal>",
+   "element_type": 205,
+   "hit_type": 102,
+   "potential": []
+  },
+  "1661004": {
+   "name": "Dodge Counter: Twinkling Rhythm",
+   "desc": "<IconMap:Icon_Evade> (Perfect) ; <IconMap:Icon_Normal>",
+   "element_type": 205,
+   "hit_type": 102,
+   "potential": []
+  },
+  "1661005": {
+   "name": "Entry Skill: Moment of Starglow",
+   "desc": "<IconMap:Icon_Normal> (Hold when Starglow reaches at least 120) or <IconMap:Icon_Switch> (When Starglow reaches at least 120)",
+   "element_type": 205,
+   "hit_type": 102,
+   "potential": []
+  },
+  "1661006": {
+   "name": "Chain Attack: Booming Beat",
+   "desc": "<IconMap:Icon_QTE>",
+   "element_type": 205,
+   "hit_type": 103,
+   "potential": []
+  },
+  "1661007": {
+   "name": "Ultimate: Stellar Concerto",
+   "desc": "<IconMap:Icon_UltimateReady>",
+   "element_type": 205,
+   "hit_type": 102,
+   "potential": []
+  },
+  "1661008": {
+   "name": "Quick Assist: Last-Minute Entrance",
+   "desc": "<IconMap:Icon_Switch> (When Triggering Quick Assist)",
+   "element_type": 205,
+   "hit_type": 102,
+   "potential": []
+  },
+  "1661009": {
+   "name": "Defensive Assist: Soundwave Reverb",
+   "desc": "<IconMap:Icon_Switch> (When Triggering Defensive Assist)",
+   "element_type": 0,
+   "hit_type": 0,
+   "potential": []
+  },
+  "1661010": {
+   "name": "Counter Assist: Neverending Harmony",
+   "desc": "<IconMap:Icon_Switch> (When Triggering Counter Assist)",
+   "element_type": 0,
+   "hit_type": 0,
+   "potential": []
+  },
+  "1661011": {
+   "name": "Assist Follow-Up: Shining Aid",
+   "desc": "<IconMap:Icon_Normal> (After Defensive Assist or Counter Assist)",
+   "element_type": 205,
+   "hit_type": 102,
+   "potential": []
+  }
+ },
+ "skill_priority": [
+  {
+   "id": 1661001,
+   "avatar_id": 1661,
+   "first_priority": [
+    5,
+    1
+   ],
+   "second_priority": [
+    6,
+    3
+   ],
+   "third_priority": [
+    0,
+    2
+   ],
+   "potential_levels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "fairy_recommend": {
+  "slot4": 33700,
+  "slot2": 33100,
+  "slot_sub": 31600,
+  "part_sub_list": [
+   11102,
+   11103
+  ],
+  "alt_build": [
+   {
+    "suit_list": [
+     33700,
+     33100
+    ],
+    "part_sub_list": [
+     11102
+    ]
+   },
+   {
+    "suit_list": [],
+    "part_sub_list": [
+     11102
+    ]
+   },
+   {
+    "suit_list": [],
+    "part_sub_list": [
+     11102
+    ]
+   }
+  ],
+  "part4": {
+   "prop": 11102,
+   "name": "HP",
+   "format": "{0:0.#%}",
+   "icon": "UI/Sprite/A1DynamicLoad/IconAttribute/UnPacker/Role/IconHpMax.png"
+  },
+  "part5": {
+   "prop": 30502,
+   "name": "Energy Regen",
+   "format": "{0:0.#%}",
+   "icon": "UI/Sprite/A1DynamicLoad/IconAttribute/UnPacker/Role/IconSpRecover.png"
+  },
+  "part6": {
+   "prop": 31903,
+   "name": "Ether DMG Bonus",
+   "format": "{0:0.#%}",
+   "icon": "UI/Sprite/A1DynamicLoad/IconGeneralBuff/Packer/IconDungeonBuffEther.png"
+  },
+  "part_sub": {
+   "prop": 20103,
+   "name": "CRIT Rate",
+   "format": "{0:0.#%}",
+   "icon": "UI/Sprite/A1DynamicLoad/IconAttribute/UnPacker/Role/IconCrit.png"
+  }
+ },
+ "strategy": [
+  "04",
+  "<IconMap:Icon_GeneralBuff_DungeonBuffEther>Ether, <IconMap:Icon_AvatarClass_Defense>Defense off-field support",
+  "Restores extra <Term:3000040><color=#FFFFFF>Sharpness</color></Term> for <IconMap:Icon_AvatarClass_Armorer>Armorer Agents",
+  "Boosts the whole squad's DEF and grants a shield plus DMG boosts."
+ ],
+ "potential": [],
+ "potential_detail": {},
+ "level": {
+  "1": {
+   "hp_max": 0,
+   "attack": 0,
+   "defence": 0,
+   "level_max": 10,
+   "level_min": 0,
+   "materials": {
+    "10": 24000,
+    "100215": 4
+   }
+  },
+  "2": {
+   "hp_max": 483,
+   "attack": 39,
+   "defence": 39,
+   "level_max": 20,
+   "level_min": 10,
+   "materials": {
+    "10": 56000,
+    "100225": 12
+   }
+  },
+  "3": {
+   "hp_max": 966,
+   "attack": 77,
+   "defence": 78,
+   "level_max": 30,
+   "level_min": 20,
+   "materials": {
+    "10": 120000,
+    "100225": 20
+   }
+  },
+  "4": {
+   "hp_max": 1449,
+   "attack": 116,
+   "defence": 117,
+   "level_max": 40,
+   "level_min": 30,
+   "materials": {
+    "10": 200000,
+    "100235": 10
+   }
+  },
+  "5": {
+   "hp_max": 1932,
+   "attack": 154,
+   "defence": 156,
+   "level_max": 50,
+   "level_min": 40,
+   "materials": {
+    "10": 400000,
+    "100235": 20
+   }
+  },
+  "6": {
+   "hp_max": 2415,
+   "attack": 193,
+   "defence": 195,
+   "level_max": 60,
+   "level_min": 50,
+   "materials": {}
+  }
+ },
+ "extra_level": {
+  "1": {
+   "max_level": 15,
+   "extra": {
+    "11102": {
+     "prop": 11102,
+     "name": "HP",
+     "format": "{0:0.#%}",
+     "value": 600
+    },
+    "12101": {
+     "prop": 12101,
+     "name": "Base ATK",
+     "format": "{0:0.#}",
+     "value": 0
+    }
+   }
+  },
+  "2": {
+   "max_level": 25,
+   "extra": {
+    "11102": {
+     "prop": 11102,
+     "name": "HP",
+     "format": "{0:0.#%}",
+     "value": 600
+    },
+    "12101": {
+     "prop": 12101,
+     "name": "Base ATK",
+     "format": "{0:0.#}",
+     "value": 25
+    }
+   }
+  },
+  "3": {
+   "max_level": 35,
+   "extra": {
+    "11102": {
+     "prop": 11102,
+     "name": "HP",
+     "format": "{0:0.#%}",
+     "value": 1200
+    },
+    "12101": {
+     "prop": 12101,
+     "name": "Base ATK",
+     "format": "{0:0.#}",
+     "value": 25
+    }
+   }
+  },
+  "4": {
+   "max_level": 45,
+   "extra": {
+    "11102": {
+     "prop": 11102,
+     "name": "HP",
+     "format": "{0:0.#%}",
+     "value": 1200
+    },
+    "12101": {
+     "prop": 12101,
+     "name": "Base ATK",
+     "format": "{0:0.#}",
+     "value": 50
+    }
+   }
+  },
+  "5": {
+   "max_level": 55,
+   "extra": {
+    "11102": {
+     "prop": 11102,
+     "name": "HP",
+     "format": "{0:0.#%}",
+     "value": 1800
+    },
+    "12101": {
+     "prop": 12101,
+     "name": "Base ATK",
+     "format": "{0:0.#}",
+     "value": 50
+    }
+   }
+  },
+  "6": {
+   "max_level": 60,
+   "extra": {
+    "11102": {
+     "prop": 11102,
+     "name": "HP",
+     "format": "{0:0.#%}",
+     "value": 1800
+    },
+    "12101": {
+     "prop": 12101,
+     "name": "Base ATK",
+     "format": "{0:0.#}",
+     "value": 75
+    }
+   }
+  }
+ },
+ "level_exp": [
+  50,
+  150,
+  250,
+  400,
+  600,
+  800,
+  1000,
+  1250,
+  1500,
+  1800,
+  1935,
+  2065,
+  2200,
+  2335,
+  2465,
+  2600,
+  2735,
+  2865,
+  3000,
+  4680,
+  4975,
+  5265,
+  5560,
+  5855,
+  6145,
+  6440,
+  6735,
+  7025,
+  7320,
+  10800,
+  11400,
+  12000,
+  12600,
+  13200,
+  13800,
+  14400,
+  15000,
+  15600,
+  16200,
+  17100,
+  18300,
+  19500,
+  20700,
+  21900,
+  23100,
+  24300,
+  25500,
+  26700,
+  27900,
+  34200,
+  36600,
+  39000,
+  41400,
+  43800,
+  46200,
+  48600,
+  51000,
+  53400,
+  55800,
+  0
+ ],
+ "live2_d": "UISpine_Robin"
+}

@@ -1431,6 +1431,11 @@
      "potential": []
     },
     {
+     "name": "반격 지원: 철벽 제압",
+     "desc": "자신 혹은 출전 캐릭터가 일부 적의 제어 스킬 공격을 받기 직전에 <IconMap:Icon_Switch>을 짧게 탭하여 시전:\n몬스터와 힘겨루기 후 성공 시, 적의 제어 스킬을 무력화하고 <color=#F0D12B>물리 피해</color>를 준다.\n스킬을 시전하는 동안 무적 효과를 보유한다.\n스킬 시전 후 <IconMap:Icon_Normal>을 짧게 탭하면 <color=#FFFFFF>[지원 돌격: 지원의 선봉]</color>을 바로 시전할 수 있다.",
+     "potential": []
+    },
+    {
      "name": "빠른 지원: 차선 변경",
      "param": [
       {
@@ -1623,6 +1628,64 @@
          "rp_recovery": 0,
          "rp_recovery_growth": 0,
          "ether_purify": 18500
+        }
+       },
+       "potential": []
+      }
+     ],
+     "potential": []
+    },
+    {
+     "name": "반격 지원: 철벽 제압",
+     "param": [
+      {
+       "name": "피해 배율",
+       "desc": "{Skill:1071025, Prop:1001}",
+       "param": {
+        "1071025": {
+         "main": 92620,
+         "growth": 8420,
+         "format": "%",
+         "damage_percentage": 92620,
+         "damage_percentage_growth": 8420,
+         "stun_ratio": 72440,
+         "stun_ratio_growth": 3300,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2324850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 70523,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 37837
+        }
+       },
+       "potential": []
+      },
+      {
+       "name": "그로기 배율",
+       "desc": "{Skill:1071025, Prop:1002}",
+       "param": {
+        "1071025": {
+         "main": 72440,
+         "growth": 3300,
+         "format": "%",
+         "damage_percentage": 92620,
+         "damage_percentage_growth": 8420,
+         "stun_ratio": 72440,
+         "stun_ratio_growth": 3300,
+         "sp_recovery": 0,
+         "sp_recovery_growth": 0,
+         "fever_recovery": 2324850,
+         "fever_recovery_growth": 0,
+         "attribute_infliction": 70523,
+         "sp_consume": 0,
+         "attack_data": [],
+         "rp_recovery": 0,
+         "rp_recovery_growth": 0,
+         "ether_purify": 37837
         }
        },
        "potential": []
@@ -1955,6 +2018,13 @@
    "desc": "<IconMap:Icon_Normal>(패링 지원 시전 후)",
    "element_type": 200,
    "hit_type": 102,
+   "potential": []
+  },
+  "1071015": {
+   "name": "반격 지원: 무력 제압",
+   "desc": "<IconMap:Icon_Switch>(반격 지원 발동 시)",
+   "element_type": 0,
+   "hit_type": 0,
    "potential": []
   }
  },

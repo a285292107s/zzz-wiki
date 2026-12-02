@@ -8,7 +8,7 @@
  *         装裱宽度 = min(栏宽, 高度上限 × 2.36) 并居中 —— 大屏上「比例」与「44vh 高度
  *         上限」不再互相打架（直接铺满栏宽会把 2.36 压成 2.7:1，上下要被裁掉）。
  *   手机：4:5 竖幅。超宽全景放进横框只露一条横带，还容易被信息条压掉半个画面；
- *         竖幅下同一套 pos/zoom/originY（本就是为竖框校准的）收进更多角色本体，
+ *         竖幅下同一套 pos/zoom/originX/originY（本就是为竖框校准的）收进更多角色本体，
  *         纵向取景与桌面完全一致（都是「源高 / zoom」那一档），只是横向上下文更少。
  *   信息一律在**图下**（标本签）：作品不被遮挡，两种断点结构一致。唯一例外是生日飘带
  *   （压画面右上角的角标，只挂在当天生日那张）——它刻意放在共享元素（.deck-item）**之外**，
@@ -327,8 +327,12 @@ function figureStyle(slot: number): Record<string, string> {
   )
 }
 
+function heroZoom(slot: number): number {
+  return getHeroFraming(props.cards[slot]?.id)?.zoom ?? 1
+}
+
 /** 编排被撤销（用户改主意 / 导航失败）时把取景平滑回常态 ——
- *  不然牌堆会停在「目的地取景」上，而这一趟根本没飞出去 */
+  *  不然牌堆会停在「目的地取景」上，而这一趟根本没飞出去 */
 watch(deckFlightArmed(), (active) => {
   if (!active) morphing.value = false
 })
@@ -440,6 +444,7 @@ onBeforeUnmount(() => {
               :tabindex="s === active ? undefined : -1"
               :aria-current="s === active ? 'true' : undefined"
               :aria-label="labelOf(cards[s])"
+              :data-vt-hero-zoom="heroZoom(s)"
               :style="s === active && VT_SUPPORTED ? VT_ITEM_STYLE : undefined"
               v-bind="s === active && VT_SUPPORTED ? VT_ITEM_MARK : undefined"
               @pointerenter="warmDetail(s)"

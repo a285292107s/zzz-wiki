@@ -2,7 +2,7 @@
  * useFeaturedAgents — 首页「今日角色」精选池（DESIGN.md §6.1 走 useAsyncResource）。
  * 池结构与逐张校准参数存于 src/data/featured-pool.json（校准工具 dev 中间件读写），
  * 生日表存于 src/data/featured-birthdays.json（构建期派生、入库，见脚本同名文件），
- * 这里是两份数据的唯一消费方之一；构图参数 pos/zoom/originY 含义见 IMG_GUIDE.md。
+ * 这里是两份数据的唯一消费方之一；构图参数 pos/zoom/originX/originY 含义见 IMG_GUIDE.md。
  * 视图只消费 { featured }（响应式），不写 fetch/异步状态机（DESIGN.md §4.1）。
  * ============================================================ */
 
@@ -41,6 +41,7 @@ export interface FeaturedCard {
   pos: string
   zoom: number
   originY: number
+  originX?: number
   flipH?: boolean
   to: string
   /** 今天是不是这位的生日：卡片据此在画面右上角挂「生日」飘带，读屏名也随之带上（见 FeaturedDeck） */
@@ -231,6 +232,7 @@ export function buildFeaturedCards(
       pos: n.pos,
       zoom: n.zoom,
       originY: n.originY,
+      ...(n.originX !== undefined ? { originX: n.originX } : {}),
       ...(n.flipH === true ? { flipH: true } : {}),
       to: `/agents/${n.id}`,
       // 生日标记与选片同源（同一张生日表 + 同一个「今天」）：不依赖名录，
