@@ -64,6 +64,12 @@ const SOURCE_OVERRIDES = {
     Weapon_S_1581: 'ui/Assets/NapResources/UI/Sprite/A1DynamicLoad/IconWeapon/UnPacker/Weapon_S_1581.png',
     Weapon_S_1591: 'ui/Assets/NapResources/UI/Sprite/A1DynamicLoad/IconWeapon/UnPacker/Weapon_S_1591.png',
   },
+  awaken: {
+    AvatarSpecialAwakenBg_Jufufu: 'ui/Unresolved/Sprite/Characters/AvatarSpecialAwakenBg_Jufufu.png',
+    AvatarSpecialAwakenBg_JufufuText: 'ui/Unresolved/Sprite/Characters/AvatarSpecialAwakenBg_JufufuText.png',
+    AvatarSpecialAwakenBg_Vivian: 'ui/Unresolved/Sprite/Characters/AvatarSpecialAwakenBg_Vivian.png',
+    AvatarSpecialAwakenBg_VivianText: 'ui/Unresolved/Sprite/Characters/AvatarSpecialAwakenBg_VivianText.png',
+  },
 }
 
 const VERIFY_CATS = new Set(['filter', 'skill'])
@@ -209,7 +215,7 @@ export async function importAssets({
     const cat = catOf(e)
     const override = SOURCE_OVERRIDES[e.cat]?.[e.file]
     const src = override ? path.join(dump, override) : index.get(srcKey(e))
-    if (!src) {
+    if (!src || !fs.existsSync(src)) {
       missing.push(`${cat}/${e.file}`)
       continue
     }

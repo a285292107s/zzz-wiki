@@ -75,4 +75,10 @@ describe('PotentialCinemaGroup 档位竖条', () => {
     expect(w.find('.strip.on .gates').exists()).toBe(false)
     expect(w.find('.strip.on .strip-desc').exists()).toBe(true)
   })
+
+  it('展开面板按最终宽度排版（内容包在 inner，竖条带档位数）', () => {
+    const w = mountGroup()
+    expect((w.find('.strips').element as HTMLElement).style.getPropertyValue('--tiers')).toBe('2')
+    expect(w.find('.strip.on .strip-body > .strip-body-inner').exists()).toBe(true)
+  })
 })

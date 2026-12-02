@@ -68,7 +68,7 @@ const glyphOf = (slot: SkillSlotKey) => SKILL_KEYS[slot]?.glyph ?? '—'
         :imgStyle="{ 'object-position': crop ?? '50% 50%' }"
       />
     </figure>
-    <div class="strips" role="group" :aria-label="t.detail.potentialFootage">
+    <div class="strips" role="group" :aria-label="t.detail.potentialFootage" :style="{ '--tiers': cinema.length }">
       <div v-for="(p, i) in cinema" :key="p.no" class="strip" :class="{ on: i === active }">
         <button
           type="button"
@@ -83,22 +83,24 @@ const glyphOf = (slot: SkillSlotKey) => SKILL_KEYS[slot]?.glyph ?? '—'
           <span class="strip-kicker mono">Talent Info</span>
         </button>
         <div v-show="i === active" :id="panelId(p)" class="strip-body">
-          <p class="strip-effect" v-if="p.name">{{ p.name }}</p>
-          <ul v-if="rowsOf(p).length" class="gates">
-            <li v-for="row in rowsOf(p)" :key="row.slot" class="gate">
-              <span class="gate-icon">
-                <HollowImage :srcs="skillIconSources(row.slot)" :fallback="glyphOf(row.slot)" alt="" />
-              </span>
-              <span class="gate-body">
-                <template v-for="(g, gi) in row.items" :key="gi">
-                  <span class="gate-kind mono">{{ kindLabel[g.kind] }}</span>
-                  <span class="gate-name">{{ g.name }}</span>
-                  <span v-if="gi < row.items.length - 1" class="gate-sep" aria-hidden="true">{{ t.common.listSep }}</span>
-                </template>
-              </span>
-            </li>
-          </ul>
-          <p v-else-if="p.desc" class="strip-desc" v-html="richDesc(p.desc)"></p>
+          <div class="strip-body-inner">
+            <p class="strip-effect" v-if="p.name">{{ p.name }}</p>
+            <ul v-if="rowsOf(p).length" class="gates">
+              <li v-for="row in rowsOf(p)" :key="row.slot" class="gate">
+                <span class="gate-icon">
+                  <HollowImage :srcs="skillIconSources(row.slot)" :fallback="glyphOf(row.slot)" alt="" />
+                </span>
+                <span class="gate-body">
+                  <template v-for="(g, gi) in row.items" :key="gi">
+                    <span class="gate-kind mono">{{ kindLabel[g.kind] }}</span>
+                    <span class="gate-name">{{ g.name }}</span>
+                    <span v-if="gi < row.items.length - 1" class="gate-sep" aria-hidden="true">{{ t.common.listSep }}</span>
+                  </template>
+                </span>
+              </li>
+            </ul>
+            <p v-else-if="p.desc" class="strip-desc" v-html="richDesc(p.desc)"></p>
+          </div>
         </div>
       </div>
     </div>
@@ -142,10 +144,12 @@ const glyphOf = (slot: SkillSlotKey) => SKILL_KEYS[slot]?.glyph ?? '—'
 
 .strips {
   display: flex;
-  gap: 1px;
+  gap: var(--strip-gap);
   padding: 1px;
   background: var(--line-1);
   border: 1px solid var(--line-1);
+  --strip-gap: 1px;
+  --grow: 6;
 }
 
 .strip {
@@ -158,7 +162,7 @@ const glyphOf = (slot: SkillSlotKey) => SKILL_KEYS[slot]?.glyph ?? '—'
 }
 
 .strip.on {
-  flex-grow: 6;
+  flex-grow: var(--grow);
   background-color: var(--bg-2);
   background-image: var(--panel-texture);
   background-size: cover;
@@ -226,11 +230,12 @@ const glyphOf = (slot: SkillSlotKey) => SKILL_KEYS[slot]?.glyph ?? '—'
 }
 
 .strip-body {
+  --body-pad: 16px;
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 16px 20px;
+  padding: 0 var(--body-pad) 20px;
 }
 
 .strip-effect {
@@ -317,6 +322,30 @@ const glyphOf = (slot: SkillSlotKey) => SKILL_KEYS[slot]?.glyph ?? '—'
   .strips {
     align-self: stretch;
     min-height: clamp(430px, 30vw, 600px);
+    container-type: inline-size;
+  }
+
+  .strip-body {
+    overflow: hidden;
+  }
+
+  .strip-body-inner {
+    flex: none;
+    width: calc(
+      (100cqw - (var(--tiers) - 1) * var(--strip-gap)) * var(--grow) / (var(--tiers) + var(--grow) - 1) -
+        var(--body-pad) * 2
+    );
+  }
+
+  .strip.on .strip-head {
+    overflow: hidden;
+  }
+
+  .strip.on .strip-name {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 

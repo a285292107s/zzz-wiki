@@ -254,6 +254,16 @@ transform: scale({zoom}) scaleX({flipH ? -1 : 1})
 **觉醒区界面件**：`…Text.webp` 拉丁名美术字当铭牌（左下、按高度定尺寸、`opacity .66`，不承担信息）；
 `ASA_01–06` 作档位序号牌；`EF_BG` 作展开态暗纹（导入时裁左 5.75%）。
 
+**觉醒区竖条切换**：展开靠 `.strip` 的 `flex-grow` 过渡（`--grow`），面板文字必须按**展开后的最终宽度**排版
+（`.strip-body-inner` 用 `100cqw` 按 `--tiers` / `--grow` 反算，再减左右内边距），否则动画期间每帧重新换行、
+垂直居中跟着重算，文字会抖一下。公式读 `--tiers` / `--grow` / `--strip-gap` / `--body-pad` 四个输入，并假设
+`.strip` 的 flex 基线是 `1 1 0`——改其中任何一个都要同步这条公式；`.strip-body` 的 `overflow: hidden`
+负责裁掉展开中的溢出内容。
+
+切换**只做面板展开，文字不做入场动画**：淡入上浮、逐行错峰、遮罩扫描三版都试过，观感生硬，2026-12 全部撤掉。
+不要再给 `.strip-effect` / `.gate` / `.strip-desc` 加入场动画——内容随展开被裁切露出已经是唯一的动效；
+富文本（`richDesc` 的内联 `<span>`/`<img>`）也不要做逐行拆 DOM。
+
 **壁纸**
 
 - 页面地面：`page-bg.webp`（1920×1231，q90 / 97KB）经 `tokens.css` 的 `--page-bg-image`，由 `base.css` 的
