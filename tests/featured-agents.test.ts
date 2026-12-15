@@ -297,6 +297,18 @@ describe('buildFeaturedCards', () => {
     expect(cards[0]!.elementColor).toBe('')
   })
 
+  it('按当前语言展示职业和阵营，保留特殊属性，缺少资料时不猜测', () => {
+    const list = [
+      makeItem(1011, { element: 203, type: 2, camp: 1, camp_name: 'Cunning Hares', icon: 'IconRoleGeneral01' }),
+      makeItem(1051, { element: 202, special_element: 'Frost' }),
+    ]
+    const cards = buildFeaturedCards(seed, list, undefined, undefined, undefined, 'en')
+    expect(cards[0]!.traits.map((trait) => trait.value)).toEqual(['Electric', 'Stun', 'Cunning Hares'])
+    expect(cards[0]!.portrait[0]).toContain('/character/thumb/IconRoleGeneral01.webp')
+    expect(cards[1]!.traits).toEqual([{ key: 'element', value: 'Frost', icon: expect.stringContaining('IconFrost') }])
+    expect(buildFeaturedCards(seed, null)[0]!.traits).toEqual([])
+  })
+
   it('空名录给出空结果', () => {
     expect(buildFeaturedCards(seed, [])).toEqual([])
   })

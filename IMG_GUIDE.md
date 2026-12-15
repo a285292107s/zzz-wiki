@@ -49,9 +49,9 @@
 
 | 画幅 | 比例 | 消费方 |
 |---|---|---|
-| `9:16` | 9:16 | **母版**：代理人名录卡片、详情页移动端头图（≤860）、首页牌堆常态（读 `pool`） |
+| `9:16` | 9:16 | **母版**：代理人名录卡片、详情页移动端头图（≤860）、首页窄屏（读 `pool`） |
 | `3:4` / `1:1` / `4:3` / `16:9` | 标准 | 预留画幅：当前无页面消费；工具可调、`getFraming` 可取 |
-| `hero` | ≈2.8:1（非标准） | 详情页桌面横幅（>860）；首页飞行「起飞前变形」的目的地 |
+| `hero` | ≈2.8:1（非标准） | 首页与详情页的桌面横幅（>860） |
 
 `hero` 不是标准比例，但桌面横幅把它定死了：≥1200 视口下 `.ahead` 的盒高 = 栏宽/2.8，盒比恒为 2.8:1，
 与校准表 hero 画幅、`/calibrate` 的成品预览同比例——「校准里看到什么，页面上就是什么」。窄于 1200 的桌面窗口
@@ -119,8 +119,7 @@ transform: scale({zoom}) scaleX({flipH ? -1 : 1})
   缩略图显示镜像后的成品。页面与工具共用 `cameraRect.ts` 的 `framingTransform()` 生成同一个 transform。
 - **翻转 + 横向平移**：`originX` 是源侧窗口中心；CSS 的镜像原点经 `framingOriginX()` 换算
   （见 §3.2 注），预览、缩略图、详情页与飞行目的地都调同一个函数，社交卡因是 `.mjs` 构建脚本内联同公式。
-- **首页牌堆**：`pool` 条目随 `modes['9:16'].flipH` 派生；起飞前变形的两个状态都是「`scale` + `scaleX` 两个
-  函数」，卡片与 hero 朝向不同时看到的是翻面过渡，而不是矩阵插值出的旋转/压扁。
+- **首页牌堆**的两个画幅可独立翻转，选择规则见 §4。
 
 ### 3.6 hero 为什么单独一个画幅
 
@@ -129,16 +128,14 @@ transform: scale({zoom}) scaleX({flipH ? -1 : 1})
 - **取景参数照用**：hero 与其它画幅共用 `pos / posY / zoom / originX / originY`，校准工具同样给缩放手柄。
   定死的是**画幅比（2.8:1）**，不是取景大小——缩放只收窄取景窗，盒比不变。多数 hero 源图窄于 2.8:1，
   横向平移由缩放后的 `originX` 承担（`zoom=1` 时没有横向余量）。
-- **缩放必须一起进飞行目的地**：首页飞行起飞前的原地变形会切到 hero 取景，`zoom / originY` 必须与降落端
-  （`AgentHead` 桌面横幅）完全一致；漏一项，交接处就是「该缩放倍数」的尺度跳。实现处是
-  `src/utils/deckFraming.ts` 的 `DeckDestination`。当初为什么只平移、后来又为什么放开，见
+- **首页与详情页的桌面横幅共用取景**，两端的缩放和原点必须一致，否则过渡时角色会突然变大或移位。缩放规则见
   [决策记录 0031](./docs/decisions/0031-hero-framing-zoom.md)（取代 [0013](./docs/decisions/0013-multi-aspect-framing.md)
   的「hero 只平移」一条）。
 
 ### 3.7 存放形状与读取口
 
 存于 `src/data/featured-pool.json`：`calibrated[id]` 记 `inPool` 与按画幅分的 `modes`；顶层 `pool` 是
-`inPool=true` 角色的 **9:16 取景派生值**（首页「今日角色」读它，工具保存时同步派生）。形状的单一事实源是
+`inPool=true` 角色的 **9:16 取景派生值**（用于首页选片和窄屏取景，工具保存时同步派生）。形状的单一事实源是
 `src/domain/featuredPool.ts`，本文不复述字段定义：
 
 ```jsonc
@@ -166,39 +163,24 @@ transform: scale({zoom}) scaleX({flipH ? -1 : 1})
 运行时唯一读取口是 `src/data/heroCalibration.ts`：`getCardFraming(id)`（9:16）、`getHeroFraming(id)`（hero）、
 `getFraming(id, mode)`（任选画幅）。三个访问器都带可选的 `flipH`；缺项返回 `null`，调用方回落居中取景，页面不破。
 **新页面**先定展示格画幅再选访问器，把取景参数透传成 CSS 自定义属性/内联样式（transform 用
-`utils/cameraRect` 的 `framingTransform()`，不要手写 `scale`/`scaleX` 字符串，否则牌堆的起飞前变形会退化成矩阵
-插值）；不要手抄参数，也不要把 9:16 那套套到所有画幅——源图比画幅窄时 `pos` 无效、纵向得靠 `posY`。
+`utils/cameraRect` 的 `framingTransform()`，不要手写 `scale`/`scaleX` 字符串）；不要手抄参数，也不要把 9:16 那套套到所有画幅——源图比画幅窄时 `pos` 无效、纵向得靠 `posY`。
 
 ## 4. 首页「今日角色」牌堆（`FeaturedDeck`）
 
-**一次一张**，装在同一个 hairline 装裱框里：立绘（生日当天右上角挂飘带）→ 标本签（编号/属性/中英名）→ 座次 +
-刻度。信息一律在**图下**，不叠在画面上（作品不被遮挡）——唯一例外是生日飘带。两个断点各取一个画幅：
+立绘下方显示姓名、属性、职业、阵营和头像选择器。只有生日飘带叠在画面上。
 
-| 断点 | 画幅 | 规则 |
+| 断点 | 画幅 | 校准来源 |
 |---|---|---|
-| 桌面（>860） | `aspect-ratio: 2.36`（首页横幅版式比例） | 宽度 `min(栏宽, clamp(240px, 44vh, 500px) × 2.36)` 并居中；`cover` 填满（源图比例 1.6–3.0，不总是整幅）；取景由 9:16 母版参数控制 |
-| 手机（≤860） | `aspect-ratio: 4 / 5` | 高度 `clamp(360px, 68vh, 620px)`（`--deck-portrait-h`）、宽度 `min(100%, 上限 × 0.8)`；加高度上限是为了**整块牌堆能同屏**——纯按 4:5 在 768 档算出 705×881，比 1024 高的平板视口还高，标本签与刻度永远看不到 |
+| 桌面（>860） | 2.8:1 | 从首帧起使用图库的 `hero` 横幅校准，缺失时回退到角色的竖图参数 |
+| 窄屏（≤860） | 4:5 | 使用 `pool` 中由 9:16 母版派生的参数 |
 
-实现约束：
-
-- **两个断点都吃 `pool`**（`inPool=true` 角色的 9:16 母版派生值），不按画幅另存一套；与名录卡片、详情页移动端
-  头图同一套相对构图。
-- **起飞前「取景变形」只对桌面有意义**（首页牌堆 → 详情头图的共享元素飞行）：变形的目标值是桌面详情页 hero
-  横幅的取景（`pos` / `posY` / `zoom` / `originX` / `originY`）。窄屏（≤860）详情头图复用**同一份** 9:16 母版校准，目的地取景本就等于
-  卡片自己的取景——此时变形到中性态反而把画推离目的地：实测 390×844 可见源图纵向区间从 `0–0.7722` 变成
-  `0–1.0`，交接处凭空多出 `1/zoom ≈ 1.295×` 的尺度错位。故窄屏**不做变形**（`src/utils/deckFraming.ts`），
-  让画保持校准取景飞过去，交接零错位。
+- 桌面画框宽高比取自图库的 `modeAspect('hero')`。只同步参数而沿用其他比例，会改变 `cover` 裁切范围。进入详情时保持当前画幅的取景与朝向。
 - **双形态角色跟随所选形态**：佩洛伊斯（1551）的卡面取图与详情页 hero 共用同一份选择（`useHeroForm` 的模块级
   ref + localStorage，切换入口在**设置页** `/settings`）——即 `heroFileForForm(id, heroForm)`。非双形态角色回落
   裸名 `Mindscape_{id}_2`。卡片与降落端同图，共享元素飞行不会出现「卡片上的女性版溶解成男性版」。形态只在设置页
   可改，回首页/名录必是重新挂载，故首屏预热取到的就是正确形态。
-- **比例与高度上限不打架**：装裱宽度取 `min(栏宽, 高度上限 × 2.36)`，高度上限由消费方覆写——首页现在是
-  `clamp(220px, calc(100dvh − 506px), 620px)`（短视口另有一档），详情页无关。直接铺满栏宽会把 2.36 压成 2.7:1
-  （上下被裁）；宽度不定死又会被 `aspect-ratio + min-height` 以高反推宽（320 视口横向溢出 20px，违反
-  WCAG 1.4.10，`reflow-spacing` 审计在盯）。
 - **居中不需要任何测量**：一次只展示一张，槽位绝对定位在 `left: s·100%`，轨道只平移 `−active·100%`。
-- **头图档位交给 srcset**：桌面取景框最宽 1463 CSS px（620 × 2.36，即 `DECK_MAX_WIDTH`）× 逐图 `zoom`
-  （1.05–1.49）⇒ 绘制宽约 1536–2180 CSS px，候选链 `hero/card(800w) + hero/wide(1600w) + 原图` → CDN 兜底。
+- **头图档位交给 srcset**：桌面取景框宽度上限与 `DECK_MAX_WIDTH` 保持一致，候选链 `hero/card(800w) + hero/wide(1600w) + 原图` → CDN 兜底。
   手机竖幅会把超宽源图放大取中段，故 `sizes` 用「等效源宽」520px 而非布局宽（350px）：DPR1 → card、
   DPR2/3 → wide，避免落回 ~350KB 原图（见 `useFeaturedAgents.deckSizes`）。不走 `mobile/`（那是详情页窄屏专用）。
 - **切卡动效克制**：轨道平移 `--t-med`；图下标本签按 `:key="active"` 重挂、`--t-fast` 轻淡入（reduced-motion 由
@@ -242,7 +224,7 @@ transform: scale({zoom}) scaleX({flipH ? -1 : 1})
 
 | 位置 | 画幅 / 尺寸 | 取景与回退 |
 |---|---|---|
-| 首页「今日角色」 | 2.36:1 / 4:5 | `pool` 派生参数；srcset 档位 + 预热；生日飘带见 §4 |
+| 首页「今日角色」 | 2.8:1 / 4:5 | 桌面 `hero` 校准、窄屏 `pool` 派生参数；srcset 档位 + 预热；生日飘带见 §4 |
 | 详情页 `AgentHead` | ≤430：4:5；431–860：高 `clamp(260px,42vh,420px)`；>860：hero 2.8:1 | 移动端 9:16 母版（`getCardFraming`）、桌面 hero（`getHeroFraming`），各用自己画幅的 `flipH`；未校准回落居中；双形态按 `heroFileForForm`，两形态共用同一套取景参数（切换形态后构图可能略有偏移）；移动端图与文分离（信息落到图下，不再叠字） |
 | 代理人名录卡片（`/agents`） | 9:16，格宽 `minmax(156px,1fr)`（≤480 降 130px） | `getCardFraming` + `framingTransform`；档位 `heroGridSources`（DPR<1.5 取 `card`、≥1.5 取 `wide`，其后原图 → CDN）；立绘缺失留 `--bg-0` 空底、**不拿名录图标垫底**（立绘与图标都在本地；真缺时垫 179×64 横幅比空底更违和，见 [0012](./docs/decisions/0012-agents-view-switch-on-page.md)） |
 | 潜能影像觉醒立绘 | 4:5，高 `clamp(430px,30vw,600px)`；≤1023 单列、框宽封顶 380px | 横构图 `object-fit: cover` + `object-position: {pos}% 50%`：cover 只裁左右，`pos` 是唯一变量，**不需要第二套 pos/zoom 校准公式**；`src/data/awaken-crops.json` 逐图设 `pos`（缺省 50），渲染在 `PotentialCinemaGroup.vue`，换图或改框比例后目检重调 |
@@ -335,9 +317,7 @@ transform: scale({zoom}) scaleX({flipH ? -1 : 1})
 - **`card`（≤800px / q68）**：窄屏取景框 100vw（390 宽 → 350 CSS px）× 逐图 `zoom` ≤1.49 ⇒ 绘制 ≤448 CSS px，
   DPR2 需求 ~897px（留余量）；同日兼作详情页 `og:image`（800px 的 16:9 派生图天然适合卡片，见
   `generate-route-html.mjs`）。
-- **`wide`（≤1600px / q72）**：桌面取景框最宽 = 高度上限 620px × 2.36 = **1463 CSS px**，乘逐图 `zoom`
-  （1.05–1.49）⇒ 绘制宽 1536–2180 CSS px（上界场景）；1920×1080 桌面实际取景框 1355、该场景 `zoom` ≈1.28
-  ⇒ 需求约 1734，1600 略欠、浏览器在该档会落回原图（1920w 起）。两档规格由 `scripts/build/hero-cards.mjs`
+- **`wide`（≤1600px / q72）**：桌面取景框最宽 **1463 CSS px**，高像素密度下浏览器可选择原图。两档规格由 `scripts/build/hero-cards.mjs`
   的头注推导（**档位规格是展示格的函数，改布局必须重算**）。
 - **`mobile`（≤1400px / q62）**：详情页 hero 在手机上可见窗仅 ~350 CSS px（cover 缩放后等效需求 ~1300px），原图
   超采 2–4 倍。前端按视口选路（`AgentHead.vue` + `useMediaQuery('(max-width: 860px)')`，setup 期同步求值以免

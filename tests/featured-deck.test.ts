@@ -5,6 +5,7 @@ import { mount } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
 import FeaturedDeck from '@/components/home/FeaturedDeck.vue'
 import type { FeaturedCard } from '@/composables/useFeaturedAgents'
+import { framingTransform } from '@/utils/cameraRect'
 import { getHeroFraming } from '@/data/heroCalibration'
 
 /** 造 N 张卡（结构同 buildFeaturedCards 的输出，只留测试关心的字段）
@@ -17,6 +18,8 @@ function cards(n: number, birthdayIdx: number[] = [], flipH = false): FeaturedCa
     name: `角色${i + 1}`,
     en: `Agent ${i + 1}`,
     element: '冰',
+    traits: [{ key: 'element', value: '冰', icon: null }],
+    portrait: ['/data/img/character/thumb/IconRoleGeneral01.webp'],
     elementColor: '#5ac8fa',
     srcs: [{ src: `/data/img/hero/mobile/Mindscape_${1000 + i}_2.webp` }],
     pos: '50%',
@@ -108,7 +111,7 @@ describe('FeaturedDeck 结构与无障碍', () => {
   it('每张角色卡恰好一个 slide、一个链接，槽位按百分比排布（不需要测量）', async () => {
     const wrapper = await mountDeck(4)
     const slides = wrapper.findAll('.deck-slide')
-    const links = wrapper.findAll('a')
+    const links = wrapper.findAll('.deck-slide a')
     expect(slides).toHaveLength(4)
     expect(links).toHaveLength(4)
     expect(links.map((l) => l.attributes('href'))).toEqual([
@@ -153,7 +156,7 @@ describe('FeaturedDeck 结构与无障碍', () => {
 
   it('非活动卡不进 Tab 序列；活动卡标 aria-current', async () => {
     const wrapper = await mountDeck(4)
-    const links = wrapper.findAll('a')
+    const links = wrapper.findAll('.deck-slide a')
     expect(links[0]!.attributes('tabindex')).toBeUndefined()
     expect(links[0]!.attributes('aria-current')).toBe('true')
     for (const l of links.slice(1)) {
@@ -209,12 +212,10 @@ describe('FeaturedDeck 结构与无障碍', () => {
 
   it('标本签在图下、只渲染当前卡：换卡后内容与座次同步（读屏仍拿 slide 的可访问名）', async () => {
     const wrapper = await mountDeck(4)
-    // 全组件只有一份标本签（4 张卡不各留一份），且对辅助技术隐藏（信息已由 slide 提供）
     const labels = wrapper.findAll('.deck-label')
     expect(labels).toHaveLength(1)
-    expect(labels[0]!.attributes('aria-hidden')).toBe('true')
-    expect(labels[0]!.find('.no').text()).toBe('01')
-    expect(labels[0]!.find('.el').text()).toBe('冰')
+    expect(labels[0]!.find('.deck-name').attributes('href')).toBe('/agents/1000')
+    expect(labels[0]!.find('.trait dd').text()).toBe('冰')
     expect(labels[0]!.find('.name').text()).toBe('角色1')
     expect(labels[0]!.find('.en').text()).toBe('Agent 1')
     expect(wrapper.find('.deck-count').text()).toBe('01 / 04')
@@ -223,7 +224,7 @@ describe('FeaturedDeck 结构与无障碍', () => {
     await wrapper.find('.deck-viewport').trigger('keydown', { key: 'ArrowRight' })
     const after = wrapper.find('.deck-label')
     expect(after.find('.name').text()).toBe('角色2')
-    expect(after.find('.no').text()).toBe('02')
+    expect(after.find('.deck-name').attributes('href')).toBe('/agents/1001')
     expect(wrapper.find('.deck-count').text()).toBe('02 / 04')
   })
 
@@ -246,14 +247,14 @@ describe('FeaturedDeck 结构与无障碍', () => {
 
   it('缺名录真值时按占位条渲染（名字未到达不跳变）', async () => {
     stubLayout()
-    const blank = cards(2).map((c) => ({ ...c, name: '', en: '', element: '' }))
+    const blank = cards(2).map((c) => ({ ...c, name: '', en: '', element: '', traits: [] }))
     const wrapper = mount(FeaturedDeck, { props: { cards: blank }, global })
     await wrapper.vm.$nextTick()
     const label = wrapper.find('.deck-label')
     expect(label.find('.name').exists()).toBe(false)
     expect(label.find('.name-bar').exists()).toBe(true)
     expect(label.find('.en-bar').exists()).toBe(true)
-    expect(label.find('.no').text()).toBe('01')
+    expect(wrapper.find('.deck-count').text()).toBe('01 / 02')
   })
 
   it('单卡池：不渲染刻度、拖拽无意义（槽位恒为 0）', async () => {
@@ -386,17 +387,26 @@ describe('FeaturedDeck 拖拽吸附', () => {
   })
 })
 
-describe('FeaturedDeck 起飞前取景变形（窄屏不做）', () => {
-  /** 取第一张卡的 <img> 内联取景（figureStyle 的输出直通 HollowImage 的 img-style）。
-   *  真正的「变形中」判定逻辑在 utils/deckFraming（纯函数，见 deck-framing.test.ts）；
-   *  这里只验组件把窄屏判定接对了：jsdom 无 startViewTransition，
-   *  编排根本起不来（canArmDeckFlight 恒 false），故断言的是**常态取景**这一条。 */
+describe('FeaturedDeck 首页取景', () => {
   function figureStyleOf(wrapper: DeckWrapper, slot = 0): Record<string, string> {
     const imgs = wrapper.findAllComponents({ name: 'HollowImage' })
     return (imgs[slot]!.props('imgStyle') ?? {}) as Record<string, string>
   }
 
-  it('常态：卡片用自己那张图的校准取景（pos/originY/zoom 原样上屏）', async () => {
+  it('横幅首帧读图库 hero，窄屏使用同一角色的竖图参数', async () => {
+    const card = { ...cards(1)[0]!, id: 1601 }
+    const hero = getHeroFraming(card.id)!
+    for (const narrow of [false, true]) {
+      mockMatchMedia(narrow)
+      const wrapper = mount(FeaturedDeck, { props: { cards: [card] }, global })
+      const style = figureStyleOf(wrapper)
+      expect(style.objectPosition).toBe(narrow ? card.pos : `${hero.pos} ${hero.posY}`)
+      expect(style.transform).toBe(narrow ? 'scale(1.2) scaleX(1)' : framingTransform(hero))
+      wrapper.unmount()
+    }
+  })
+
+  it('缺横幅时使用竖图校准', async () => {
     mockMatchMedia(false)
     const wrapper = await mountDeck(4)
     const st = figureStyleOf(wrapper)

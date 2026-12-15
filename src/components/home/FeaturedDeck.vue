@@ -1,39 +1,5 @@
 <script setup lang="ts">
-/* ============================================================
- * FeaturedDeck — 首页「今日角色」标本陈列（一次一张，横向牌堆）。
- *
- * 构图（一个 hairline 装裱框内：立绘 → 标本签 → 座次/刻度）：
- *   标本签＝编号 · 属性 · 中英名；当天生日那张另在**画面右上角**挂一条「生日」飘带；
- *   桌面：2.36:1 超宽标本板（Mindscape 全景原生比例），整幅展示不裁上下；
- *         装裱宽度 = min(栏宽, 高度上限 × 2.36) 并居中 —— 大屏上「比例」与「44vh 高度
- *         上限」不再互相打架（直接铺满栏宽会把 2.36 压成 2.7:1，上下要被裁掉）。
- *   手机：4:5 竖幅。超宽全景放进横框只露一条横带，还容易被信息条压掉半个画面；
- *         竖幅下同一套 pos/zoom/originX/originY（本就是为竖框校准的）收进更多角色本体，
- *         纵向取景与桌面完全一致（都是「源高 / zoom」那一档），只是横向上下文更少。
- *   信息一律在**图下**（标本签）：作品不被遮挡，两种断点结构一致。唯一例外是生日飘带
- *   （压画面右上角的角标，只挂在当天生日那张）——它刻意放在共享元素（.deck-item）**之外**，
- *   故不进飞行快照；并声明 data-vt-block 随整页退场一起收走。三条约束与取舍见下方 .deck-ribbon。
- *
- * 手感对齐 flutter 的 PageView：跟手 1:1 拖动、两端橡皮筋阻尼、松手吸附到最近一张；
- * 整卡点击进详情。纯数字逻辑在 src/utils/deckGesture.ts（可单测），
- * 这里只管 DOM / 指针 / 过渡。
- *
- * 布局模型（**静止态不需要任何测量** —— 整栏宽单卡的最大好处）：
- *   一次只展示一张，槽位 s 绝对定位在 `left: s·100%`，轨道只需按活动槽位平移：
- *       轨道位移 = −活动槽位·100%（基位移，百分比） + 跟手量（px，仅拖动中非零）
- *   槽位 0 的左缘天然对齐取景框内容左缘，故不存在「半个槽宽 / 偏移父级 / 百分比取整」
- *   这一类只在「多卡并排 + 露邻卡」时才出现的问题。
- *   **不露邻卡**：静止时邻卡整张在框外，故逐槽位不叠 scale/opacity/z-index —— 拖动中
- *   只有轨道一个元素在位移/合成，4 张卡是静态槽位（少 3 个常驻合成层与每帧 4 次样式补丁）。
- *   取景框宽只在**按下那一刻**量一次，用途仅剩「把跟手 px 折算成槽位数」。
- *
- * 三态（缺一不可）：
- *   ① 跟手：dragX 有值 → 过渡关闭，位移逐帧跟随指针（CSS 过渡会拖后腿）
- *   ② 松手：吸附到整数槽位，过渡打开，位移平滑收敛
- *   ③ 落定：dragX 归零、active 换成新槽位；基位移与跟手量都归零，画面不跳
- * ============================================================ */
-
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { FeaturedCard } from '@/composables/useFeaturedAgents'
 import { prefetchDetail } from '@/composables/useDetailPrefetch'
 import {
@@ -44,7 +10,6 @@ import {
   armDeckFlight,
   canArmDeckFlight,
   consumeDeckCard,
-  deckFlightArmed,
   deckNavigate,
   disarmDeckFlight,
 } from '@/utils/viewTransition'
@@ -121,7 +86,6 @@ onMounted(() => {
       if (!entries.some((e) => e.isIntersecting)) return
       io.disconnect()
       mounting.value = true
-      // 序列总时长（最后一枚刻度 590ms 延迟 + 340ms）之后摘类：交还常态样式
       mountTimer = window.setTimeout(() => {
         mounting.value = false
       }, 1200)
@@ -274,12 +238,6 @@ function goTo(index: number): void {
   settleTo(index)
 }
 
-/** 点击闸门 + 起飞前编排的接管点（**捕获阶段**：必须跑在 vue-router 的链接处理器之前，
- *  否则 RouterLink 先 preventDefault 并 push，我们连拦的机会都没有）。
- *  三件事按序判定：
- *    ① 拖拽尾随的那一次 click 拦掉（拖动过松手不该跳详情）
- *    ② 修饰键点击（⌘/Ctrl/Shift/Alt、中键）一律放行 —— 那是「新标签打开」的正常语义
- *    ③ 其余普通左键点击活动卡：接管，先演整页退场 + 原地取景变形，落定后再 push */
 function onClickCapture(e: MouseEvent): void {
   if (suppressClick) {
     suppressClick = false
@@ -288,41 +246,21 @@ function onClickCapture(e: MouseEvent): void {
     return
   }
   if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-  const link = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('.deck-item')
+  const link = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('.deck-item, .deck-name')
   if (!link) return
   const card = props.cards.find((c) => c.to === link.getAttribute('href'))
   if (!card || !canArmDeckFlight()) return
-  // 接管：既拦默认导航，也拦 vue-router 的处理器（本次点击由我们编排完再 push）
   e.preventDefault()
   e.stopPropagation()
   void flyWithPreflight(card.to)
 }
 
-/* ---------- 起飞前编排：整页退场 + 原地变形 ----------
- * 用户点开某张卡时不再立刻跳页，而是：
- *   ① 整页可视区块自上而下依次退场（chrome 收集器按 `data-vt-block` 声明）
- *   ② 同一时间，那张画**在原地**把取景从「牌堆校准」变形到「目的地取景」
- *   ③ 两者都落定，才 push 导航 → 共享元素飞行
- * 为什么值得多花这 ~500ms：飞行中的两层是位图快照，浏览器只插值几何 —— 两端取景不同
- * 就只能靠交叉溶解交接，落地那一刻会出现约等于 zoom 倍的尺寸跳（1.2–1.49×）。
- * 把「取景变化」挪到起飞前在活的 DOM 上做，飞行就只剩纯几何位移，两层内容尺度一致。
- */
-/** 取景变形中：图的内联取景切到「目的地取景」（neutral），由 CSS transition 平滑过去 */
-const morphing = ref(false)
-
-/** 窄屏（≤860，与全站同一断点）：起飞前**不做取景变形**。
- *  推理与实测数据收在 utils/deckFraming 的文件头（那里是定义处）：变形的目标值是
- *  「桌面详情页的取景」，而窄屏详情头图复用同一份 pos/zoom/originY，目的地取景本就等于
- *  卡片自己的取景 —— 切中性态反而引入 1.295× 的纵向尺度错位（恰等于该图 zoom）。
- *  用 useMediaQuery：setup 期同步求值 + 跟随视口变化。 */
 const narrow = useMediaQuery('(max-width: 860px)')
 
-/** 图的取景样式（纯逻辑在 utils/deckFraming，可单测）：目的地＝该角色详情页 hero 的 hero 画幅校准 */
 function figureStyle(slot: number): Record<string, string> {
   return deckFigureStyle(
     props.cards[slot],
     getHeroFraming(props.cards[slot]?.id) ?? undefined,
-    morphing.value,
     narrow.value,
   )
 }
@@ -331,26 +269,10 @@ function heroZoom(slot: number): number {
   return getHeroFraming(props.cards[slot]?.id)?.zoom ?? 1
 }
 
-/** 编排被撤销（用户改主意 / 导航失败）时把取景平滑回常态 ——
-  *  不然牌堆会停在「目的地取景」上，而这一趟根本没飞出去 */
-watch(deckFlightArmed(), (active) => {
-  if (!active) morphing.value = false
-})
-
-/** 点击入口：只在「能编排」时接管，其余一律放行 —— 修饰键（新标签打开）永远放行 */
 async function flyWithPreflight(to: string): Promise<void> {
-  morphing.value = true
   const result = await armDeckFlight(to)
-  if (result === 'cancelled') {
-    // 用户中途点了别处：退场已由守卫撤销，这里绝不能再补一次导航盖掉他的新去向
-    morphing.value = false
-    return
-  }
-  if (result === 'unavailable') {
-    // 编排根本没起来（不支持 / 没声明区块）：这次点击已被我们拦下，得自己补一次导航
-    disarmDeckFlight()
-    morphing.value = false
-  }
+  if (result === 'cancelled') return
+  if (result === 'unavailable') disarmDeckFlight()
   await deckNavigate(to)
 }
 
@@ -382,7 +304,7 @@ function labelOf(card: FeaturedCard | undefined): string {
   if (!card) return t.value.common.pendingName
   const parts = [card.name || card.en || t.value.common.pendingName]
   if (card.no) parts.push(fmt(t.value.common.noLabel, { n: card.no }))
-  if (card.element) parts.push(card.element)
+  parts.push(...card.traits.map((trait) => trait.value))
   if (card.isBirthday) parts.push(t.value.home.birthday)
   return parts.join(' · ')
 }
@@ -403,9 +325,6 @@ onBeforeUnmount(() => {
 <template>
   <!-- 单根节点（挂 v-reveal 之类的指令时需要）；入场编排由本组件自持，见 is-mounting -->
   <div class="featured-deck" :class="{ 'is-mounting': mounting }">
-    <!-- 装裱：立绘、标本签、座次共处一个 hairline 框（2px 圆角，同全站语言）。
-         宽度取 min(栏宽, 高度上限 × 2.36) 并居中：超宽屏不留单侧空档，
-         2.36 构图也不会被「铺满栏宽」压成 2.7:1（那会裁掉上下）。 -->
     <div ref="frame" class="deck-frame">
       <div
         ref="viewport"
@@ -509,35 +428,36 @@ onBeforeUnmount(() => {
         </svg>
       </div>
 
-      <!-- 标本签 + 座次：整块参与「整页退场 / 逐条入场」（data-vt-block），
-           退场时与其它区块一起自上而下收走；那张画的取景变形由 .deck-figure 承担 -->
       <div class="deck-meta" data-vt-block>
-        <!-- 标本签：编号 · 属性 · 中英名（图下，不压画面；生日标记是画面上那条飘带，不在这里）。
-             内容是当前卡的**镜像**（同样的信息已由 slide 的 aria-label 给出），故 aria-hidden，
-             免得读屏把同一批信息播两遍；:key 换卡重挂触发一次轻淡入（reduced-motion 由
-             base.css 的全局规则压成 0.01ms）。名录未就绪时按条形占位，行盒同高不跳变。 -->
-        <p :key="active" class="deck-label" aria-hidden="true">
-          <span class="no mono">{{ current?.no ?? '--' }}</span>
-          <span
-            v-if="current?.element"
-            class="el mono"
-            :style="current?.elementColor ? { color: current.elementColor } : undefined"
-          >{{ current!.element }}</span>
-          <template v-if="current?.name">
-            <span class="name">{{ current!.name }}</span>
-            <!-- 第二行是英文档案名（标本签的拉丁副题）。主名本身就是英文时不再重复印一遍。 -->
+        <div v-if="current" :key="current.id" class="deck-label">
+          <RouterLink
+            v-if="current.name"
+            class="deck-name"
+            :to="current.to"
+            @click.capture="onClickCapture"
+            @pointerenter="warmDetail(active)"
+            @focus="warmDetail(active)"
+          >
+            <span class="name">{{ current.name }}</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 14 14 2M3 2h11v11" stroke="currentColor" stroke-width="1.5" />
+            </svg>
             <span v-if="decorEn" class="en mono">{{ decorEn }}</span>
-          </template>
-          <template v-else>
-            <span class="bar name-bar" />
-            <span class="bar en-bar" />
-          </template>
-        </p>
-
-        <!-- 座次 + 角色选择：APG 的 "Grouped" 形态 —— 每个选择器是 button、
-             当前项标 aria-disabled=true（而非 HTML disabled，读屏仍能读到并据此定位）。
-             没做自动轮播，故不需要暂停按钮（APG 只对 autoplay 要求它）。
-             读数只作视觉陈列（aria-hidden）：位置信息由刻度的可访问名与轮播的 aria-live 承担。 -->
+          </RouterLink>
+          <div v-else class="placeholder" aria-hidden="true">
+            <span class="name-bar" />
+            <span class="en-bar" />
+          </div>
+          <dl v-if="current.traits.length" class="traits">
+            <div v-for="trait in current.traits" :key="trait.key" class="trait">
+              <dt>{{ t.list[trait.key] }}</dt>
+              <dd>
+                <img v-if="trait.icon" :src="trait.icon" width="22" height="22" alt="" />
+                {{ trait.value }}
+              </dd>
+            </div>
+          </dl>
+        </div>
         <div class="deck-pager">
           <span class="mono deck-count" :style="{ '--deck-dir': dir }" aria-hidden="true"><span :key="active" class="deck-count-num">{{ String(active + 1).padStart(2, '0') }}</span> / <span class="deck-count-total">{{ String(count).padStart(2, '0') }}</span></span>
           <span v-if="count > 1" class="deck-ticks" role="group" :aria-label="t.home.pickCharacter">
@@ -551,7 +471,9 @@ onBeforeUnmount(() => {
               :aria-controls="slideId(i)"
               :aria-label="fmt(t.home.position, { n: i + 1, label: c.name || c.en || t.common.pendingName })"
               @click.stop="goTo(i)"
-            />
+            >
+              <HollowImage :srcs="c.portrait" alt="" :fallback="c.no" />
+            </button>
           </span>
         </div>
       </div>
@@ -563,8 +485,7 @@ onBeforeUnmount(() => {
 /* ---------- 装裱 ---------- */
 
 .featured-deck {
-  --deck-max-h: clamp(240px, 44vh, 500px);
-  --deck-portrait-h: clamp(360px, 68vh, 620px);
+  --deck-portrait-h: 620px;
 }
 
 .featured-deck.is-mounting .deck-frame {
@@ -591,37 +512,8 @@ onBeforeUnmount(() => {
   animation-delay: 320ms;
 }
 
-.featured-deck.is-mounting .deck-label > :nth-child(3) {
-  animation-delay: 380ms;
-}
-
-.featured-deck.is-mounting .deck-label > :nth-child(4) {
-  animation-delay: 440ms;
-}
-
 .featured-deck.is-mounting .deck-count {
   animation: deck-piece-in 400ms var(--ease) 380ms both;
-}
-
-.featured-deck.is-mounting .deck-tick::before {
-  animation: deck-tick-in 340ms var(--ease) both;
-  transform-origin: left center;
-}
-
-.featured-deck.is-mounting .deck-tick:nth-child(1)::before {
-  animation-delay: 440ms;
-}
-
-.featured-deck.is-mounting .deck-tick:nth-child(2)::before {
-  animation-delay: 490ms;
-}
-
-.featured-deck.is-mounting .deck-tick:nth-child(3)::before {
-  animation-delay: 540ms;
-}
-
-.featured-deck.is-mounting .deck-tick:nth-child(4)::before {
-  animation-delay: 590ms;
 }
 
 .featured-deck.is-mounting .deck-ribbon {
@@ -673,17 +565,6 @@ onBeforeUnmount(() => {
   }
 }
 
-@keyframes deck-tick-in {
-  from {
-    opacity: 0;
-    transform: scaleX(0.25);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   /* 全局只归零时长、不归零延迟：显式清掉延迟，元素直接停在终态 */
   .featured-deck.is-mounting *,
@@ -694,7 +575,7 @@ onBeforeUnmount(() => {
 }
 
 .deck-frame {
-  width: min(100%, calc(var(--deck-max-h) * 2.36));
+  width: 100%;
   margin: 0 auto;
   border: 1px solid var(--line-1);
   border-radius: 2px;
@@ -708,9 +589,6 @@ onBeforeUnmount(() => {
     border-color: var(--line-2);
   }
 
-  .featured-deck:has(.deck-item:hover) .deck-label .no {
-    color: var(--amber);
-  }
 }
 
 /* ---------- 共享元素（首页卡 → 代理人详情页头图） ----------
@@ -731,9 +609,7 @@ onBeforeUnmount(() => {
   position: relative;
   overflow: hidden;
   width: 100%;
-  /* 2.36:1 = Mindscape 全景原生比例：整幅展示、不裁上下 */
-  aspect-ratio: 2.36;
-  max-height: var(--deck-max-h);
+  aspect-ratio: var(--deck-aspect);
   background: var(--bg-0);
   cursor: grab;
   user-select: none;
@@ -896,186 +772,158 @@ onBeforeUnmount(() => {
   object-fit: cover;
   object-position: center;
   transform-origin: 50% 50%;
-  /* 起飞前的「原地取景变形」：位移/缩放/取景/悬停微推近全在同一个 transition 里平滑过去。
-     常驻无副作用 —— 只有 morphing 那一刻内联取景才变，其余时候值不变就不触发过渡。
-     ⚠ 窄屏（≤860）下 figureStyle 不再切中性态（目的地取景与卡片相同，变形只会引入
-     1.295× 的纵向错位）：这几条 transition 在那儿就没有可插值的差值，等价于不存在。
-     ⚠ 四条必须写在**同一条规则**里：hover 那条若另写 transition 简写会把本条整体顶掉，
-     而点击恰恰总发生在 hover 状态下（实测踩过）。
-     ⚠ 取景三条**不能沿用全局 --ease**（强 ease-out）：实测它 420ms 的变形在 ~300ms
-     就"看起来停住了"，于是「退场还在收、画已经不动」——去程起飞前那段死档的真身。
-     换成缓入缓出的中段饱满曲线，整段准备期里画一直在变。 */
-  transition:
-    scale var(--t-zoom) var(--ease),
-    transform var(--vt-morph, 300ms) cubic-bezier(0.42, 0, 0.22, 1),
-    transform-origin var(--vt-morph, 300ms) cubic-bezier(0.42, 0, 0.22, 1),
-    object-position var(--vt-morph, 300ms) cubic-bezier(0.42, 0, 0.22, 1);
 }
-
-/* 悬停反馈：整幅轻微推近（1.5%）。不加 `.is-active` 限定 —— 拖动中邻卡会部分进画，
-   指针落在它上面时同样给反馈；静止时框外的卡本来就悬停不到。 */
-@media (hover: hover) {
-  .deck-item:hover .deck-figure img {
-    /* 只给值，不重写 transition：base 那条已经把 scale 一起列进去了（见上） */
-    scale: 1.015;
-  }
-}
-
-/* ---------- 标本签 + 座次（图下信息条） ---------- */
 
 .deck-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-col);
-  padding: 9px 14px 10px;
+  gap: 24px;
+  padding: 18px clamp(16px, 2vw, 34px);
   border-top: var(--rule);
-  background: var(--bg-0);
+  background: var(--bg-1) var(--paper-noise);
 }
 
 .deck-label {
   display: flex;
-  align-items: baseline;
-  gap: var(--space-inline);
+  flex: 1;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px clamp(24px, 4vw, 72px);
   min-width: 0;
-  /* 换卡时轻淡入（:key 重挂触发） */
-  animation: deck-label-in var(--t-fast) var(--ease) both;
+  animation: deck-piece-in var(--t-med) var(--ease) both;
 }
 
-@keyframes deck-label-in {
-  from {
-    opacity: 0;
-    transform: translateY(3px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.placeholder {
+  display: grid;
+  gap: 8px;
+  width: 130px;
 }
 
-.deck-label .no {
-  font-size: var(--fs-caption);
-  letter-spacing: 0.16em;
-  color: var(--ink-2);
+.name-bar,
+.en-bar {
+  height: var(--fs-section);
+  background: var(--bg-3);
 }
 
-.deck-label .el {
-  font-size: var(--fs-caption);
-  letter-spacing: 0.08em;
-  color: var(--ink-2);
+.en-bar {
+  height: var(--fs-micro);
+  width: 70%;
 }
 
-.deck-label .name {
-  font-family: var(--serif);
-  /* --fs-hero 的字面语义就是「首页人名」，这一行正是它唯一的用处 */
-  font-size: var(--fs-hero);
-  line-height: 1.2;
-  color: var(--ink-0);
+.deck-name {
+  display: grid;
+  grid-template-columns: minmax(0, auto) 16px;
+  gap: 4px 12px;
+  align-items: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
-.deck-label .en {
-  font-size: var(--fs-nano);
-  letter-spacing: 0.22em;
+.name {
+  font: 500 var(--fs-section)/1.2 var(--serif);
+  letter-spacing: 0.04em;
+}
+
+.deck-name svg {
+  color: var(--amber);
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.deck-name:is(:hover, :focus-visible) svg {
+  transform: translate(2px, -2px);
+}
+
+.deck-name .en {
+  grid-column: 1 / -1;
+  font-size: var(--fs-micro);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--ink-2);
-  white-space: nowrap;
+  color: var(--ink-1);
 }
 
-/* 名字占位条（名录未就绪时）：与真值行盒同高，交换不跳变 */
-.deck-label .bar {
-  display: block;
-  height: 12px;
-  background: linear-gradient(90deg, var(--bg-2) 0%, var(--bg-3) 50%, var(--bg-2) 100%);
-  background-size: 200% 100%;
-  animation: skel-pulse var(--t-skel) ease-in-out infinite;
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(18px, 2.3vw, 40px);
+  margin: 0;
+  padding-left: clamp(18px, 2.3vw, 40px);
+  border-left: 1px solid var(--line-2);
 }
 
-.deck-label .name-bar {
-  height: 21px;
-  width: 64px;
+.trait dt {
+  color: var(--ink-1);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
 }
 
-.deck-label .en-bar {
-  height: 17px;
-  width: 90px;
+.trait dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  font-size: var(--fs-body);
+}
+
+.trait img {
+  flex: none;
+  object-fit: contain;
 }
 
 .deck-pager {
   display: flex;
-  align-items: center;
-  gap: var(--space-inline);
   flex: none;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
 }
 
 .deck-count {
   font-size: var(--fs-caption);
-  letter-spacing: 0.16em;
-  color: var(--ink-2);
+  letter-spacing: 0.1em;
+  color: var(--ink-1);
 }
 
-/* 读数是一件**机械计数器**（标本签是印刷体）：换卡时只有序号滚入，方向与手势同向
-   ——前进时新数字从下方顶上来，后退时从上方落下。总量不参与（它不变）。
-   裁切窗**不写死高度**：写死 1.2em 时 WCAG 1.4.12（用户放大行距）会把数字裁掉 4px
-   （reflow-spacing 实测 clipped=1）。高度交给行盒，滚动位移按自身百分比仍然是一整行。 */
 .deck-count-num {
   display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
+  color: var(--amber);
   animation: deck-count-roll 240ms var(--ease) both;
 }
 
 @keyframes deck-count-roll {
   from {
-    transform: translateY(calc(var(--deck-dir, 1) * 100%));
+    transform: translateY(calc(var(--deck-dir, 1) * 50%));
     opacity: 0.35;
-  }
-  to {
-    transform: none;
-    opacity: 1;
   }
 }
 
 .deck-ticks {
   display: flex;
-  align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 
-/* 细线刻度而非圆点：圆点会被读成「圆角卡片堆叠」那一类模板语言。
-   命中区 32×32（WCAG 2.5.8 下限 24；拇指更稳），细线 22×5 画在伪元素上 —— 视觉不变。 */
 .deck-tick {
   position: relative;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   padding: 0;
-  border: none;
-  background: transparent;
+  background: var(--bg-0);
+  border: 1px solid var(--line-2);
   cursor: pointer;
+  filter: grayscale(1);
+  transition: filter var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
 }
 
-.deck-tick::before {
+.deck-tick:is(.is-active, :hover, :focus-visible) {
+  border-color: var(--amber);
+  filter: none;
+}
+
+.deck-tick.is-active::after {
   content: '';
   position: absolute;
-  left: 5px;
-  top: 13.5px; /* (32 − 5) / 2：细线在命中区正中 */
-  width: 22px;
-  height: 5px;
-  border: 1px solid var(--line-1);
-  border-radius: 2px;
-  transition:
-    background var(--t-fast) var(--ease),
-    border-color var(--t-fast) var(--ease);
-}
-
-.deck-tick.is-active::before {
+  inset: auto -1px -5px;
+  height: 2px;
   background: var(--amber);
-  border-color: var(--amber);
-}
-
-@media (hover: hover) {
-  .deck-tick:hover::before {
-    border-color: var(--amber-hi);
-  }
 }
 
 @media (max-width: 860px) {
@@ -1089,32 +937,61 @@ onBeforeUnmount(() => {
   }
 
   .deck-meta {
-    flex-wrap: wrap;
-    gap: 4px;
-    padding: 10px 12px 12px;
-  }
-
-  .deck-label,
-  .deck-pager {
-    flex-basis: 100%;
+    display: block;
+    padding: 14px 16px 16px;
   }
 
   .deck-label {
+    gap: 12px;
+  }
+
+  .deck-name {
+    display: flex;
     flex-wrap: wrap;
-    row-gap: 2px;
+    gap: 6px 10px;
   }
 
-  .deck-label .name {
-    flex: 0 1 auto;
-    min-width: 0;
+  .name {
+    font-size: var(--fs-hero);
   }
 
-  .deck-label .en {
-    flex: 0 0 auto;
+  .deck-name .en {
+    font-size: var(--fs-nano);
+  }
+
+  .traits {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    gap: 6px 16px;
+  }
+
+  .trait dt {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .trait dd {
+    margin: 0;
+    font-size: var(--fs-small);
+  }
+
+  .trait img {
+    width: 18px;
+    height: 18px;
   }
 
   .deck-pager {
     justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: var(--rule);
+    gap: 6px;
+  }
+
+  .deck-tick {
+    width: 36px;
+    height: 36px;
   }
 }
 </style>

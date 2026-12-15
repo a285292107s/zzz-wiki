@@ -9,7 +9,9 @@
 import { computed } from 'vue'
 import type { CharacterListItem } from '@/data/types'
 import type { ImageSource } from '@/utils/imageSource'
-import { ELEMENTS } from '@/domain/enums'
+import { iconSources } from '@/data/icons'
+import { campIconUrl, elementIconUrl, professionIconUrl, specialElementIconUrl } from '@/domain/filterIcons'
+import { ELEMENTS, PROFESSIONS } from '@/domain/enums'
 import { DEFAULT_LANG, pickText, type Lang } from '@/domain/lang'
 import { pickName } from '@/utils/names'
 import { listFor } from '@/data/resources'
@@ -37,6 +39,8 @@ export interface FeaturedCard {
   /** 属性展示名：**当前语言**（有特殊属性时是它的名字，无专属色） */
   element: string
   elementColor: string
+  portrait: string[]
+  traits: { key: 'element' | 'profession' | 'camp'; value: string; icon: string | null }[]
   srcs: ImageSource[]
   pos: string
   zoom: number
@@ -51,9 +55,6 @@ export interface FeaturedCard {
 /** 本地 hero 头图根（download:icons 落地 public/data/img/hero，运行时零外部请求）。 */
 const LOCAL_HERO = `${import.meta.env.BASE_URL ?? '/'}data/img/hero`
 
-/** 首页头图取景框的 CSS 宽度上界（px）：HomeView 把牌堆高度上限覆写为
- *  clamp(220px, calc(100dvh − 506px), 620px)，取景框宽 = 高度 × 2.36，上界 620 × 2.36 = 1463
- *  （见 .deck-frame 的 width: min(100%, --deck-max-h × 2.36)；改任一处要同改另一处）。 */
 export const DECK_MAX_WIDTH = 1463
 
 /** 手机（≤860，与 FeaturedDeck 的竖幅断点同一个数）竖框的「等效源宽」。
@@ -217,16 +218,35 @@ export function buildFeaturedCards(
     const el = item?.element !== undefined ? ELEMENTS[item.element] : undefined
     const hasSpecial = Boolean(item?.special_element)
     const file = heroFileForForm(n.id, form)
-    // 名录未就绪时留空（视图渲染条形占位）；就绪后按当前语言解析真名
+    const element = item?.special_element ?? (el ? pickText(el.label, lang) : '')
+    const traits: FeaturedCard['traits'] = []
+    if (element && item?.element != null) {
+      const special = hasSpecial ? specialElementIconUrl(item.element) : null
+      traits.push({ key: 'element', value: element, icon: special ?? elementIconUrl(item.element) })
+    }
+    if (item?.type != null && PROFESSIONS[item.type]) {
+      traits.push({
+        key: 'profession',
+        value: pickText(PROFESSIONS[item.type].label, lang),
+        icon: professionIconUrl(item.type),
+      })
+    }
+    if (item?.camp_name) {
+      traits.push({
+        key: 'camp',
+        value: item.camp_name,
+        icon: item.camp != null ? campIconUrl(item.camp) : null,
+      })
+    }
     const rawName = item ? pickName(item, lang) : ''
     cards.push({
       id: n.id,
       no: '', // 末尾统一重排
       name: rawName === '—' ? '' : rawName,
       en: item?.en ?? '',
-      // 属性展示名（当前语言）；有特殊属性（如 玄墨）时用它的名字（来自数据、已随语言）
-      element: item?.special_element ?? (el ? pickText(el.label, lang) : ''),
-      // 特殊属性（如 玄墨）无专属色，不套基础元素色，落回标签默认 ink
+      portrait: item?.icon ? iconSources(item, 'character', 'thumb') : [],
+      traits,
+      element,
       elementColor: hasSpecial ? '' : (el?.color ?? ''),
       srcs: heroSources(file, sizes),
       pos: n.pos,
@@ -284,5 +304,5 @@ export function useFeaturedAgents() {
     listFor<CharacterListItem>(catalogEntry('/agents'), lang.value),
   )
   const featured = computed(() => buildFeaturedCards(picks, list.value, sizes, heroForm.value, monthDayKey(date), lang.value))
-  return { featured, picks }
+  return { featured, picks, date }
 }
