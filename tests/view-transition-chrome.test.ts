@@ -16,6 +16,7 @@ import {
   enterSettleMs,
   exitCascadeMs,
   exitSettleMs,
+  exitStepFor,
   inHoldFor,
   stampChrome,
 } from '@/utils/viewTransition/chrome'
@@ -37,15 +38,14 @@ afterEach(() => {
 })
 
 describe('编排时序（CSS 与 JS 的单一来源）', () => {
-  it('退场落定：随区块数增长，且变形与之同一拍收尾（不再与 morph 取 max）', () => {
-    expect(exitSettleMs(1)).toBe(exitCascadeMs(1) + 40)
+  it('按压与退场同时收尾，最多等待 240ms', () => {
     expect(exitSettleMs(7)).toBeGreaterThan(exitSettleMs(1))
-    // 与步长同源：n 块 = outDur + step×(n−1) + 余量（变形时长由 armDeckFlight 提到同长）
-    const cascade = VT_TIMING.outDur + VT_TIMING.outStep * 6
-    expect(exitCascadeMs(7)).toBe(cascade)
-    expect(exitSettleMs(7)).toBe(cascade + 40)
-    // 关键节奏约束：准备期不得长到"退场早结束、画也早停"（旧实现实测 477ms 里有 ~140ms 死档）
-    expect(exitSettleMs(12)).toBeLessThan(560)
+    for (let count = 1; count <= 26; count++) {
+      const step = exitStepFor(count)
+      expect(step).toBeGreaterThan(0)
+      expect(exitSettleMs(count, step)).toBe(exitCascadeMs(count, step) + 40)
+      expect(exitSettleMs(count, step)).toBeLessThanOrEqual(240)
+    }
   })
 
   it('入场落定：含整体延后，且随区块数增长', () => {

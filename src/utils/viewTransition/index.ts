@@ -102,37 +102,21 @@ function prewarmLandingHero(id: string | number | undefined): Promise<void> {
   return awaitImageReady(heroDetailPrimarySrc(base, heroDetailViewport()), LANDING_PREWARM_MS)
 }
 
-/**
- * 起飞前编排（首页点卡时由 FeaturedDeck 调用）：整页区块依次退场，同时那张画在原地
- * 把取景变形到目的地（组件侧做，纯 transform）——**两者都落定**才允许起跳，
- * 于是旧状态快照里只剩底纹与那张已经「就位」的画。
- *
- * `target` 是本次编排准备飞去的路径：**用户中途改主意（点了别的链接）就整段撤销** ——
- * 否则编排落定后的那一跳会盖掉用户后来点的那一次导航（实测确实会）。
- *
- * 返回三种结果（调用方据此决定要不要补一次导航）：
- *   · `ready`       —— 编排落定，可以起跳
- *   · `cancelled`   —— 中途被撤销（用户点了别处）：**不要再导航**，否则会盖掉用户的新去向
- *   · `unavailable` —— 根本没起编排（不支持 / 减少动效 / 没声明区块）：点击得自己补导航
- */
 export type ArmResult = 'ready' | 'cancelled' | 'unavailable'
 
 export async function armDeckFlight(target: string): Promise<ArmResult> {
   if (!VT_SUPPORTED || reducedMotion() || armed.value) return 'unavailable'
   applyTimingVars()
   const plan = collectChrome()
-  if (!plan.blocks.length) return 'unavailable' // 一个区块都没声明：无从编排，别改页面状态
+  if (!plan.blocks.length) return 'unavailable'
   stampChrome(plan, 'out')
   armed.value = true
   armedTarget = target
   const root = document.documentElement
-  // 区块多时压小错峰步长（准备期封顶 EXIT_CASCADE_CAP_MS），并把取景变形**提到与错峰同长**：
-  // 于是"画一直在变、页面一直在收"，直到起跳那一刻。旧实现变形 300ms 就停住、退场要走 412ms，
-  // 中间实测 ~140ms「页面已空、画也不再动」——去程节奏卡顿的主因。
   const step = exitStepFor(plan.blocks.length)
   const cascade = exitCascadeMs(plan.blocks.length, step)
   root.style.setProperty('--vt-out-step', `${step}ms`)
-  root.style.setProperty('--vt-morph', `${cascade}ms`)
+  root.style.setProperty('--vt-press', `${cascade}ms`)
   root.classList.add(VT_EXIT_CLASS)
   await wait(exitSettleMs(plan.blocks.length, step))
   return armed.value ? 'ready' : 'cancelled'
@@ -158,14 +142,6 @@ export function deckFlightArmed(): Ref<boolean> {
   return armed
 }
 
-/** 现在能不能起编排（同步判定，供点击入口决定要不要接管这次点击）：
- *  不支持 View Transitions / 用户要减少动效 / 已在编排中 —— 三种情况一律放行走普通导航。
- *
- *  **必须与守卫用同一份可见性判据**：入口负责「要不要花 400ms 演整页退场 + 取景变形」，
- *  守卫负责「飞不飞」。两者判据不一致时，会出现「编排演完了却决定不飞」的空拍 ——
- *  用户白等 400ms 看页面清空，然后只换来一次普通溶解。
- *  阈值 0.1（见 config）下常见视口全部通过（桌面 0.62–0.91 / 手机竖屏 0.75–1.0 /
- *  横屏 0.40–0.48），故这一条在真机上几乎总是放行，只在极端位置才短路。 */
 export function canArmDeckFlight(): boolean {
   return (
     VT_SUPPORTED &&

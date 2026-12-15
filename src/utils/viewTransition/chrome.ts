@@ -59,11 +59,8 @@ const MAX_BLOCKS = 26
  * 两者同一时刻，于是同一个数字在两条路径上意味着完全不同的观感 —— 故分开取值。
  */
 export const VT_TIMING = {
-  /** 退场：每块 200ms + 每块错峰 20ms（12 块 ≈ 420ms）。
-   *  错峰要**读得出来**（6ms 级的小步长在 60fps 下几乎同时发生，等于没有编排），
-   *  但也不能拖成"漫长清空"——它和取景变形是**同一拍**，两者必须同时结束（见 exitSettleMs）。 */
-  outDur: 200,
-  outStep: 20,
+  outDur: 130,
+  outStep: 10,
   inDur: 320,
   inStep: 18,
   /** 无幕布路径（深链直达 / 名录点进）：动画原点就是用户看见它的那一刻，照常 300ms 起。 */
@@ -85,9 +82,6 @@ export const VT_TIMING = {
    *  放进本模块是因为 `inHoldInFlight` 必须**短于**它 —— 那条约束（「落地不能是空的」）
    *  原先只写在 README 的表格里，没有任何东西挡住两边各自漂移。 */
   flight: 460,
-  /** 取景变形时长的**兜底值**：起飞前编排会按实际区块数把它提到与退场同长
-   *  （见 armDeckFlight 写 --vt-morph），保证"画一直在动，直到起跳"。 */
-  morph: 300,
 } as const
 
 /** 这趟该怎么延后：带幕布的飞行用 inHoldInFlight，其余用 inHold */
@@ -112,28 +106,19 @@ export function applyTimingVars(
   root.style.setProperty('--vt-in-hold', `${inHoldFor(scope)}ms`)
   root.style.setProperty('--vt-case-dur', `${t.caseDur}ms`)
   root.style.setProperty('--vt-flight', `${t.flight}ms`)
-  root.style.setProperty('--vt-morph', `${t.morph}ms`)
 }
 
-/** 退场错峰走完所需时长（起飞前编排按它决定起跳时刻，并让取景变形与之同步收尾） */
 export function exitCascadeMs(blocks: number, step: number = VT_TIMING.outStep): number {
   return VT_TIMING.outDur + step * Math.max(0, blocks - 1)
 }
 
-/** 起飞前编排的**总时长上限**：区块再多也不把准备期拖长 —— 超出就压小错峰步长。
- *  没有它时，16 块的页面准备期会到 500ms+（观感是"清空得很久，然后才飞"）。 */
-export const EXIT_CASCADE_CAP_MS = 420
+export const EXIT_CASCADE_CAP_MS = 200
 
-/** 按区块数求出本次退场实际可用的错峰步长（≤ VT_TIMING.outStep，且不短于 8ms 保住可读性） */
 export function exitStepFor(blocks: number): number {
   const room = EXIT_CASCADE_CAP_MS - VT_TIMING.outDur
-  const n = Math.max(1, blocks - 1)
-  return Math.max(8, Math.min(VT_TIMING.outStep, Math.round(room / n)))
+  return Math.min(VT_TIMING.outStep, room / Math.max(1, blocks - 1))
 }
 
-/** 起飞前编排该等多久：错峰走完 + 一档余量。
- *  **不再与 morph 取 max** —— 变形时长会被 armDeckFlight 提到与错峰同长，
- *  于是"最后一笔动画"与起跳之间只剩这点余量，消掉此前实测的 ~140ms 死档。 */
 export function exitSettleMs(blocks: number, step: number = VT_TIMING.outStep): number {
   return exitCascadeMs(blocks, step) + 40
 }

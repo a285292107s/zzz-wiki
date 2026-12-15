@@ -983,25 +983,17 @@ section[id] {
    ============================================================ */
 
 ::view-transition-group(deck-frame) {
-  /* 460ms：全站位移最大的一次转场，要**读成一拍**——比退场（≈420ms）略长，
-     于是"准备 → 飞 → 落"三拍长短相当，不会出现"长准备 + 短飞行"的失衡。
-     曲线取标准 ease-in-out 家族（中段最饱满）：此前的 expo-out 把约 60% 的位移挤在
-     头 150ms 里，中段像"挂着"，观感是"跳一下然后等"（实测吐槽的来源）。
-
-     时长读 `--vt-flight`（chrome.ts 的 VT_TIMING.flight）：入场延后 `inHoldInFlight`
-     必须短于它（「落地不能是空的」），那条约束得有个东西在两个文件间对齐，否则各改各的。 */
   animation-duration: var(--vt-flight, 460ms);
-  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-timing-function: cubic-bezier(0.32, 0.08, 0.22, 1);
+  overflow: clip;
 }
 
-/* 两个快照是同一张画的不同取景（首页 2.36 横幅 / 详情整栏），交接用**等长线性互补**淡入淡出：
-   old 1→0 与 new 0→1 同步走完，透明度和恒为 1 —— plus-lighter 在数学上就是一次
-   干净的交叉溶解，不会出现「时长不等 → 和≠1 → 中段提亮」的毛病。
-   **延迟到飞行的 26% 才开始**：起飞那一下留首页那张裁切（几何先被读懂），
-   落位前 80ms 内收敛到详情页的幅面——溶解藏在运动的收尾里，而不是劈在中段。
-   260ms 而非更短：这条溶解同时承载「取景交接」与「详情页压暗层加上去」两件事 ——
-   压暗层在共享元素内部（见 AgentHead 注释），所以它只能随这条溶解渐变；
-   窗口太短会变成一次快速变暗（实测 200ms 时单帧掉 ~21 点），拉长后摊进整段飞行尾段。 */
+::view-transition-old(deck-frame),
+::view-transition-new(deck-frame) {
+  height: 100%;
+  object-fit: cover;
+}
+
 ::view-transition-old(deck-frame) {
   animation: 260ms linear 120ms both vt-swap-out;
 }
@@ -1064,28 +1056,23 @@ html[data-vt-no-flight='deck'] .deck-item {
   view-transition-name: none !important;
 }
 
-/* ============================================================
-   整页退场 / 整页入场（`data-vt-block` 声明的区块）
-   ------------------------------------------------------------
-   一趟完整的编排是四拍：**整页退场 → 取景变形 → 飞行 → 目的页逐条入场**。
-   标记由 utils/viewTransition/chrome 写（`.vt-out` / `.vt-in` / `.vt-chrome-case`
-   与 `--vt-i` 错峰索引），时序常量由同一模块写进 `--vt-*`（CSS 与 JS 单一来源）。
+html.vt-exit [data-vt-shared="deck"] {
+  scale: 0.982;
+  transition: scale var(--vt-press) cubic-bezier(0.25, 0.1, 0.3, 1);
+}
 
-   退场读作「自上而下依次收走」（按 visually top→bottom 编号），入场读作「自上而下逐条装订」。
-   全程只动 opacity / transform / 边线色 / 底色 —— 合成器能承担，且不触发布局。
-   ============================================================ */
+html.vt-restore [data-vt-shared="deck"] {
+  transition: scale 180ms var(--ease);
+}
 
-/* 起飞前：整页区块依次退场（停在退场态 —— 紧接着的旧状态快照里就只剩底纹与那张画）。
-   曲线用「加速离开」（ease-in）而不是全局 --ease：退场该越走越快，
-   用强 ease-out 会在头 40ms 就几乎淡完，错峰也就读不出来了。 */
 html.vt-exit .vt-out {
-  animation: vt-chrome-out var(--vt-out-dur, 220ms) cubic-bezier(0.55, 0, 1, 0.45) both;
-  animation-delay: calc(var(--vt-i, 0) * var(--vt-out-step, 26ms));
+  animation: vt-chrome-out var(--vt-out-dur, 130ms) cubic-bezier(0.55, 0, 1, 0.45) both;
+  animation-delay: calc(var(--vt-i, 0) * var(--vt-out-step, 10ms));
 }
 
 /* 装裱壳：只退边线与底色，子树（含共享元素）不动 —— 陈列框先空，那张画还留在原处 */
 html.vt-exit .vt-chrome-case {
-  animation: vt-case-out var(--vt-out-dur, 220ms) cubic-bezier(0.55, 0, 1, 0.45) both;
+  animation: vt-case-out var(--vt-out-dur, 130ms) cubic-bezier(0.55, 0, 1, 0.45) both;
 }
 
 @keyframes vt-chrome-out {
