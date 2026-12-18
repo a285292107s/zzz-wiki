@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { usePageMeta } from '@/composables/usePageMeta'
 import { useLocale, useChinesePageLang } from '@/composables/useLocale'
@@ -29,18 +29,36 @@ const menuOpen = ref(false)
 const menuButton = ref<HTMLButtonElement>()
 const list = ref<HTMLElement>()
 const normal = FORMULA_GUIDE.families.find(f => f.id === 'normal')!
-const nav = parts.flatMap(part => [
-  { id: part.id, label: part.title, no: part.no },
-  ...part.blocks.flatMap(block => {
-    if (block.k === 'zones') return block.ids.map(id => ({ id: 'z-' + id, label: zoneById(id)!.name, no: '' }))
-    if (block.k === 'bench') return [{ id: 'bench', label: '伤害试算', no: '' }]
-    if (block.k === 'formula' && block.anchor) return [{ id: block.anchor, label: block.label, no: '' }]
-    if (block.k === 'facts' && block.anchor && block.title) return [{ id: block.anchor, label: block.title, no: '' }]
-    if (block.k in LAB_LABELS) return [{ id: block.k, label: LAB_LABELS[block.k as keyof typeof LAB_LABELS], no: '' }]
+const chapters = parts.map(part => ({
+  id: part.id, label: part.title, no: part.no,
+  items: part.blocks.flatMap(block => {
+    if (block.k === 'zones') return block.ids.map(id => ({ id: 'z-' + id, label: zoneById(id)!.name }))
+    if (block.k === 'bench') return [{ id: 'bench', label: '伤害试算' }]
+    if (block.k === 'formula' && block.anchor) return [{ id: block.anchor, label: block.label }]
+    if (block.k === 'facts' && block.anchor && block.title) return [{ id: block.anchor, label: block.title }]
+    if (block.k in LAB_LABELS) return [{ id: block.k, label: LAB_LABELS[block.k as keyof typeof LAB_LABELS] }]
     return []
   }),
-])
+}))
+const nav = chapters.flatMap(chapter => [chapter, ...chapter.items])
+const shortcuts = nav.filter(item => item.id === 'bench' || item.id in LAB_LABELS)
+const toolsMenu = ref<HTMLDetailsElement>()
 const { activeSection, activate } = useDetailNavigation()
+const activeChapter = computed(() => chapters.find(chapter =>
+  chapter.id === activeSection.value || chapter.items.some(item => item.id === activeSection.value)
+) ?? chapters[0]!)
+const expandedChapter = ref(chapters[0]!.id)
+
+watch(activeChapter, (chapter, _, onCleanup) => {
+  const timer = window.setTimeout(() => { expandedChapter.value = chapter.id }, 100)
+  onCleanup(() => window.clearTimeout(timer))
+})
+
+function followLink(id: string) {
+  menuOpen.value = false
+  if (toolsMenu.value) toolsMenu.value.open = false
+  openItem(id)
+}
 
 function openItem(id: string) {
   const target = document.getElementById(id)
@@ -52,14 +70,22 @@ onMounted(() => {
   activate(nav.map(item => item.id))
 })
 watch(() => route.hash, hash => openItem(hash.slice(1)), { flush: 'post' })
-watch(activeSection, () => {
-  const current = list.value?.querySelector<HTMLElement>('[aria-current]')
-  if (!current || !list.value?.clientHeight) return
-  const top = current.offsetTop - list.value.scrollTop
-  if (top < 0 || top + current.offsetHeight > list.value.clientHeight) {
-    list.value.scrollTop = current.offsetTop - list.value.clientHeight / 2
+function revealCurrent() {
+  const index = list.value
+  if (!index?.clientHeight || expandedChapter.value !== activeChapter.value.id || toolsMenu.value?.open) return
+  const current = index.querySelector<HTMLElement>('[aria-current]')
+  if (!current) return
+  const height = current.offsetHeight
+  const margin = Math.min(height * 2, index.clientHeight / 4)
+  const top = current.getBoundingClientRect().top - index.getBoundingClientRect().top + index.scrollTop
+  const bottom = top + height
+  if (top < index.scrollTop + margin) {
+    index.scrollTo({ top: top - margin })
+  } else if (bottom > index.scrollTop + index.clientHeight - margin) {
+    index.scrollTo({ top: bottom + margin - index.clientHeight })
   }
-}, { flush: 'post' })
+}
+watch([activeSection, expandedChapter, menuOpen], revealCurrent, { flush: 'post' })
 
 const { version, updatedAt, versionLabel } = useDataVersion()
 </script>
@@ -96,11 +122,27 @@ const { version, updatedAt, versionLabel } = useDataVersion()
             目录 <span>{{ nav.find(item => item.id === activeSection)?.label }}</span> {{ menuOpen ? '收起' : '展开' }}
           </button>
           <div id="formula-index" ref="list" :class="{ expanded: menuOpen }">
-            <RouterLink v-for="item in nav" :key="item.id" :to="{ hash: '#' + item.id }"
-              :class="{ chapter: item.no }" :aria-current="activeSection === item.id ? 'location' : undefined"
-              @click="menuOpen = false; openItem(item.id)">
-              <span v-if="item.no" class="mono">{{ item.no }}</span>{{ item.label }}
-            </RouterLink>
+            <div v-for="chapter in chapters" :key="chapter.id" class="chapter-group">
+              <RouterLink :to="{ hash: '#' + chapter.id }" class="chapter"
+                :class="{ selected: activeChapter.id === chapter.id }"
+                :aria-current="activeSection === chapter.id ? 'location' : undefined"
+                @click="followLink(chapter.id)">
+                <span class="mono">{{ chapter.no }}</span>{{ chapter.label }}
+              </RouterLink>
+              <div v-if="chapter.items.length" class="subnav" :inert="expandedChapter !== chapter.id"
+                @transitionend.self="revealCurrent">
+                <div>
+                  <RouterLink v-for="item in chapter.items" :key="item.id" :to="{ hash: '#' + item.id }"
+                    :aria-current="activeSection === item.id ? 'location' : undefined"
+                    @click="followLink(item.id)">{{ item.label }}</RouterLink>
+                </div>
+              </div>
+            </div>
+            <details ref="toolsMenu" class="shortcuts">
+              <summary>快捷工具</summary>
+              <RouterLink v-for="item in shortcuts" :key="item.id" :to="{ hash: '#' + item.id }"
+                @click="followLink(item.id)">{{ item.label }}</RouterLink>
+            </details>
           </div>
         </nav>
         <div class="text">
@@ -249,6 +291,17 @@ summary {
   max-height: calc(100dvh - var(--masthead-h) - 40px);
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+#formula-index:is(:hover, :focus-within) {
+  scrollbar-color: var(--ink-2) transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #formula-index {
+    scroll-behavior: smooth;
+    transition: scrollbar-color 180ms ease;
+  }
 }
 .contents a {
   display: block;
@@ -264,7 +317,24 @@ summary {
   font-size: var(--fs-md);
   font-family: var(--serif);
 }
-.chapter:not(:first-child) { margin-top: 14px; }
+.chapter-group + .chapter-group { margin-top: 6px; }
+.contents .chapter.selected { color: var(--amber-hi); }
+.subnav { display: grid; grid-template-rows: 1fr; }
+.subnav[inert] { grid-template-rows: 0fr; }
+.subnav > div { min-height: 0; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .subnav { transition: grid-template-rows 180ms ease; }
+}
+.shortcuts {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: var(--rule);
+}
+.shortcuts summary {
+  padding: 6px 11px;
+  font-size: var(--fs-small);
+  color: var(--ink-1);
+}
 .chapter span, h2 span {
   color: var(--ink-2);
   font-size: var(--fs-caption);
@@ -332,7 +402,7 @@ h2 {
   }
   #formula-index.expanded { display: block; }
   .contents a { padding-block: 9px; }
-  .contents .chapter { margin-top: 0; }
+  .chapter-group + .chapter-group { margin-top: 0; }
   .product { font-size: var(--fs-md); }
   .sources { margin-bottom: 12px; }
 }
