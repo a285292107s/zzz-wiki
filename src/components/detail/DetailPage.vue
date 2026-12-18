@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { nextTick, watch } from 'vue'
+import { useLibrary } from '@/composables/useLibrary'
+import { computed, nextTick, watch } from 'vue'
 import { useUiText } from '@/composables/useUiText'
 import { RouterLink } from 'vue-router'
 import AsyncState from '@/components/state/AsyncState.vue'
@@ -46,13 +47,18 @@ watch(
   { flush: 'post' },
 )
 
-/** detail 就绪（nav 条目出现）即记录最近访问：名录/检索/翻页各入口统一在此收口 */
+const { favorites, toggle, markRead, storageError } = useLibrary()
+const target = computed(() => props.recent ? props.recent.entry.path + '/' + props.recent.id() : '')
+const saved = computed(() => favorites.value.some(item => item.to === target.value))
 watch(
   () => [props.recent, props.nav?.length, props.status] as const,
   ([recent]) => {
     if (!recent || props.status !== 'success') return
     const label = recent.label()
-    if (label) recordRecentVisit(recent.entry.no, `${recent.entry.path}/${recent.id()}`, label)
+    if (label) {
+      recordRecentVisit(recent.entry.no, target.value, label)
+      markRead(target.value)
+    }
   },
   { immediate: true, flush: 'post' },
 )
@@ -61,11 +67,14 @@ watch(
 <template>
   <div class="wrap page">
     <div class="page-inner">
-      <!-- 页面动作行：返回导航。
-           本行在 AsyncState **之外**，加载中/404 也会渲染——故任何依赖「档案已就绪」的动作
-           都必须自带 status 门禁，不能无条件渲染。 -->
+
       <div class="page-actions" data-vt-block data-vt-fade>
         <RouterLink :to="backTo" class="back mono">← {{ backLabel ?? t.detail.back }}</RouterLink>
+        <div v-if="recent && status === 'success'" class="save-actions mono">
+          <button type="button" :aria-pressed="saved" @click="toggle(target, recent.label())">{{ saved ? t.library.remove : t.library.save }}</button>
+          <RouterLink to="/library">{{ t.library.title }} →</RouterLink>
+          <span v-if="storageError" role="status">{{ t.library.storage }}</span>
+        </div>
       </div>
 
       <!-- 区块导航：宽屏左侧档案索引 / 窄屏吸顶横条（样式见 base.css .section-nav）。
@@ -154,8 +163,21 @@ watch(
   padding-inline: var(--pad-page);
 }
 
-/* 动作行只剩「返回」一项（分享入口已于决策记录 0009 下线）：不再需要两端对齐，
-   故去掉 `justify-content` 与为分享按钮准备的 `margin-left:auto`。 */
+.save-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-inline-start: auto;
+  gap: 12px;
+  font-size: var(--fs-caption);
+  color: var(--ink-1);
+}
+.save-actions button, .save-actions a {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+.save-actions button[aria-pressed="true"], .save-actions :hover { color: var(--amber-hi); }
 .page-actions {
   display: flex;
   flex-wrap: wrap;
@@ -191,7 +213,7 @@ watch(
     padding-top: var(--space-group);
   }
 
-  .page-actions {
+  .page-actions .back {
     display: none;
   }
 }

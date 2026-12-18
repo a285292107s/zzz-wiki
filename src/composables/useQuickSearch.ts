@@ -40,7 +40,7 @@ const CAT_TO_ICON: Record<string, Parameters<typeof iconSources>[1]> = {
 /** 已派生名录用小图的类目（`{cat}/thumb/`）——检索面板行图标同样只用小尺寸展示 */
 const THUMB_CATS = new Set(['weapon', 'bangboo'])
 
-function buildIndex(lang: Lang): Promise<SearchEntry[]> {
+export function buildIndex(lang: Lang): Promise<SearchEntry[]> {
   let p = indexPromises.get(lang)
   if (!p) {
     p = (async () => {
@@ -71,34 +71,29 @@ function buildIndex(lang: Lang): Promise<SearchEntry[]> {
   return p
 }
 
-/** 面板开启入口：closed/loading → open；索引并行构建。
- *  seed：唤起时预填的检索词（名录页把已输入的搜索词带进来——
- *  用户心智：同一目标换更强的工具继续找）。 */
+let requestId = 0
+
 export function useQuickSearch() {
-  const loading = ref(false)
-  // 面板里的展示名取当前语言；唤起时按当前语言建索引（见 buildIndex）。
-  // `lang` 用模块级那一份（第 21 行），此处不再解构一次——两处同名会让读者以为有两个语言源。
+  const loading = computed(() => phase.value === 'loading')
 
   function open(seed?: string): void {
     if (phase.value !== 'closed') return
     if (seed?.trim()) query.value = seed.trim()
     phase.value = 'loading'
-    loading.value = true
+    const id = ++requestId
     void buildIndex(lang.value)
       .then((idx) => {
+        if (id !== requestId) return
         index.value = idx
         phase.value = 'open'
       })
       .catch(() => {
-        // 索引失败退回关闭（面板无常开理由）；再次唤起重试
-        phase.value = 'closed'
-      })
-      .finally(() => {
-        loading.value = false
+        if (id === requestId) close()
       })
   }
 
   function close(): void {
+    requestId++
     phase.value = 'closed'
     query.value = ''
   }
@@ -125,7 +120,7 @@ export function useQuickSearchResults() {
 /* ---------- 最近访问档案 ---------- */
 
 const RECENT_KEY = 'zzz-wiki:recent-items'
-const RECENT_MAX = 6
+const RECENT_MAX = 100
 
 /**
  * 一条最近访问。
@@ -189,16 +184,15 @@ export function recordRecentVisit(catNo: string, to: string, label: string): voi
   }
 }
 
-/** 面板组件用：最近访问列表。`label` 按**当前语言**解析，随语言切换自动变。
- *
- *  名字**以当前语言的检索索引为准**（索引本身就是按语言构建、条目齐全的单一事实源）：
- *  只存「访问当时那一语言」的名字是不够的——读者切到 en 后，一条只在 zh 访问过的档案
- *  仍然只有中文名可显示。故先回索引重查（同一 `to`），索引里没有才退回逐语言存档值，
- *  最后退回路由尾号。索引在面板 open() 前已 await 建好，此处读到的是当前语言那份。 */
-export function useRecentItems(): ComputedRef<Array<{ to: string; catNo: string; label: string }>> {
+export function clearRecent() {
+  recent.value = []
+  try { localStorage.removeItem(RECENT_KEY) } catch {}
+}
+
+export function useRecentItems(limit = 6): ComputedRef<Array<{ to: string; catNo: string; label: string }>> {
   return computed(() => {
     const byRoute = new Map(index.value.map((e) => [e.to, e.label]))
-    return recent.value.map((r) => ({
+    return recent.value.slice(0, limit).map((r) => ({
       to: r.to,
       catNo: r.catNo,
       label:

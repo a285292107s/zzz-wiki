@@ -14,7 +14,7 @@ Class: feature
 （[`docs/architecture.md`](../architecture.md)、[`DESIGN.md`](../../DESIGN.md) §4.1），读者与协作者
 都得去翻文件。要把它做成图上的一件东西，有三个难点：
 
-1. **分层是堆叠关系，不是流程。** 站点已有的等距台阶（[0025](./0025-pipeline-page-as-isometric-stair.md)）
+1. **分层是堆叠关系，不是流程。** 站点已有的等距台阶（[0034](./0034-pipeline-page-as-isometric-stair.md)）
    表达的是「一路向下」的流向；照它画层，会把「结构」读成「流程」。
 2. **七层各自要能被指认**（层号、名称、职责、边界），可等距斜面上的文字跟着斜面倾斜就不可读，
    站内也不允许把信息性文字画进 SVG。

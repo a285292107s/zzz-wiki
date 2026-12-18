@@ -359,6 +359,8 @@ nanoka 命名 = 游戏资源路径的**裸文件名** + `.webp`：
 
 ## 7. 运维命令
 
+重建前保留上一份完整的四语快照。更新页按相邻两次快照的名录和详情生成，合并四语修订，栏目变化不能推断游戏强度变化。无变化的同版本重建保留上一份记录。提交时带上 `src/data/changes.json`，避免收藏提醒和数据错版。部署后工作流核对 `/data/snapshot.json` 中的数据、字体与更新记录联合摘要，同一游戏版本的修订也必须匹配。
+
 正式更新只走 `pnpm run sync`（GitHub Actions 每日触发；工作流随后重跑 `fonts:cjk`、`verify:data`、图标本地门禁、
 字体覆盖门禁与生日表对账，全过才 commit + push 到默认分支 `master`，JSON 与图标同次提交锁步）。本地改数据按
 `data` → `verify:data` →（可选）图标 → `pnpm test` → `pnpm run build`。

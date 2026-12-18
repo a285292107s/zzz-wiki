@@ -12,6 +12,7 @@
  * 根下只留 manifest.json（版本元信息，与语言无关）。
  * ============================================================ */
 
+import { changesSince } from './changes'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { OUT, dump, resetOut, writeDetails, pruneStaleCache, fetchJson } from './io'
@@ -79,6 +80,8 @@ export async function main(): Promise<void> {
   }
 
   console.log(`[3/4] 写盘 → public/data/live/{${LANGS.join(',')}}/`)
+  const generated = new Date().toISOString()
+  const changes = changesSince(OUT, ver, built, generated)
   await resetOut(['live'])
 
   // manifest 沿用 2 空格缩进（与历史输出一致，最小化 diff）
@@ -90,7 +93,7 @@ export async function main(): Promise<void> {
           live: ver,
           source: 'static.nanoka.cc (hakushin raw)',
         },
-        generated: new Date().toISOString(),
+        generated,
       },
       null,
       2,
@@ -123,6 +126,9 @@ export async function main(): Promise<void> {
 
   console.log('[4/4] 完成 →', OUT)
   await pruneStaleCache(ver)
+  if (changes && (changes.from !== ver || Object.keys(changes.items).length)) {
+    await fs.writeFile(path.resolve(OUT, '../../src/data/changes.json'), JSON.stringify(changes, null, 2) + '\n')
+  }
 }
 
 /**

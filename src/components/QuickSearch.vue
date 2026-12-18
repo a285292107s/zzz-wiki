@@ -1,13 +1,6 @@
 <script setup lang="ts">
-/**
- * QuickSearch — 全局快速检索面板（Ctrl/⌘+K；站头检索钮）。
- * 终端语言：染墨遮罩 + 单一 hairline 框 + 等宽编号陈列；无投影卡片堆叠。
- * 键盘完整可用：↑/↓ 移动、Enter 直达、Esc 关闭；aria-combobox 语义。
- * 结果按类目分组陈列（类目徽标 = catalog no）。空查询只列「最近访问」与检索提示——
- * **不列类目导航**：站头/底栏本身就有入口（≥1000 主排导航、≤999 底部栏），面板再列一遍
- * 就是两个入口指同一批目的地。检索面板只做检索，导航归导航。
- */
 import { computed, nextTick, ref, watch } from 'vue'
+import { useLibrary } from '@/composables/useLibrary'
 import { useRouter } from 'vue-router'
 import { CATALOG } from '@/domain/catalog'
 import { pickText } from '@/domain/lang'
@@ -19,6 +12,7 @@ import { useLocale } from '@/composables/useLocale'
 import { latinDecor } from '@/utils/latinDecor'
 import HollowImage from '@/components/HollowImage.vue'
 
+const { updated } = useLibrary()
 const router = useRouter()
 const { phase, query, close } = useQuickSearch()
 const { results, overflow } = useQuickSearchResults()
@@ -253,6 +247,8 @@ function onKeydown(e: KeyboardEvent): void {
       </button>
         </div>
 
+        <RouterLink v-if="!query.trim()" class="library-link mono" to="/library" @click="close()">{{ t.library.title }} · {{ updated.length ? t.library.updated + ' ' + updated.length : t.library.saved }} · {{ t.library.updates }} →</RouterLink>
+
         <!-- 命中规模实时提示（aria-live 让辅助技术感知结果集变化） -->
         <p v-if="!loading && query.trim() && results.length" class="qs-count mono" aria-live="polite">
           {{ fmt(t.search.resultCount, { n: results.length }) }}
@@ -382,6 +378,7 @@ function onKeydown(e: KeyboardEvent): void {
 </template>
 
 <style scoped>
+.library-link { display: block; padding: 12px 20px; color: var(--amber); font-size: var(--fs-caption); }
 .qs-scrim {
   position: fixed;
   inset: 0;

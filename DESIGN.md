@@ -217,7 +217,7 @@ src/domain/catalog.ts 定义 4 类目（代理人/音擎/邦布/驱动盘）唯�
   模块与连线的事实单一事实源是 `domain/atlas.ts`，几何在 `utils/isoAtlas.ts`，图上的读数全部动态取。
   为什么是一张交互地图而不是静物图 / 3D 库 / 构建期扫描，见
   [决策记录 0027](./docs/decisions/0027-architecture-page-as-zoomable-atlas.md)（取代了
-  [0025](./docs/decisions/0025-pipeline-page-as-isometric-stair.md) 与
+  [0034](./docs/decisions/0034-pipeline-page-as-isometric-stair.md) 与
   [0026](./docs/decisions/0026-architecture-page-as-isometric-section.md)）。
 - `/agents` 是一个页面（`AgentsView`）内按本机偏好择一渲染两个陈列体：卡片版 `AgentCardList`
   或表格版 `AgentTableList`（都是它的静态导入，故首屏不闪、两版都在预载清单里）；切换钮在

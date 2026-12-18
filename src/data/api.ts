@@ -155,6 +155,10 @@ export function dataVersions(): Promise<DataVersions> {
       generated: m.generated,
       source: m.zzz?.source,
     }
+  }).catch((error) => {
+    versionsPromise = null
+    cache.delete(toDataUrl('manifest.json'))
+    throw error
   })
   return versionsPromise
 }

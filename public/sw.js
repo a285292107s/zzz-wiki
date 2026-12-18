@@ -25,8 +25,6 @@ const DATA_CACHE = `${CACHE_PREFIX}-data`
 /** 离线兜底页：导航既无网络又无缓存时返回它（自包含、无内联脚本，符合全站 CSP） */
 const OFFLINE_URL = '/offline.html'
 
-/** 数据版本（缓存世代）：manifest.json 的 zzz.live + generated 组合。
- *  取不到时退化为构建日期无关的固定名（离线仍可用，只是换版时清理不彻底）。 */
 async function cacheVersion() {
   try {
     const res = await fetch('/data/manifest.json', { cache: 'no-store' })
@@ -36,14 +34,18 @@ async function cacheVersion() {
     const gen = m?.generated ?? 'x'
     return `${live}-${gen}`
   } catch {
-    return 'fallback'
+    const prefix = SHELL_CACHE + '-'
+    const names = await caches.keys()
+    return names.reverse().find((name) => name.startsWith(prefix) && name !== prefix + 'fallback')?.slice(prefix.length) ?? 'fallback'
   }
 }
 
 let version = null
 async function versionKey() {
-  if (!version) version = await cacheVersion()
-  return version
+  version ??= cacheVersion()
+  const key = await version
+  if (key === 'fallback') version = null
+  return key
 }
 
 /** 缓存上限（实测依据）：
@@ -113,7 +115,7 @@ async function networkFirst(request, cacheName) {
   const cache = await caches.open(cacheName)
   try {
     const res = await fetch(request)
-    if (res && res.ok) cache.put(request, res.clone())
+    if (res && res.ok) await cache.put(request, res.clone()).catch(() => {})
     return res
   } catch (err) {
     const hit = await cache.match(request)

@@ -116,7 +116,7 @@ jobs:
       - name: Commit and push if data, icons or fonts changed
         id: commit
         run: |
-          TRACKED="public/data public/fonts scripts/build/cjk-fonts-manifest.json"
+          TRACKED="src/data/changes.json public/data public/fonts scripts/build/cjk-fonts-manifest.json"
           # porcelain 含未跟踪文件：纯新增的数据文件（新角色/新音擎）也必须触发提交
           if [ -z "$(git status --porcelain -- $TRACKED)" ]; then
             echo "data/fonts unchanged — nothing to commit"
@@ -131,21 +131,19 @@ jobs:
           git push
           echo "Committed and pushed data/fonts update"
 
-      # 对账：线上 manifest 的 zzz.live 必须等于本仓已提交快照的 zzz.live。
-      # 抓的是「提交了但部署失败 / 没触发 / 回滚」——不再靠人肉发现站点停在旧版。
       - name: Reconcile — deployed data version matches committed snapshot
         id: reconcile
         run: |
           set -euo pipefail
-          url="https://myzzz.wiki/data/manifest.json"
-          expected=$(node -p "JSON.parse(require('node:fs').readFileSync('public/data/manifest.json','utf8')).zzz.live")
+          url="https://myzzz.wiki/data/snapshot.json"
+          expected=$(node scripts/snapshot.mjs)
           online=""
           for attempt in $(seq 1 30); do
             online=$(curl -fsS --max-time 15 "$url" \
-              | node -p "JSON.parse(require('node:fs').readFileSync(0,'utf8')).zzz.live" 2>/dev/null \
+              | node -p "JSON.parse(require('node:fs').readFileSync(0,'utf8')).digest" 2>/dev/null \
               || true)
             if [ "$online" = "$expected" ]; then
-              echo "线上版本 $online == 已提交快照 $expected（第 $attempt 次探测）"
+              echo "线上摘要 $online == 已提交快照 $expected（第 $attempt 次探测）"
               exit 0
             fi
             echo "第 $attempt 次探测：线上=${online:-<拉取失败>}，期望=$expected；20s 后重试"
@@ -154,7 +152,7 @@ jobs:
           {
             echo "## 对账失败：线上数据版本与已提交快照不一致"
             echo ""
-            echo "- 期望（本仓 public/data/manifest.json 的 zzz.live）：\`$expected\`"
+            echo "- 期望（本仓数据、字体和更新记录的摘要）：\`$expected\`"
             echo "- 实际（$url）：\`${online:-<拉取失败>}\`"
             echo "- 含义：提交可能已到 master，但 Vercel 部署失败 / 未触发 / 被回滚；玩家仍看到旧数据。"
           } >> "$GITHUB_STEP_SUMMARY"

@@ -11,7 +11,7 @@
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
     "verify:assets": "node scripts/verify-fonts.mjs && node scripts/verify-icons.mjs --local && node scripts/generate-featured-birthdays.mjs --check && node scripts/verify-cjk-fonts.mjs",
-    "build:deploy": "vite build && node scripts/generate-sitemap.mjs && node scripts/generate-route-html.mjs && node scripts/verify-budget.mjs && node scripts/verify-vercel-config.mjs",
+    "build:deploy": "vite build && node scripts/snapshot.mjs --deploy && node scripts/generate-sitemap.mjs && node scripts/generate-route-html.mjs && node scripts/verify-budget.mjs && node scripts/verify-vercel-config.mjs",
     "build:ci": "pnpm run verify:assets && pnpm run verify:data && vue-tsc -b && pnpm run build:deploy",
     "sitemap": "node scripts/generate-sitemap.mjs",
     "audit": "node scripts/audit-runner.mjs",

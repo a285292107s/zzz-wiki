@@ -24,6 +24,15 @@ function mockHttpError(status: number) {
 const fetchMock = () => fetch as unknown as ReturnType<typeof vi.fn>
 
 describe('api.list / api.detail', () => {
+  it.each([new Error('offline'), {}])('retries a failed manifest after recovery', async failure => {
+    const { api } = await import('../src/data/api')
+    mockFetch(() => failure)
+    await expect(api.characters()).rejects.toThrow()
+    mockFetch(url => url.endsWith('/manifest.json') ? MANIFEST : { 1: { zh: '安比' } })
+    expect(await api.characters()).toHaveLength(1)
+    expect(fetchMock()).toHaveBeenCalledTimes(2)
+  })
+
   beforeEach(() => {
     vi.resetModules() // 隔离 api 模块级缓存（DESIGN.md P1：cache 只进不出）
   })
