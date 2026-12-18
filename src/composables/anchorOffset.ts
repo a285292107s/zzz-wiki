@@ -12,7 +12,7 @@ let cached: number | null = null
 
 function measure(): number {
   if (typeof window === 'undefined') return 76
-  const nav = document.querySelector<HTMLElement>('.section-nav')
+  const nav = document.querySelector<HTMLElement>('.section-nav, [data-anchor-bar]')
   if (!nav) {
     // 无横条（列表页等）：回落 CSS 变量（base.css 单一来源）
     const v = parseFloat(

@@ -44,11 +44,7 @@ Class: simplification
 - 入口：全站仍只有站头一处（桌面主排 / 窄屏底部栏），站点说明页只有页脚。首页不再承担索引导航。
 - 文案表里的 `home.heroSub` / `home.contents` / `home.spec` / `home.dataVersion` / `home.updatedAt` /
   `home.source` 随区块撤除，四语文件同步删键（`ui-text.test.ts` 守四语键集合一致）。
-- `verify:ui` 在采样前等页面**有限动画全部落定**（跳过 `endTime === Infinity` 的骨架扫光）：
-  牌堆「标本装匣」编排在首屏可见时立刻开演，采样若落在文字 opacity < 1 的那几百毫秒，
-  axe 会把半透明小字判成对比度不足——那是采样时机缺陷，不是配色缺陷。首页正文只剩 ~83 字，
-  故该脚本的 `ROUTE_MIN_MAIN_TEXT` 给 `/` 一档 60（默认 120 是「内容页有没有渲染」的判据，
-  封面页按内容页量会把正常页面判成没渲染）。
+- 检查文字对比度前等有限动画结束，避免入场时的半透明文字影响结果。
 
 ## Alternatives considered
 

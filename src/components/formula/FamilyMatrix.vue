@@ -20,7 +20,6 @@ const PIVOT = new Set(['def', 'pierce'])
 </script>
 
 <template>
-  <!-- 四条链并排：差别只在被标出的那一处 -->
   <div class="chains">
     <div v-for="f in families" :key="f.id" class="chain">
       <p class="chain-head">
@@ -56,7 +55,7 @@ const PIVOT = new Set(['def', 'pierce'])
       <tbody>
         <tr v-for="z in damageZones" :key="z.id" :class="{ pivot: PIVOT.has(z.id) }">
           <th scope="row" class="c-zone">
-            <a :href="`#z-${z.id}`" class="zone-link">{{ z.name }}</a>
+            <RouterLink :to="{ hash: `#z-${z.id}` }" class="zone-link">{{ z.name }}</RouterLink>
           </th>
           <td v-for="f in families" :key="f.id" class="c-cell">
             <span v-if="f.chain.includes(z.id)" class="yes" aria-hidden="true">●</span>

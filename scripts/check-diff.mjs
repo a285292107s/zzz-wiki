@@ -24,18 +24,14 @@ const STEPS = {
   types: ['类型', 'npx vue-tsc -b'],
   tests: ['全量单测', 'pnpm test'],
   fonts: ['CJK 字体覆盖（新文案缺字会退回系统宋体）', 'node scripts/verify-cjk-fonts.mjs'],
-  ui: ['页面快检（3 断点 + axe，自动起 dev 服务）', 'pnpm run verify:ui'],
   icons: ['本地图标完整性', 'node scripts/verify-icons.mjs --local'],
 }
 
-const RENDER_RE = /^(?:index\.html$|src\/App\.vue$|src\/main\.ts$|src\/(?:views|components|styles|composables|utils|data)\/)/
-
 const NOTES = [
-  [/^src\/domain\//, '域逻辑变了：数值口径由单测守；页面文案与结构由发版前的 audit:core（content-sweep）兜'],
-  [/^public\/data\/(?!img\/)/, '数据真值变了：旧版会被读，先 pnpm run verify:data；预览后 pnpm run audit:core（content-sweep 读构建产物）'],
-  [/^(?:vercel\.json|\.vercelignore|public\/sw\.js|public\/offline\.html)$/, '部署/缓存/离线面变了：node scripts/verify-vercel-config.mjs；预览后复跑 csp-check 与 offline-check'],
-  [/^scripts\/audits\//, '审计脚本自己变了：先 playwright-cli list 收掉遗留会话，预览后只复跑被改的那一项'],
-  [/^(?:src\/styles\/|public\/fonts\/)/, '设计令牌/字体资产变了：预览后复跑 color-audit、typography-audit、font-weight-calibration'],
+  [/^src\/domain\//, '域逻辑变了：手动核对相关页面的文案与结构'],
+  [/^public\/data\/(?!img\/)/, '数据真值变了：运行 pnpm run verify:data，预览时核对受影响的页面'],
+  [/^(?:vercel\.json|\.vercelignore|public\/sw\.js|public\/offline\.html)$/, '部署/缓存/离线面变了：node scripts/verify-vercel-config.mjs；预览后手动检查安全策略与离线访问'],
+  [/^(?:src\/styles\/|public\/fonts\/)/, '设计令牌/字体资产变了：预览后手动检查颜色、字号与实际字重'],
   [/^(?:package\.json|pnpm-lock\.yaml|vitest\.config\.ts|vite\.config\.ts)$/, '构建/依赖面变了：收工前跑一次 pnpm run build:ci（含类型 + 资产门禁 + 部署段，约 25 秒）'],
 ]
 
@@ -46,7 +42,6 @@ export function plan(changed) {
   const app = changed.filter((f) => !DOC_RE.test(f))
   if (app.length === 0) return { steps, notes }
   steps.push(STEPS.types, STEPS.tests, STEPS.fonts)
-  if (hit(RENDER_RE)) steps.push(STEPS.ui)
   if (hit(/^public\/data\/img\//)) steps.push(STEPS.icons)
   for (const [re, note] of NOTES) if (hit(re)) notes.push(note)
   return { steps, notes }

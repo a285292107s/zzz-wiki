@@ -98,7 +98,7 @@ const VIEW_OF = {
 const STATIC_META = {
   '/formulas': {
     label: '战斗公式',
-    desc: '一次命中的伤害按同一条乘法链结算：逐区列出系数来源、有效范围与失效条件。结构承接社区《绝区零数据机制导论》（2.0 版），供配装换算与读数核对。',
+    desc: '查阅伤害、失衡、属性异常等战斗公式，试算常规伤害与贯穿伤害。',
     kind: 'guide',
     src: 'src/data/formulaGuide.ts',
   },

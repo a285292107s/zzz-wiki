@@ -17,23 +17,16 @@ describe('验证选步', () => {
     expect(list).toContain('node scripts/verify-cjk-fonts.mjs')
   })
 
-  it('改视图或共享组件才触发页面快检', () => {
-    expect(cmds(['src/views/AgentsView.vue'])).toContain('pnpm run verify:ui')
-    expect(cmds(['src/components/detail/DetailHead.vue'])).toContain('pnpm run verify:ui')
-    expect(cmds(['src/domain/sections.ts'])).not.toContain('pnpm run verify:ui')
+  it.each(['src/views/AgentsView.vue', 'src/components/detail/DetailHead.vue', 'index.html'])('%s 使用常规检查', (file) => {
+    expect(cmds([file])).toEqual(cmds(['src/domain/sections.ts']))
   })
 
-  it('改入口 index.html 也算页面面', () => {
-    expect(cmds(['index.html'])).toContain('pnpm run verify:ui')
-  })
-
-  it('图片资产只查本地完整性，不查页面', () => {
+  it('图片资产额外检查本地完整性', () => {
     const list = cmds(['public/data/img/hero/1011.webp'])
     expect(list).toContain('node scripts/verify-icons.mjs --local')
-    expect(list).not.toContain('pnpm run verify:ui')
   })
 
-  it('数据真值与部署配置只给手动提示（要预览服务才能跑）', () => {
+  it('数据真值与部署配置只给手动提示', () => {
     expect(plan(['public/data/live/zh/character.json']).notes.join('\n')).toContain('verify:data')
     expect(plan(['vercel.json']).notes.join('\n')).toContain('verify-vercel')
   })

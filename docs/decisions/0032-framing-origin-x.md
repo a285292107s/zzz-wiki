@@ -29,8 +29,8 @@ hero 源图横跨 1.58–3.0:1，多数窄于 2.8，所以这是 hero 的常见�
   直接拿 `originX` 当翻转原点，平移过的画面会被翻到框外——本轮实拍撞到过整张图跑出横幅右侧。
 - **消费方**：zod 契约与 `heroCalibration` 读取口；`/calibrate` 的成品预览与网格缩略图；
   `AgentHead` 桌面横幅（`--hero-wide-origin-x`）与移动端头图；`AgentCardGrid`；首页飞行目的地
-  （`deckFraming` 的 `DeckDestination`，与 `AgentHead` 用同一条 `transform-origin`）；社交卡
-  （`og-cards.mjs`）。`pool` 条目也带可选 `originX`，免得 9:16 与 `pool` 派生两处漂移。
+  （`deckFraming` 的 `DeckDestination`，与 `AgentHead` 用同一条 `transform-origin`）。
+  `pool` 条目也带可选 `originX`，免得 9:16 与 `pool` 派生两处漂移。
 - **工具行为**：窄源图进入 hero 时先拖手柄放大，再横向拖取景框；`zoom=1` 时横向拖不动是几何必然。
 
 ## Alternatives considered

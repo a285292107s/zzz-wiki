@@ -90,6 +90,31 @@ describe('结算台 · 读数与乘区链一致', () => {
     expect(damage(w)).toBe(8981)
   })
 
+  it('持盾时取消失衡，减防按基础防御扣除，显示实际有效防御', async () => {
+    const w = mountBench()
+    await clickButton(w, '.presets .seg', '失衡窗口')
+    await clickButton(w, '.ctl-enemies .seg', '持秽盾首领')
+    expect(w.get('[role="switch"]').attributes('disabled')).toBeDefined()
+    expect(gates(w)['失衡易伤区']).toBe('×1')
+    await setSlider(w, '减防', 40)
+    expect(gates(w)['防御区']).toBe('×0.3731')
+    expect(w.get('.ctl-enemies-row').text().replaceAll(',', '')).toContain('1333.92')
+    await clickButton(w, '.ctl-enemies .seg', '首领敌人')
+    expect(w.get('[role="switch"]').attributes('disabled')).toBeUndefined()
+  })
+
+  it('贯穿模式独立输入贯穿力，保留常规攻击力且不提示穿透收益', async () => {
+    const w = mountBench()
+    await clickButton(w, '.presets .seg', '24% 穿透率')
+    await clickButton(w, '.bench-modes .seg', '贯穿伤害')
+    await setSlider(w, '贯穿力', 1000)
+    expect(damage(w)).toBe(30272)
+    expect(w.get('.preset-note').text()).not.toContain('15.06%')
+    expect(w.find('.preset-note .preset-link').exists()).toBe(false)
+    await clickButton(w, '.bench-modes .seg', '常规伤害')
+    expect(damage(w)).toBe(19791)
+  })
+
   it('预设与敌人档位不互相残留：预设后切回首领，减易伤回到 ×1', async () => {
     const w = mountBench()
     await clickButton(w, '.presets .seg', '持秽盾首领')

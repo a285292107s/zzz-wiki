@@ -29,7 +29,7 @@ Class: feature
   `cameraRect.framingTransform()` 生成，保证 `scale` 与 `scaleX` 同时在场。
 - **首页飞行的目的地**（`src/utils/deckFraming.ts`）：`DeckDestination` 增加 `zoom / originY`，
   起飞前变形把四件套一起切过去；降落端与起飞端的尺度是同一个数，交接不再有「缩放倍」的跳变。
-- **社交卡**（`scripts/build/og-cards.mjs`）：图带 1200×428 与 hero 同比例，按同一套四件套渲染，
+- **社交卡**：图带 1200×428 与 hero 同比例，按同一套四件套渲染，
   不再只吃平移。
 - **数据形状不变**：`modes.hero` 仍是完整四件套，不需要迁移；`tests/featured-pool.test.ts` 的往返用例
   已覆盖 hero 的缩放分支（宽幅源图 `pos / zoom / originY`、窄幅源图 `posY / zoom`）。

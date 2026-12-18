@@ -8,6 +8,7 @@
 | 你要做的事 | 读这份 | 不要读 |
 |---|---|---|
 | 任何任务的第一步 | [`AGENTS.md`](../AGENTS.md)（含 §0 硬性禁止项） | — |
+| 设计页面、排版、配色和交互 | [视觉语言](../DATA_GUIDE.md#10-视觉语言) · 开发环境 `/style` 查看组件示例 | — |
 | 改数据管线 / 字段 / 图标 / 排查数据异常 | [`DATA_GUIDE.md`](../DATA_GUIDE.md) | IMG_GUIDE |
 | 改目录分层 / 加新内容类型 / 判定"这段逻辑该放哪层" | [`DESIGN.md`](../DESIGN.md) + [`architecture.md`](./architecture.md) | QUALITY |
 | **判断某次 import 是否越界** | [`architecture.md`](./architecture.md)（边界表） | DESIGN 全文 |
@@ -16,7 +17,7 @@
 | 命名新文件 / 新组件 / 新 composable | [`conventions/naming.md`](./conventions/naming.md) | — |
 | 记游戏内术语 / 查术语边界 | [`conventions/glossary.md`](./conventions/glossary.md) | — |
 | **"上次为什么不这么做？"** | [`decisions/`](./decisions/) | — |
-| 验收品质指标 / 复跑审计 | [`QUALITY.md`](../QUALITY.md) + [`scripts/audits/README.md`](../scripts/audits/README.md) | — |
+| 验收品质指标 | [`QUALITY.md`](../QUALITY.md) | — |
 | 共享元素过渡 / 飞行动效 | [`src/utils/viewTransition/README.md`](../src/utils/viewTransition/README.md) | — |
 
 ## 单一事实源分区（一个事实只在一处完整定义）
@@ -27,7 +28,7 @@
 | 数据来源、表结构、图标兜底、失效信号、运维命令 | [`DATA_GUIDE.md`](../DATA_GUIDE.md) | 只引用 |
 | 架构愿景、分层、目录约定、实施状态 | [`DESIGN.md`](../DESIGN.md) | 只引用 |
 | **模块调用边界**（允许/严禁） | [`architecture.md`](./architecture.md) | 只引用 |
-| 设计语言（档案标本）与禁令 | [`DATA_GUIDE.md`](../DATA_GUIDE.md) §10 | 其余处压缩为一句引用 |
+| 设计语言（档案标本）与禁令 | [`DATA_GUIDE.md` §10](../DATA_GUIDE.md#10-视觉语言) | 其余处压缩为一句引用 |
 | 图片/媒体展示技法与核验流程 | [`IMG_GUIDE.md`](../IMG_GUIDE.md) | 只引用 |
 | 品质指标与复跑命令 | [`QUALITY.md`](../QUALITY.md) | 只引用 |
 | 数据/类型契约的形状 | `src/domain/schema.ts`（代码即事实） | 文档只写业务意图，**不抄字段列表** |

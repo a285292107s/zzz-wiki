@@ -31,9 +31,7 @@ const breaks = computed(() => attackItem.value.level >= targetItem.value.level)
 <template>
   <LabFrame
     anchor="interrupt-lab"
-    title="打断等级比较"
-    en="THE INTERRUPT CHECK"
-    lead="打断是一次等级比较：攻击的打断等级 ≥ 目标的抗打断等级即成立，相等亦可。选取攻击与目标即可读数。"
+    lead="选择攻击和目标，查看能否打断。"
   >
     <div v-scroll-region="'判定表（可横向滚动）'" class="grid-wrap">
       <table class="grid">

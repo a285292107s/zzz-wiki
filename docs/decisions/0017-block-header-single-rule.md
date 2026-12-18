@@ -45,8 +45,7 @@ Class: simplification
   字距站住，少一件装饰件。
 - 代价：头部少了「标题—标签」的连接件，右端注记更孤立；区块间距放大使页面变高约 5%；首页两处
   `.section-head` 与详情页同步变化（共享语法，故意不分叉）。
-- 遗留缺口：`/formulas` 不使用 `.section-head`，不受影响；审计判据换了实现，`QUALITY.md` 与
-  `scripts/audits/README.md` 已同轮更新。
+- `/formulas` 不使用 `.section-head`，不受影响。
 
 > 后续演进：[`0018`](./0018-section-divider-mark.md) 把区块头的开场线也移出头部 —— 分隔改由
 > `.section-head::before` 在区块之间空隙的中线画一条居中的金色短刻线；[`0019`](./0019-title-leader-dotted.md)

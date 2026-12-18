@@ -1,16 +1,15 @@
 <script setup lang="ts">
-defineProps<{ anchor: string; title: string; en: string; lead: string }>()
+import { LAB_LABELS } from '@/data/formulaGuide'
+
+defineProps<{ anchor: keyof typeof LAB_LABELS; lead: string }>()
 </script>
 
 <template>
-  <section :id="anchor" class="lab" :aria-labelledby="`${anchor}-title`">
-    <div class="lab-head">
-      <h3 :id="`${anchor}-title`" class="lab-title">{{ title }}</h3>
-      <span class="lab-en mono">{{ en }}</span>
-    </div>
+  <details :id="anchor" class="lab" tabindex="-1">
+    <summary class="lab-title">{{ LAB_LABELS[anchor] }}</summary>
     <p class="lab-lead">{{ lead }}</p>
     <slot />
-  </section>
+  </details>
 </template>
 
 <style scoped>
@@ -20,24 +19,12 @@ defineProps<{ anchor: string; title: string; en: string; lead: string }>()
   margin-bottom: var(--space-group);
 }
 
-.lab-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-}
-
 .lab-title {
+  cursor: pointer;
   font-family: var(--serif);
   font-weight: 500;
   font-size: var(--fs-lead);
   color: var(--ink-0);
-}
-
-.lab-en {
-  font-size: var(--fs-nano);
-  letter-spacing: 0.2em;
-  color: var(--ink-2);
 }
 
 .lab-lead {

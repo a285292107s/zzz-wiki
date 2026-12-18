@@ -45,9 +45,7 @@ Class: process
   复杂度上升；且它必须读 build manifest 才能算出 chunk 依赖图。
 - **收益**：慢网下首屏关键请求从「等 JS 引导」变成「HTML 解析期发起」；实测数字与结论记录在本记录
   与脚本头部注释中。
-- **遗留缺口**：`content-sweep` 等审计脚本**必须先 `pnpm run build:ci`**（不是 `pnpm run build`），
-  否则 `dist/` 里没有逐路由 HTML 与 sitemap，脚本会静默扫 0 页（已加负向防护，
-  见 `scripts/audits/README.md`）。
+- 核对逐路由 HTML 与 sitemap 前先运行 `pnpm run build:ci`，普通构建不生成这两类文件。
 
 > 相关：`QUALITY.md` §1 记录了首访 LCP 的测量口径（新上下文 + 禁 SW + 禁缓存三件套）。
 > 本记录的理由说明同时保留在 `scripts/generate-route-html.mjs` 的代码注释里。

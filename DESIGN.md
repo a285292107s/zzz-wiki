@@ -15,7 +15,7 @@
 1. 建立**数据契约单一事实源**，让 build 管线与前端永远无法漂移（含运行时校验 + CI 门禁）。
 2. 前端**分层化**：视图变薄、逻辑进 composables、重复下沉为组件、状态无库。
 3. **测试基建**从零到一，保护高风险纯逻辑。
-4. 保持现有铁律与视觉语言（见 §10），**不推倒重来、不改视觉**（token 级精修除外，见 §10 铁律 5 附注）。
+4. 重构时保持现有视觉语言（见 §10 第 5 条），允许微调设计变量。
 
 ## 2. 决策记录（ADR）
 
@@ -297,10 +297,9 @@ vitest 配置：node 环境测 utils/domain/api；jsdom + test-utils 测组件�
 
 ## 9. 设计系统文档（ADR-006）
 
-- 新增 /style 路由 → StyleGuideView.vue：陈列 tokens（色彩/字号/间距/圆角/边框）、chips、search、table、按钮、HollowImage 占位态、富文本行——全部用真实组件渲染，带使用说明与命名规范。
-  （2026-08 起 /style 与 /calibrate 均为 **dev-only** 页面：经 devRoutes.ts 登记、生产构建排除，见 §6.4。）
-- 样式层保持 tokens.css + base.css + 组件 scoped，不改变任何像素。
-- 该页同时充当开发者的组件速查手册，组件命名规范（PascalCase，职责单一）自此书面化。
+运行 `pnpm run dev` 后打开 `/style`，可在 [StyleGuideView](./src/views/StyleGuideView.vue) 查看设计变量实值和组件示例。该路由只在开发环境注册，见 §6.4。
+
+[tokens.css](./src/styles/tokens.css) 定义设计变量，[base.css](./src/styles/base.css) 定义跨页面样式，组件私有样式放在各自的 scoped 样式块。组件命名见[命名约定](./docs/conventions/naming.md)。
 
 ## 10. 铁律（重构不得违反）
 
@@ -308,7 +307,7 @@ vitest 配置：node 环境测 utils/domain/api；jsdom + test-utils 测组件�
 2. **版本号不硬编码**：一律从 manifest 的 zzz.live 动态取（站点只展示正式服数据，见 DATA_GUIDE §1）。
 3. **站外图标走 <HollowImage> + src/data/icons.ts 候选链**，禁止直连单一外部图源（本地自绘筛选资产例外，见 DATA_GUIDE §5）。
 4. **富文本经 rich.ts / stripRichText**，禁止裸插值；v-html 只在白名单渲染函数后使用。
-5. **视觉语言稳定**：**设计语言禁令的唯一完整定义在 [`DATA_GUIDE.md`](./DATA_GUIDE.md) §10**，本条不复述要素；token 级精修（字体族、浮层阴影）的记录点是 `tokens.css` 注释与 `/style`（§9），不在禁令之列。
+5. **视觉语言稳定**。设计规则与例外统一见 [DATA_GUIDE.md §10](./DATA_GUIDE.md#10-视觉语言)。调整设计变量时同步核对 §9 的组件示例和实际页面。
 6. **临时文件只进 temp/**；测试 fixture 当前**内联在测试文件内**（仓库无独立 fixture 目录）。
 7. **git 约定**：<type>: <中文摘要>；数据文件改动伴随 scripts 升级；不入库 dist/temp/.cache/_research_*。
 8. **依赖单锁**：包管理器为 pnpm，只维护 `pnpm-lock.yaml`（版本由 `package.json` 的 `packageManager` 钉住），

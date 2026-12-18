@@ -9,6 +9,7 @@ const SPEEDS = [
   { id: 'normal', label: '15.38%／秒', note: '其他普通敌人：恢复 6.5 秒' },
   { id: 'elite', label: '10%／秒', note: '其他精英敌人：恢复 10 秒' },
   { id: 'boss', label: '8.33%／秒', note: '其他首领敌人（含渔人蟹）：恢复 12 秒' },
+  { id: 'seven', label: '14.28%／秒', note: '阿劳恩、冥宁芙、简等：恢复约 7 秒' },
   { id: 'heavy', label: '7.69%／秒', note: '「卫士」、法布提、凶心疯汉、巴罗姆：恢复 13 秒' },
 ]
 
@@ -17,6 +18,7 @@ const SPEED_VALUE: Record<string, number> = {
   normal: 0.1538,
   elite: 0.1,
   boss: 0.0833,
+  seven: 0.1428,
   heavy: 0.0769,
 }
 
@@ -62,9 +64,7 @@ const selectedSpeed = computed(() => SPEEDS.find((s) => s.id === input.speed) ??
 <template>
   <LabFrame
     anchor="daze-lab"
-    title="失衡窗口构成"
-    en="THE STUN WINDOW"
-    lead="失衡窗口由瘫痪 1 秒（临界时间）与按失衡恢复速度计算的恢复期构成；「失衡持续时间提升 50%」实际改的是速度，秒数因敌人而异。下方可选择初始速度与调整量。"
+    lead="失衡时间包括 1 秒瘫痪和随恢复速度变化的恢复期。选择敌人的初始恢复速度，查看加成能延长多少秒。"
   >
     <div class="daze-grid">
       <div class="daze-controls">

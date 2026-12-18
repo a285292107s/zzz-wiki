@@ -159,7 +159,7 @@ function onError() {
      的页面上会抓到它，例：离线时本地缺的那一枚邦布图标） */
   font-size: var(--fs-small);
   letter-spacing: 0.08em;
-  color: var(--ink-3);
+  color: var(--ink-2);
   user-select: none;
 }
 

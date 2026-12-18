@@ -10,6 +10,7 @@ import {
   dazeRecoverySeconds,
   dazeRecoverySpeed,
   defenseZone,
+  effectiveDefense,
   disorderLevelZone,
   disorderRatio,
   enemyDefense,
@@ -80,6 +81,21 @@ describe('防御区 · 与 2.0 版导论的算例对齐', () => {
 })
 
 describe('秽盾 · 防御与减伤叠加', () => {
+  it('防御加成与减防先加减，再结算穿透率和穿透值', () => {
+    const inputs = { defUp: 0.8, defDown: 0.4, penRate: 0.24, penFlat: 20 }
+    expect(effectiveDefense(BOSS_DEF, inputs)).toBeCloseTo(952.8 * 1.4 * 0.76 - 20, 8)
+    expect(defenseZone(BOSS_DEF, { defUp: 0.8, defDown: 0.4 })).toBeCloseTo(1 / 2.68, 8)
+    const trade = pierceTradeoff(BOSS_DEF, { defUp: 0.8, defDown: 0.4 })
+    expect(trade.zoneBefore).toBeCloseTo(1 / 2.68, 8)
+    expect(trade.zoneAfter).toBeCloseTo(1 / (1 + 1.68 * 0.76), 8)
+  })
+
+  it('增伤接近上限时以实际可增加的倍率比较穿透收益', () => {
+    const trade = pierceTradeoff(46 / 50 * 794, { defDown: 0.8 })
+    expect(trade.breakEvenBonusZone).toBeLessThan(6)
+    expect(bonusZone(trade.breakEvenBonusZone - 1 + 0.3) / trade.breakEvenBonusZone - 1).toBeCloseTo(trade.gain, 8)
+  })
+
   it('秽浊流界下防御 ×1.8，防御区降至 0.3165', () => {
     expect(shieldDefenseZone(BOSS_DEF)).toBeCloseTo(0.3165, 4)
   })
@@ -153,17 +169,17 @@ describe('其余乘区', () => {
 })
 
 describe('失衡恢复与冻结时长', () => {
-  it('凶心疯汉叠加 +60% / −9% 后失衡持续 8.61 秒', () => {
+  it('凶心疯汉叠加 +60% / −9% 后失衡恢复期为 8.61 秒', () => {
     const speed = dazeRecoverySpeed(0.0769, [0.6, -0.09])
     expect(speed).toBeCloseTo(0.116119, 6)
     expect(dazeRecoverySeconds(0.0769, [0.6, -0.09])).toBeCloseTo(8.61, 2)
   })
 
-  it('装甲哈提叠加 +100% / −13% 后失衡持续 6.42 秒', () => {
+  it('装甲哈提叠加 +100% / −13% 后失衡恢复期为 6.42 秒', () => {
     expect(dazeRecoverySeconds(0.0833, [1, -0.13])).toBeCloseTo(6.42, 2)
   })
 
-  it('冻结时长随冻结时间抵抗收缩到 3.5 / 2.7 / 2.4 秒', () => {
+  it('冻结时长随冻结时间抵抗收缩到 3.5 / 2.75 / 2.375 秒', () => {
     expect(freezeSeconds(0)).toBeCloseTo(3.5, 6)
     expect(freezeSeconds(0.5)).toBeCloseTo(2.75, 6)
     expect(freezeSeconds(0.75)).toBeCloseTo(2.375, 6)

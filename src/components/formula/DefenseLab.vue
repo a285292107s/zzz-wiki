@@ -25,23 +25,25 @@ const SCENARIOS: { label: string; pen: number; defDown: number; note: string }[]
 
 const rows = computed(() =>
   ENEMY_PRESETS.map((e) => {
-    const def = enemyDefense(e.base1) * (e.shield ? DEFENSE_FORMULA.shieldDefenseMultiplier : 1)
-    const zone = defenseZone(def)
-    return { id: e.id, name: e.name, def, zone, pierce: 1 / zone }
+    const base = enemyDefense(e.base1)
+    const defUp = e.shield ? DEFENSE_FORMULA.shieldDefenseMultiplier - 1 : 0
+    const def = base * (1 + defUp)
+    const zone = defenseZone(base, { defUp })
+    return { id: e.id, name: e.name, base, defUp, def, zone, pierce: 1 / zone }
   }),
 )
 
 const picked = computed(() => rows.value.find((r) => r.id === input.enemy) ?? rows.value[2])
 
 const tradeoff = computed(() =>
-  pierceTradeoff(picked.value.def, { penBefore: input.pen, defDown: input.defDown }),
+  pierceTradeoff(picked.value.base, { defUp: picked.value.defUp, penBefore: input.pen, defDown: input.defDown }),
 )
 const gain = computed(() => tradeoff.value.gain)
 const threshold = computed(() => tradeoff.value.breakEvenBonusZone)
 
 const scenarioRows = computed(() =>
   SCENARIOS.map((s) => {
-    const t = pierceTradeoff(picked.value.def, { penBefore: s.pen, defDown: s.defDown })
+    const t = pierceTradeoff(picked.value.base, { defUp: picked.value.defUp, penBefore: s.pen, defDown: s.defDown })
     return { ...s, gain: t.gain, threshold: t.breakEvenBonusZone }
   }),
 )
@@ -55,9 +57,7 @@ function useScenario(s: (typeof SCENARIOS)[number]) {
 <template>
   <LabFrame
     anchor="defense-lab"
-    title="穿透率与防御区"
-    en="THE DEFENSE LEDGER"
-    lead="防御区只取决于攻方等级基数（60 级为 794）与受方有效防御，24% 穿透率的收益随之浮动。驱动盘 V 位「24% 穿透率」与「30% 属性增伤」的取舍即由此计算；下方可调穿透率与减防。"
+    lead="选择目标，调整穿透率和减防数值，比较不同敌人受到的伤害。60 级攻击方的等级基数为 794。"
   >
     <div v-scroll-region="'防御数据表（可横向滚动）'" class="def-table-wrap">
       <table class="hairline-table def-table">
@@ -85,8 +85,8 @@ function useScenario(s: (typeof SCENARIOS)[number]) {
       </table>
     </div>
     <p class="lab-note">
-      同等基础伤害下，贯穿伤害视防御区为 ×1，对{{ picked.name }}是常规伤害的
-      <span class="mono">{{ formatFactor(picked.pierce, 4) }}</span>。点选目标即可切换。
+      当贯穿增伤为 0、其他乘区相同时，贯穿伤害跳过防御区，对{{ picked.name }}是常规伤害的
+      <span class="mono">{{ formatFactor(picked.pierce, 4) }}</span>。此处未计入下方的减防与穿透。
     </p>
 
     <div class="tradeoff">
@@ -149,7 +149,7 @@ function useScenario(s: (typeof SCENARIOS)[number]) {
           <template v-else>防御已至下限，穿透无收益。</template>
         </p>
         <p class="out-foot">
-          30% 增伤的相对收益是 30 ÷ 原增伤区，穿透则只看防御被削减的比例。
+          原增伤区包含基础的 100%。增伤收益 = 实际新增倍率 ÷ 原倍率，最高叠至 ×6。穿透率最多按 100% 计算。
         </p>
       </div>
     </div>

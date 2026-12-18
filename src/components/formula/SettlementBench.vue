@@ -9,6 +9,7 @@ import {
   DEFENSE_FORMULA,
   defenseZone,
   enemyDefense,
+  effectiveDefense,
   formatFactor,
   formatInt,
   formatPercent,
@@ -25,6 +26,7 @@ import { ENEMY_PRESETS, type EnemyPresetId } from '@/data/formulaGuide'
 type EnemyId = EnemyPresetId
 type Key =
   | 'atk'
+  | 'piercePower'
   | 'ratio'
   | 'bonus'
   | 'critRate'
@@ -55,6 +57,7 @@ const ENEMIES = ENEMY_PRESETS
 
 const INITIAL: Record<Key, number> = {
   atk: 2000,
+  piercePower: 2000,
   ratio: 500,
   bonus: 120,
   critRate: 60,
@@ -106,7 +109,7 @@ const GROUPS: Group[] = [
   },
   {
     id: 'window',
-    label: '窗口',
+    label: '敌人状态',
     rows: [
       { key: 'vuln', label: '减易伤', min: -100, max: 100, step: 5, fmt: signedPercent },
     ],
@@ -124,7 +127,7 @@ const PIERCE_ROW: Row = {
 
 const STUN_ROW: Row = {
   key: 'stunRate',
-  label: '失衡易伤倍率',
+  label: '失衡易伤加成',
   min: 0,
   max: 200,
   step: 5,
@@ -133,6 +136,9 @@ const STUN_ROW: Row = {
 
 const visibleGroups = computed<Group[]>(() =>
   GROUPS.map((group) => {
+    if (group.id === 'base' && pierceMode.value) {
+      return { ...group, rows: group.rows.map((r): Row => r.key === 'atk' ? { ...r, key: 'piercePower', label: '贯穿力' } : r) }
+    }
     if (group.id === 'attacker' && pierceMode.value) {
       return { ...group, rows: [...group.rows, PIERCE_ROW] }
     }
@@ -147,21 +153,23 @@ const visibleGroups = computed<Group[]>(() =>
 )
 
 const enemy = computed(() => ENEMIES.find((e) => e.id === enemyId.value) ?? ENEMIES[2])
-const enemyDef = computed(() => {
-  const base = enemyDefense(enemy.value.base1)
-  return enemy.value.shield ? base * DEFENSE_FORMULA.shieldDefenseMultiplier : base
-})
-const enemyDefText = computed(() => formatStat(enemyDef.value, 2))
+const enemyDef = computed(() => enemyDefense(enemy.value.base1))
+const defenseInputs = computed(() => ({
+  defUp: enemy.value.shield ? DEFENSE_FORMULA.shieldDefenseMultiplier - 1 : 0,
+  defDown: state.defDown / 100,
+  penRate: state.pen / 100,
+}))
+const enemyDefText = computed(() => formatStat(effectiveDefense(enemyDef.value, defenseInputs.value), 2))
 const shieldTakenDown = computed(() =>
   enemy.value.shield ? DEFENSE_FORMULA.shieldDamageTakenDown : 0,
 )
 
-const base = computed(() => state.atk * (state.ratio / 100))
+const base = computed(() => (pierceMode.value ? state.piercePower : state.atk) * (state.ratio / 100))
 const bonusFactor = computed(() => bonusZone(state.bonus / 100))
 const critExpect = computed(() => critExpectation(state.critRate / 100, state.critDmg / 100))
 const critHit = computed(() => critZone(state.critDmg / 100))
 const defenseFactor = computed(() =>
-  defenseZone(enemyDef.value, { penRate: state.pen / 100, defDown: state.defDown / 100 }),
+  defenseZone(enemyDef.value, defenseInputs.value),
 )
 const resistFactor = computed(() => resistZone(state.res / 100))
 const vulnFactor = computed(() => vulnerabilityZone(state.vuln / 100, shieldTakenDown.value))
@@ -217,10 +225,15 @@ const PRESETS: { id: PresetId; label: string }[] = [
 ]
 
 function isPresetOn(id: PresetId): boolean {
-  if (id === 'pen') return state.pen === PRESET_PEN
+  if (id === 'pen') return !pierceMode.value && state.pen === PRESET_PEN
   if (id === 'stun') return stunned.value
   if (id === 'shield') return enemyId.value === 'shield'
   return false
+}
+
+function selectEnemy(id: EnemyId) {
+  enemyId.value = id
+  if (enemy.value.shield) stunned.value = false
 }
 
 function applyPreset(id: PresetId) {
@@ -232,12 +245,12 @@ function applyPreset(id: PresetId) {
     return
   }
   if (id === 'pen') state.pen = PRESET_PEN
-  if (id === 'stun') stunned.value = true
-  if (id === 'shield') enemyId.value = 'shield'
+  if (id === 'stun' && !enemy.value.shield) stunned.value = true
+  if (id === 'shield') selectEnemy('shield')
 }
 
 const penTradeoff = computed(() =>
-  pierceTradeoff(enemyDef.value, { defDown: state.defDown / 100 }),
+  pierceTradeoff(enemyDef.value, defenseInputs.value),
 )
 
 const presetNotes = computed<{ id: string; text: string }[]>(() => {
@@ -258,7 +271,9 @@ const presetNotes = computed<{ id: string; text: string }[]>(() => {
   if (isPresetOn('shield')) {
     notes.push({
       id: 'shield',
-      text: `持秽盾首领：防御 ×1.8、另有 ${Math.round(shieldTakenDown.value * 100)}% 减伤，防御区 ${fmtFactor(defenseFactor.value)}、减易伤区 ${fmtFactor(vulnFactor.value)}。`,
+      text: pierceMode.value
+        ? `贯穿伤害跳过防御区。秽盾仍提供 25% 减伤，减易伤区 ${fmtFactor(vulnFactor.value)}。`
+        : `持秽盾首领：防御加成 80%，另有 ${Math.round(shieldTakenDown.value * 100)}% 减伤，防御区 ${fmtFactor(defenseFactor.value)}、减易伤区 ${fmtFactor(vulnFactor.value)}。`,
     })
   }
   return notes
@@ -266,15 +281,9 @@ const presetNotes = computed<{ id: string; text: string }[]>(() => {
 </script>
 
 <template>
-  <section class="bench" aria-labelledby="bench-title">
+  <section class="bench" aria-label="伤害试算">
     <header class="bench-head">
-      <div class="bench-title-row">
-        <h3 id="bench-title" class="bench-title">结算台</h3>
-        <span class="bench-en mono">SETTLEMENT BENCH</span>
-      </div>
-      <p class="bench-intro">
-        同一份基础伤害依次经过七道闸。拖动读数，看最终伤害与各闸占比。
-      </p>
+      <p class="bench-intro">双方均按 60 级计算。常规伤害使用攻击力，贯穿伤害使用贯穿力。</p>
       <div class="bench-modes" role="group" aria-label="伤害类型">
         <button
           type="button"
@@ -301,6 +310,7 @@ const presetNotes = computed<{ id: string; text: string }[]>(() => {
             :key="p.id"
             type="button"
             class="seg mono"
+            :disabled="(p.id === 'pen' && pierceMode) || (p.id === 'stun' && enemy.shield)"
             :class="{ on: isPresetOn(p.id) }"
             :aria-pressed="p.id === 'reset' ? undefined : isPresetOn(p.id)"
             @click="applyPreset(p.id)"
@@ -315,10 +325,11 @@ const presetNotes = computed<{ id: string; text: string }[]>(() => {
               class="preset-link"
             >看「穿透率与防御区」</RouterLink>
           </span>
-          <span v-if="!presetNotes.length">
-            预设用于一键切到典型情境，彼此独立，点「重置」才清空全部读数：24% 穿透率是驱动盘 V 位主词条（
+          <span v-if="!presetNotes.length && pierceMode">贯穿伤害不受穿透率和减防影响。请直接填写面板贯穿力。</span>
+          <span v-else-if="!presetNotes.length">
+            驱动盘 V 位可选 24% 穿透率（
             <RouterLink :to="{ hash: '#defense-lab' }" class="preset-link">完整取舍</RouterLink>
-            ），失衡窗口让敌人进入失衡，持秽盾首领自带防御 ×1.8 与 25% 减伤。
+            ），仅影响经过防御区的伤害。
           </span>
         </p>
 
@@ -334,10 +345,10 @@ const presetNotes = computed<{ id: string; text: string }[]>(() => {
                 class="seg"
                 :class="{ on: enemyId === e.id }"
                 :aria-pressed="enemyId === e.id"
-                @click="enemyId = e.id"
+                @click="selectEnemy(e.id)"
               >{{ e.name }}</button>
             </div>
-            <p class="ctl-hint mono">{{ enemy.note }}，有效防御 {{ enemyDefText }}</p>
+            <p class="ctl-hint mono">{{ enemy.note }}<span v-if="!pierceMode">，有效防御 {{ enemyDefText }}</span></p>
           </div>
 
           <div v-if="group.id === 'window'" class="ctl">
@@ -347,12 +358,13 @@ const presetNotes = computed<{ id: string; text: string }[]>(() => {
                 type="button"
                 class="seg mono"
                 role="switch"
+                :disabled="enemy.shield"
                 :aria-checked="stunned"
                 @click="stunned = !stunned"
               >{{ stunned ? '失衡中' : '未失衡' }}</button>
             </div>
             <p class="ctl-hint">
-              {{ stunned ? '按失衡易伤倍率结算。' : '按「未失衡时失衡易伤」计，默认 0，本区 ×1。' }}
+              {{ enemy.shield ? '秽盾存在时，失衡比例最高为 99.5%，无法进入失衡。' : stunned ? '填写加成值。例如失衡条显示 150% 时，填 50%。' : '按「未失衡时失衡易伤」计，默认 0，本区 ×1。' }}
             </p>
           </div>
 
@@ -429,26 +441,6 @@ const presetNotes = computed<{ id: string; text: string }[]>(() => {
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-
-.bench-title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-}
-
-.bench-title {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: var(--fs-lead);
-  color: var(--ink-0);
-}
-
-.bench-en {
-  font-size: var(--fs-nano);
-  letter-spacing: 0.2em;
-  color: var(--ink-2);
 }
 
 .bench-intro {
@@ -560,6 +552,11 @@ const presetNotes = computed<{ id: string; text: string }[]>(() => {
   letter-spacing: 0.04em;
   line-height: 1.6;
   color: var(--ink-2);
+}
+
+.seg:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .presets {

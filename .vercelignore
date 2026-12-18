@@ -10,7 +10,7 @@
 #   + temp/                  6,815   （CDP profile / Lighthouse 报告 / 截图，682 MB）
 #   + .agents/               2,088
 #   + dist/                  1,447
-#   + .playwright-cli/         700
+#   + 浏览器会话目录           700
 #   + shots/ + .workbuddy/       6
 #   + 根级 gitignore 文件        4
 # 项目源码本身只有 1,393 个文件——多出来的 11,060 个全是本文件要挡掉的东西。
@@ -42,8 +42,6 @@ dist
 # 各 agent 运行时工作区
 .agents
 .workbuddy
-# playwright-cli 会话数据（快照 / console 日志）
-.playwright-cli
 # 历史截图
 shots
 # 个人编辑器设置

@@ -118,7 +118,7 @@ transform: scale({zoom}) scaleX({flipH ? -1 : 1})
 - **工具所见即所得**：翻转开启时 `/calibrate` 的全景图与取景框一起镜像显示、拖框方向随之镜像；成品预览与网格
   缩略图显示镜像后的成品。页面与工具共用 `cameraRect.ts` 的 `framingTransform()` 生成同一个 transform。
 - **翻转 + 横向平移**：`originX` 是源侧窗口中心；CSS 的镜像原点经 `framingOriginX()` 换算
-  （见 §3.2 注），预览、缩略图、详情页与飞行目的地都调同一个函数，社交卡因是 `.mjs` 构建脚本内联同公式。
+  （见 §3.2 注），预览、缩略图、详情页与飞行目的地都调同一个函数。
 - **首页牌堆**的两个画幅可独立翻转，选择规则见 §4。
 
 ### 3.6 hero 为什么单独一个画幅
@@ -230,7 +230,7 @@ transform: scale({zoom}) scaleX({flipH ? -1 : 1})
 | 潜能影像觉醒立绘 | 4:5，高 `clamp(430px,30vw,600px)`；≤1023 单列、框宽封顶 380px | 横构图 `object-fit: cover` + `object-position: {pos}% 50%`：cover 只裁左右，`pos` 是唯一变量，**不需要第二套 pos/zoom 校准公式**；`src/data/awaken-crops.json` 逐图设 `pos`（缺省 50），渲染在 `PotentialCinemaGroup.vue`，换图或改框比例后目检重调 |
 | 音擎详情画像 | 产品图 5:4；图标 1:1（`min(280px,34vw)`） | 有产品图整幅 `contain`（宽 `min(430px,38vw)`，窄屏 `min(430px,84vw)`），否则回落图标；两态是**不同的画幅**，由 `DetailHead` 的 `wide`/`fit` 切换，不是缺陷 |
 
-**社交卡的 hero 底图**（`scripts/build/og-cards.mjs`）画在图带 1200×428（≈2.8:1）里，与 hero 画幅同比例，
+**社交卡的 hero 底图**画在图带 1200×428（≈2.8:1）里，与 hero 画幅同比例，
 因此按同一套取景参数（含 `zoom` / `originX` / `originY`）渲染；改图带高度必须重算，否则取景与页面漂离。
 
 **觉醒区界面件**：`…Text.webp` 拉丁名美术字当铭牌（左下、按高度定尺寸、`opacity .66`，不承担信息）；

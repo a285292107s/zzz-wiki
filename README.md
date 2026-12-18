@@ -84,7 +84,6 @@ scripts/
   build-data.ts  # 数据管线入口（pnpm run data）
   sync-data.ts   # 数据+图标同步（**CI/定时唯一写者**，pnpm run sync；由 data-sync workflow 触发并提交）
   verify-data.ts # zod 契约校验（pnpm run verify:data）
-  probes/        # 长期保留的一次性性能探针（LCP / DPR 复核；不是 audit 工具箱的一部分）
   generate-sitemap.mjs  # dist/sitemap.xml 生成（build:ci 中 vite build 之后）
 tests/           # vitest 单元/组件测试
 public/

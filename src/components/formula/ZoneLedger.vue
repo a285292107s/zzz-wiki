@@ -10,41 +10,22 @@ const zones = computed(() =>
   props.ids.map((id) => zoneById(id)).filter((z): z is Zone => Boolean(z)),
 )
 
-const AXIS: Record<string, { min: number; max: number; note?: string }> = {
-  def: { min: 0, max: 1.2, note: '本行单独取 0–1.2 轴：防御区只减不增' },
-}
-
-function axisOf(id: string) {
-  return AXIS[id] ?? { min: 0, max: 10 }
-}
-
-function rangeText(zone: Zone): string {
-  return zone.bands?.map((b) => `×${b.min} – ×${b.max}`).join(' ／ ') ?? ''
-}
 </script>
 
 <template>
   <div class="ledger">
-    <p class="ledger-axis mono">
-      标尺为各乘区系数刻度（0–10 轴）；竖线为 ×1 不增不减位；色带为有效范围，
-      越界不计入结算。
-    </p>
-
-    <article v-for="zone in zones" :id="`z-${zone.id}`" :key="zone.id" class="zone">
-      <span class="z-no mono" aria-hidden="true">{{ zone.no }}</span>
-
-      <div class="z-main">
-        <header class="z-head">
-          <h3 class="z-name">{{ zone.name }}</h3>
-          <span class="z-en mono">{{ zone.en }}</span>
-        </header>
-
-        <p class="z-summary">{{ zone.summary }}</p>
-
-        <div class="z-math">
-          <FormulaMath :tokens="zone.formula" />
-        </div>
-
+    <article v-for="zone in zones" :id="`z-${zone.id}`" :key="zone.id" class="zone" tabindex="-1">
+      <header class="z-head">
+        <h3 class="z-name">{{ zone.name }}</h3>
+        <span v-for="band in zone.bands" :key="band.label" class="z-range mono">
+          {{ band.label }}　×{{ band.min }} – ×{{ band.max }}
+        </span>
+      </header>
+      <div class="z-math"><FormulaMath :tokens="zone.formula" size="lg" /></div>
+      <p class="z-summary">{{ zone.summary }}</p>
+      <details v-if="zone.variants?.length || zone.facts?.length || zone.traps?.length">
+        <summary>{{ zone.variants?.length ? '分项公式与说明' : '适用条件与例外' }}</summary>
+        <ZoneRuler v-if="zone.bands && zone.bands.length > 1" :bands="zone.bands" :axis-max="5" />
         <ul v-if="zone.variants?.length" class="z-variants">
           <li v-for="v in zone.variants" :key="v.label" class="z-variant">
             <span class="v-label mono">{{ v.label }}</span>
@@ -62,57 +43,30 @@ function rangeText(zone: Zone): string {
         <ul v-if="zone.traps?.length" class="z-traps">
           <li v-for="(t, i) in zone.traps" :key="i">{{ t }}</li>
         </ul>
-      </div>
-
-      <div v-if="zone.bands?.length" class="z-side">
-        <ZoneRuler
-          :bands="zone.bands"
-          :axis-min="axisOf(zone.id).min"
-          :axis-max="axisOf(zone.id).max"
-        />
-        <p class="z-range mono">{{ rangeText(zone) }}</p>
-        <ul v-if="zone.bands.length > 1" class="z-band-legend">
-          <li v-for="(b, i) in zone.bands" :key="b.label" :class="{ alt: i > 0 }">
-            <i aria-hidden="true" />
-            <span>{{ b.label }}</span>
-          </li>
-        </ul>
-        <p v-if="axisOf(zone.id).note" class="z-axis-note">{{ axisOf(zone.id).note }}</p>
-      </div>
+      </details>
     </article>
   </div>
 </template>
 
 <style scoped>
-.ledger {
+.zone {
+  padding: 24px 0;
   border-top: var(--rule);
 }
 
-.ledger-axis {
-  padding: 12px 0 0;
-  font-size: var(--fs-nano);
-  line-height: 1.9;
-  letter-spacing: 0.02em;
+.z-range, summary {
   color: var(--ink-2);
+  font-size: var(--fs-caption);
 }
 
-.zone {
-  display: grid;
-  grid-template-columns: 62px minmax(0, 1fr);
-  gap: 4px 22px;
-  padding: 30px 0;
-  border-bottom: var(--rule);
+summary {
+  cursor: pointer;
+  width: fit-content;
+  padding: 10px 0 4px;
 }
 
-.z-no {
-  font-size: var(--fs-micro);
-  letter-spacing: 0.1em;
-  color: var(--ink-3);
-  padding-top: 6px;
-}
-
-.z-main {
-  min-width: 0;
+summary:hover, details[open] summary {
+  color: var(--amber-hi);
 }
 
 .z-head {
@@ -130,12 +84,6 @@ function rangeText(zone: Zone): string {
   color: var(--ink-0);
 }
 
-.z-en {
-  font-size: var(--fs-nano);
-  letter-spacing: 0.2em;
-  color: var(--ink-2);
-}
-
 .z-summary {
   margin-top: 8px;
   max-width: 64ch;
@@ -147,7 +95,7 @@ function rangeText(zone: Zone): string {
 .z-math {
   margin-top: 14px;
   padding: 10px 14px;
-  border-left: 2px solid var(--amber);
+  border-left: 1px solid var(--line-2);
   background: var(--bg-2);
 }
 
@@ -218,7 +166,7 @@ function rangeText(zone: Zone): string {
 }
 
 .z-traps li::before {
-  content: '!';
+  content: '—';
   position: absolute;
   left: 0;
   top: 0;
@@ -227,88 +175,10 @@ function rangeText(zone: Zone): string {
   color: var(--amber);
 }
 
-.z-side {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-left: 8px;
-  margin-top: 12px;
-}
-
-.z-range {
-  font-size: var(--fs-micro);
-  letter-spacing: 0.06em;
-  color: var(--ink-1);
-}
-
-.z-band-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  font-size: var(--fs-nano);
-  color: var(--ink-2);
-}
-
-.z-band-legend li {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.z-band-legend i {
-  width: 14px;
-  height: 5px;
-  background: color-mix(in srgb, var(--amber) 22%, transparent);
-  border-left: 1px solid var(--amber);
-  border-right: 1px solid var(--amber);
-}
-
-.z-band-legend li.alt i {
-  height: 2px;
-  background: color-mix(in srgb, var(--ink-1) 26%, transparent);
-  border-color: var(--ink-1);
-}
-
-.z-axis-note {
-  font-size: var(--fs-nano);
-  line-height: 1.7;
-  color: var(--ink-2);
-}
-
-@media (min-width: 1040px) {
-  .zone {
-    grid-template-columns: 62px minmax(0, 1fr) 180px;
-  }
-
-  .z-side {
-    grid-column: auto;
-    padding-left: 0;
-    margin-top: 4px;
-    padding-top: 6px;
-    border-left: 1px solid var(--line-0);
-    padding-left: 18px;
-  }
-}
-
 @media (max-width: 600px) {
-  .zone {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    padding: 26px 0;
-  }
-
-  .z-no {
-    padding-top: 0;
-  }
-
   .z-fact {
     grid-template-columns: 1fr;
     gap: 2px;
-  }
-
-  .z-math {
-    padding: 10px 12px;
   }
 }
 </style>

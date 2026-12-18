@@ -110,9 +110,7 @@ if (iJson >= 0 && iManifest >= 0 && iManifest < iJson)
   fail('/data/manifest.json 规则须排在 /data/(.*\\.json) 之后（否则被通配覆盖）')
 else ok('manifest 重验证规则顺序正确（在 JSON 通配之后）')
 
-/* 6) 安全响应头（同样只在生产生效，本地测不到——用断言替代线上试错）
-      候选策略已由 scripts/audits/csp-check.js 本地实测：零 securitypolicyviolation、
-      字体/图片/检索/下拉/浮层全部正常。 */
+/* 6) 安全响应头（同样只在生产生效，本地测不到——用断言替代线上试错） */
 const headerValue = (source, key) =>
   rules
     .filter((r) => r.source === source)
@@ -173,7 +171,7 @@ for (const [key, label] of [
 
 /* 7) 上传面：Vercel CLI **不读 .gitignore**，只排除它自己的内置清单。
       2026-10 实测一次部署上传 12,453 个文件（入库 1,393 + temp/ 6,815 +
-      .agents/ 2,088 + dist/ 1,447 + .playwright-cli/ 700 + …），
+      .agents/ 2,088 + dist/ 1,447 + 浏览器会话目录 700 + …），
       破万文件同时撞上 hobby 套餐上传请求上限（>5000 → 429），部署在上传阶段就失败。
       断言：.gitignore 里每个「构建不需要」的顶层目录都必须在 .vercelignore 中列明。
       注：.gitignore 自身在 Vercel 默认排除清单内，线上构建读不到它，故本段只在本地生效

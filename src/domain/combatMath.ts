@@ -1,4 +1,5 @@
 const LEVEL_BASE = 794
+const BONUS_CAP = 6
 
 export const DEFENSE_FORMULA = {
   levelBase: LEVEL_BASE,
@@ -11,6 +12,7 @@ export const DEFENSE_FORMULA = {
 export interface DefenseInputs {
   penRate?: number
   penFlat?: number
+  defUp?: number
   defDown?: number
   defIgnore?: number
 }
@@ -27,15 +29,17 @@ export function enemyDefense(base1: number, levelBase = LEVEL_BASE): number {
   return (base1 / DEFENSE_FORMULA.enemyDefenseDivisor) * levelBase
 }
 
-export function defenseZone(enemyDef: number, inputs: DefenseInputs = {}): number {
-  const shred = clamp(unit(inputs.defDown) + unit(inputs.defIgnore), 0, 1)
-  const scaled = enemyDef * (1 - shred) * (1 - unit(inputs.penRate))
-  const effective = Math.max(0, scaled - (inputs.penFlat ?? 0))
-  return clamp(LEVEL_BASE / (effective + LEVEL_BASE), 0.0001, 1)
+export function effectiveDefense(baseDefense: number, inputs: DefenseInputs = {}): number {
+  const multiplier = 1 + (inputs.defUp ?? 0) - unit(inputs.defDown) - unit(inputs.defIgnore)
+  return Math.max(0, baseDefense * multiplier * (1 - unit(inputs.penRate)) - (inputs.penFlat ?? 0))
+}
+
+export function defenseZone(baseDefense: number, inputs: DefenseInputs = {}): number {
+  return LEVEL_BASE / (effectiveDefense(baseDefense, inputs) + LEVEL_BASE)
 }
 
 export function critZone(critDamage: number): number {
-  return 1 + critDamage
+  return clamp(1 + critDamage, 1, 10)
 }
 
 export const PEN_CANDIDATE = 0.24
@@ -50,25 +54,25 @@ export interface PierceTradeoff {
 
 export function pierceTradeoff(
   enemyDef: number,
-  inputs: { penBefore?: number; defDown?: number; penAdded?: number; rivalBonus?: number } = {},
+  inputs: { penBefore?: number; defUp?: number; defDown?: number; penAdded?: number; rivalBonus?: number } = {},
 ): PierceTradeoff {
   const penBefore = inputs.penBefore ?? 0
-  const defDown = inputs.defDown ?? 0
+  const { defDown, defUp } = inputs
   const penAdded = inputs.penAdded ?? PEN_CANDIDATE
   const rivalBonus = inputs.rivalBonus ?? BONUS_CANDIDATE
-  const zoneBefore = defenseZone(enemyDef, { penRate: penBefore, defDown })
-  const zoneAfter = defenseZone(enemyDef, { penRate: penBefore + penAdded, defDown })
+  const zoneBefore = defenseZone(enemyDef, { penRate: penBefore, defDown, defUp })
+  const zoneAfter = defenseZone(enemyDef, { penRate: penBefore + penAdded, defDown, defUp })
   const gain = relativeGain(zoneBefore, zoneAfter)
   return {
     zoneBefore,
     zoneAfter,
     gain,
-    breakEvenBonusZone: gain > 0 ? rivalBonus / gain : Number.POSITIVE_INFINITY,
+    breakEvenBonusZone: gain > 0 ? Math.min(rivalBonus / gain, BONUS_CAP / (1 + gain)) : Number.POSITIVE_INFINITY,
   }
 }
 
 export function critExpectation(critRate: number, critDamage: number): number {
-  return 1 + unit(critRate) * critDamage
+  return 1 + unit(critRate) * (critZone(critDamage) - 1)
 }
 
 export function resistZone(resist: number): number {
@@ -84,7 +88,7 @@ export function stunVulnerabilityZone(stunned: boolean, rate: number): number {
 }
 
 export function bonusZone(up = 0, down = 0): number {
-  return clamp(1 + up - down, 0, 6)
+  return clamp(1 + up - down, 0, BONUS_CAP)
 }
 
 export function pierceBonusZone(bonus = 0): number {
@@ -156,7 +160,7 @@ export function freezeSeconds(resist = 0): number {
 }
 
 export function shieldDefenseZone(enemyDef: number, shieldMultiplier = DEFENSE_FORMULA.shieldDefenseMultiplier): number {
-  return defenseZone(enemyDef * shieldMultiplier)
+  return defenseZone(enemyDef, { defUp: shieldMultiplier - 1 })
 }
 
 export function withShieldDamageRatio(

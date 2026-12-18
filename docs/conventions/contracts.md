@@ -78,7 +78,6 @@ src/data/types.ts      ← 类型别名 + 对外 import 面（**只再导出，�
   必须镜像全景与取景框，否则「校准所见即页面所见」不成立。
   **翻转时的 X 原点必须经 `cameraRect.framingOriginX()` 换算**（它是 originX + zoom 的函数，zoom=1 时恒 50）：
   直接把源侧的 `originX` 写进 `transform-origin`，平移过的画面会被翻到框外（实测整张图跑到右侧）。
-  社交卡脚本是 `.mjs` 不能引 TS，内联同一公式——改换算公式必须同时改 `og-cards.mjs`。
 - **hero 的 `zoom / originX / originY` 必须同时进飞行目的地**（`FeaturedDeck` → `AgentHead`）：`deckFraming` 的
   `DeckDestination` 要带这三项，且与 `AgentHead` 桌面横幅用同一个 `framingTransform()` 生成 transform、
   同一条 `transform-origin`（`originX` 缺省 50）。只改一边时，飞行交接处会按缩放倍数跳一下或横向错位，
@@ -87,7 +86,7 @@ src/data/types.ts      ← 类型别名 + 对外 import 面（**只再导出，�
   刻度位置用同一变量算行程（刻度中心 = 滑钮中心），一旦把变量改写在 `input.level-range` 上，
   刻度仍按外层旧值定中心，触屏两端刻度会各偏半个差值（18px 时代实测偏 3.5px）。
   触屏与桌面的差别只有两处：这枚变量与 input 的**透明内边距**——命中带 ≥24px 靠 padding 撑，
-  不靠把钮做大，所以缩钮不会缩小可拖区域（判据由 `reflow-spacing.js` 守）。
+  不靠把钮做大，所以缩钮不会缩小可拖区域。
 - **钮的形状按轴的性质分**：连续轴（属性等级 / 精炼 / 邦布等级）用方钮，分段档（技能招式与核心技的
   等级尺）用菱形，菱形是同一尺寸方钮的内接形（边长 × 0.7071，外接框仍等于 `--thumb-size`）——
   **边长不得写成整钮尺寸**，旋转 45° 后外接框会涨到 1.41 倍，短轨道上直接变成一块压过发丝线的色块。

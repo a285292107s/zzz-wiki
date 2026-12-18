@@ -24,8 +24,7 @@ Class: simplification
 - **断点必须与站头主排导航的 1000 同值**（`SiteHeader.vue` 的 `max-width: 999` 与
   `min-width: 1000`）：站头能给出品类入口的宽度，就是页头不必再给一遍的宽度。改任一侧都要同改另一侧。
 - 窄屏行为一字不变：动作行、链接文案、命中区、间距全部照旧。
-- `scripts/audits/keyboard-journey.js` 的返回链接断言拆成两段：1440 下断言动作行不渲染且站头
-  当前类目指向 `/agents`，768 下断言返回链接可聚焦。守的对象随断点一起换，断言总数不变。
+- 手动检查返回入口。1440px 下动作行不渲染，站头当前类目指向 `/agents`。768px 下返回链接可聚焦。
 
 ## Alternatives considered
 
