@@ -9,7 +9,8 @@ const AGENTS_VIEW_KEY = 'zzz-wiki:agents-view'
 vi.mock('../src/data/resources', () => ({
   listFor: () =>
     Promise.resolve([
-      { Id: 1011, icon: 'IconRole01', camp: 1, camp_name: '狡兔屋', element: 203, type: 1, rank: 3 },
+      { Id: 1021, camp: 2, camp_name: '白祇重工', element: 201, type: 2, rank: 4, max_stats: { hp: 9000 } },
+      { Id: 1011, icon: 'IconRole01', camp: 1, camp_name: '狡兔屋', element: 203, type: 1, rank: 3, max_stats: { hp: 7500 } },
     ]),
 }))
 
@@ -39,6 +40,28 @@ async function mountAgents() {
 describe('AgentsView（名录页的陈列版本）', () => {
   beforeEach(() => {
     localStorage.clear()
+  })
+
+  it('多选条件组内取并集、组间取交集，切换视图和重置筛选保留排序', async () => {
+    const { w, router } = await mountAgents()
+    await router.replace('/agents?attr=201,203&rank=3')
+    await flushPromises()
+    expect(w.getComponent({ name: 'AgentCardList' }).props('items')).toHaveLength(1)
+    await w.get('.view-switch button:last-child').trigger('click')
+    await w.get('.stats-toggle input').setValue(true)
+    await w.get('.ordering select').setValue('hp')
+    await flushPromises()
+    expect(router.currentRoute.value.query).toMatchObject({ rank: '3', sort: 'hp', dir: 'desc' })
+    await w.get('.reset').trigger('click')
+    await flushPromises()
+    expect(router.currentRoute.value.query).toEqual({ sort: 'hp', dir: 'desc' })
+    expect(w.getComponent({ name: 'AgentTableList' }).props('items').map((r: { Id: number }) => r.Id)).toEqual([1021, 1011])
+    await w.get('.view-switch button:first-child').trigger('click')
+    expect(w.find('.ordering').exists()).toBe(false)
+    expect(router.currentRoute.value.query).toEqual({ sort: 'hp', dir: 'desc' })
+    await w.get('.view-switch button:last-child').trigger('click')
+    expect(w.get<HTMLSelectElement>('.ordering select').element.value).toBe('hp')
+    w.unmount()
   })
 
   it('点切换钮即换陈列、落盘，且地址栏保持干净（版本不进 URL）', async () => {

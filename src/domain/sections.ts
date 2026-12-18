@@ -1270,6 +1270,23 @@ const STAT_LABELS = {
   energyRegen: uiLoc('detail.energyRegen'),
 } as const
 
+export function characterBaseStats(
+  stats: Record<string, StatCell> | undefined,
+  levelDict: Record<string, unknown> | undefined | null,
+  lv: number,
+) {
+  const seg = charBreakSegment(levelDict, lv)
+  const value = (key: string, growth: string, bonus = 0) => {
+    const base = cell(stats, key)
+    return base == null ? null : statAtLevel(base, cell(stats, growth) ?? 0, bonus, lv)
+  }
+  return {
+    hp: value('hp_max', 'hp_growth', seg?.hp),
+    atk: value('attack', 'attack_growth', seg?.attack),
+    def: value('defence', 'defence_growth', seg?.defence),
+  }
+}
+
 export function characterStatsAtLevel(
   stats: Record<string, StatCell> | undefined,
   levelDict: Record<string, unknown> | undefined | null,
@@ -1277,15 +1294,12 @@ export function characterStatsAtLevel(
   lang: Lang,
 ): StatItem[] {
   if (!stats) return []
-  const seg = charBreakSegment(levelDict, lv)
-  const segHp = seg?.hp ?? 0
-  const segAtk = seg?.attack ?? 0
-  const segDef = seg?.defence ?? 0
+  const base = characterBaseStats(stats, levelDict, lv)
   const s = (k: keyof typeof STAT_LABELS) => pickText(STAT_LABELS[k], lang)
   const rows: Array<[string, string | null]> = [
-    [s('hp'), numStr(cell(stats, 'hp_max'), cell(stats, 'hp_growth'), segHp, lv)],
-    [s('atk'), numStr(cell(stats, 'attack'), cell(stats, 'attack_growth'), segAtk, lv)],
-    [s('def'), numStr(cell(stats, 'defence'), cell(stats, 'defence_growth'), segDef, lv)],
+    [s('hp'), base.hp?.toString() ?? null],
+    [s('atk'), base.atk?.toString() ?? null],
+    [s('def'), base.def?.toString() ?? null],
     [s('impact'), cell(stats, 'break_stun') != null ? String(cell(stats, 'break_stun')) : null],
     [s('critRate'), pctOrNull(cell(stats, 'crit'))],
     [s('critDmg'), pctOrNull(cell(stats, 'crit_damage'))],
@@ -1297,17 +1311,6 @@ export function characterStatsAtLevel(
   return rows
     .filter((r): r is [string, string] => r[1] != null)
     .map(([label, value]) => ({ label, value }))
-}
-
-/** 成长属性的面板值（整数） */
-function numStr(
-  base: number | null,
-  growth: number | null,
-  bonus: number,
-  lv: number,
-): string | null {
-  if (base == null) return null
-  return String(statAtLevel(base, growth ?? 0, bonus, lv))
 }
 
 /** 百分比属性的面板值 */

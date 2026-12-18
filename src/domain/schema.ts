@@ -72,6 +72,7 @@ export const CharacterListItemSchema = z
     Id: z.number(),
     code: z.string().optional(),
     rank: RarityCharSchema.optional(),
+    max_stats: z.object({ hp: z.number().nullable(), atk: z.number().nullable(), def: z.number().nullable() }).optional(),
     type: SpecCodeSchema.optional(),
     element: AttrCodeSchema.optional(),
     /** 特殊属性展示名（构建期由详情 special_element_type.name 注入，如「烈霜」） */

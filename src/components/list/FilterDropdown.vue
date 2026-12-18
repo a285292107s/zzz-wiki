@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
-import { ELEMENTS, PROFESSIONS, type AttrCode, type SpecCode } from '@/domain/enums'
+import { RANK_TO_TIER, ELEMENTS, PROFESSIONS, type AttrCode, type SpecCode } from '@/domain/enums'
 import { pickText } from '@/domain/lang'
 import { elementIconUrl, professionIconUrl, campIconUrl } from '@/domain/filterIcons'
 import { useUiText } from '@/composables/useUiText'
@@ -15,6 +15,8 @@ export interface CampOption {
 
 const props = withDefaults(
   defineProps<{
+    selection?: Record<FilterKey, number[]>
+    ranks?: number[]
     attr?: 'all' | AttrCode
     prof?: 'all' | SpecCode
     camp?: CampFilter
@@ -31,11 +33,13 @@ const props = withDefaults(
 )
 
 const emit = defineEmits<{
+  (e: 'change', key: FilterKey, values: number[]): void
   (e: 'update:attr', v: 'all' | AttrCode): void
   (e: 'update:prof', v: 'all' | SpecCode): void
   (e: 'update:camp', v: CampFilter): void
 }>()
 
+export type FilterKey = 'attr' | 'prof' | 'camp' | 'rank'
 type FilterValue = 'all' | number
 
 interface FilterOption {
@@ -47,7 +51,7 @@ interface FilterOption {
 }
 
 interface FilterGroup {
-  key: 'attr' | 'prof' | 'camp'
+  key: FilterKey
   label: string
   allLabel: string
   current: FilterValue
@@ -111,14 +115,35 @@ const groups = computed<FilterGroup[]>(() => {
       ],
     })
   }
+  if (props.ranks?.length) {
+    list.push({
+      key: 'rank',
+      label: t.value.list.rarity,
+      allLabel: t.value.list.rankAll,
+      current: 'all',
+      options: [
+        { value: 'all', label: t.value.list.rankAll, iconUrl: null },
+        ...props.ranks.map(value => ({ value, label: RANK_TO_TIER[value]!, iconUrl: null })),
+      ],
+    })
+  }
   return list
 })
 
+function selected(g: FilterGroup, value: FilterValue) {
+  const values = props.selection?.[g.key]
+  if (!values) return g.current === value
+  return value === 'all' ? !values.length : values.includes(value)
+}
+
 function currentOption(g: FilterGroup): FilterOption | undefined {
-  return g.options.find((o) => o.value === g.current)
+  if ((props.selection?.[g.key].length ?? 0) > 1) return undefined
+  return g.options.find((o) => selected(g, o.value))
 }
 
 function currentLabel(g: FilterGroup): string {
+  const count = props.selection?.[g.key].length ?? 0
+  if (count > 1) return g.label + ' · ' + count
   return currentOption(g)?.label ?? g.allLabel
 }
 
@@ -165,7 +190,14 @@ function moveOption(key: string, delta: number): void {
 }
 
 function select(g: FilterGroup, value: FilterValue) {
-  if (g.key === 'attr') emit('update:attr', value as 'all' | AttrCode)
+  if (props.selection) {
+    const values = props.selection[g.key]
+    const next = value === 'all' ? [] : values.includes(value)
+      ? values.filter(v => v !== value)
+      : [...values, value]
+    emit('change', g.key, next)
+    if (value !== 'all') return
+  } else if (g.key === 'attr') emit('update:attr', value as 'all' | AttrCode)
   else if (g.key === 'prof') emit('update:prof', value as 'all' | SpecCode)
   else emit('update:camp', value as CampFilter)
   openGroup.value = null
@@ -217,7 +249,7 @@ onUnmounted(() => {
         type="button"
         class="trigger"
         :data-key="g.key"
-        :class="{ open: openGroup === g.key, active: g.current !== 'all' }"
+        :class="{ open: openGroup === g.key, active: !selected(g, 'all') }"
         :aria-haspopup="'listbox'"
         :aria-expanded="openGroup === g.key"
         :aria-label="`${g.label}：${currentLabel(g)}`"
@@ -232,7 +264,7 @@ onUnmounted(() => {
           loading="lazy"
         />
         <svg
-          v-else-if="currentOption(g)?.color && g.current !== 'all'"
+          v-else-if="currentOption(g)?.color && !selected(g, 'all')"
           class="opt-ic opt-fallback"
           viewBox="0 0 16 16"
           :style="{ '--ph-color': currentOption(g)!.color }"
@@ -241,23 +273,25 @@ onUnmounted(() => {
           <circle cx="8" cy="8" r="6" fill="none" stroke="var(--ph-color)" stroke-width="2" />
         </svg>
         <span class="trigger-label">{{ currentLabel(g) }}</span>
+        <span v-if="selection" class="short-label">{{ selected(g, 'all') ? g.label : selection[g.key].length > 1 ? g.label + selection[g.key].length : currentLabel(g) }}</span>
         <svg class="caret" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" />
         </svg>
       </button>
 
-      <div v-if="openGroup === g.key" class="popover" role="listbox" :aria-label="g.label">
+      <div v-if="openGroup === g.key" class="popover" role="listbox" :aria-multiselectable="selection ? true : undefined" :aria-label="g.label">
         <button
           v-for="(opt, oi) in g.options"
           :key="String(opt.value)"
           type="button"
           role="option"
           class="opt"
-          :class="{ selected: opt.value === g.current }"
-          :aria-selected="opt.value === g.current"
+          :class="{ selected: selected(g, opt.value) }"
+          :aria-selected="selected(g, opt.value)"
           :tabindex="optionActive(g.key, oi) ? 0 : -1"
           :data-oi="oi"
           :style="opt.color ? { '--opt-color': opt.color } : undefined"
+          @focus="optionIdx = oi"
           @click="select(g, opt.value)"
           @keydown.arrow-down.prevent="moveOption(g.key, 1)"
           @keydown.arrow-up.prevent="moveOption(g.key, -1)"
@@ -281,6 +315,7 @@ onUnmounted(() => {
             />
           </svg>
           <span class="opt-label">{{ opt.label }}</span>
+          <span v-if="selection && selected(g, opt.value)" aria-hidden="true">✓</span>
         </button>
       </div>
     </div>
@@ -336,6 +371,7 @@ onUnmounted(() => {
   outline-offset: 2px;
 }
 
+.short-label { display: none; }
 .trigger-label {
   white-space: nowrap;
 }
@@ -413,6 +449,19 @@ onUnmounted(() => {
 /* 窄屏：多个下拉并排时最右侧弹层会伸出视口右缘（popover 自 trigger 左缘展开）；
    非首组改右对齐展开（右缘贴齐 trigger），宽度亦受视口约束 */
 @media (max-width: 720px) {
+  .trigger:has(.short-label) {
+    gap: 2px;
+    padding-inline: 5px;
+    letter-spacing: 0;
+  }
+  .trigger:has(.short-label) :is(.trigger-label, .opt-ic) { display: none; }
+  .short-label {
+    font-size: var(--fs-caption);
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .trigger {
     min-height: 44px;
   }

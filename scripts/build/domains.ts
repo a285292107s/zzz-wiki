@@ -11,6 +11,8 @@
  *   - 术语：`<Term:N>` 的名称来自**该语言**的 noun.json（中文术语名不能出现在英文正文里）。
  * ============================================================ */
 
+import { CHAR_LEVEL_MAX, characterBaseStats } from '../../src/domain/sections'
+import type { CharacterDetail } from '../../src/domain/schema'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -150,8 +152,10 @@ export async function buildCharacters(
       const campName = camp ? String(Object.values(camp)[0] ?? '') : ''
       if (campName && list[id]) list[id]['camp_name'] = campName
 
+      const detail = normalizeCharacterDetail(raw) as CharacterDetail
+      if (list[id]) list[id].max_stats = characterBaseStats(detail.stats, detail.level, CHAR_LEVEL_MAX)
       details[id] = resolveTerms(
-        normalizeCharacterDetail(raw),
+        detail,
         termsByLang[lang],
       ) as Record<string, unknown>
     }

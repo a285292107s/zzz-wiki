@@ -63,6 +63,7 @@
 - **详情透传**：键名与 `src/data/types.ts` 几乎同构，只规整三处——`weapon_type`/`element_type`/`hit_type` 的值
   统一为英文（`{202:"Ice"}`，前端只解码 key、值文本不参与显示）；`camp` 保留该语言的源站文本；皮肤 `image`
   过 `SKIN_IMAGE_FALLBACK`（§5.10）。其余新字段原样透传（前端 index signature 兼容）。
+- **满级面板**：代理人名录的 `max_stats` 在生成时复用 [characterBaseStats](./src/domain/sections.ts)，与详情页同为满级突破后的基础数值，不计潜能和装备。
 - **特殊属性**：详情 `special_element_type.name`（如 星见雅→「烈霜」）同步注入该语言名录的 `special_element`；
   前端 `Tags` 展示属性时优先特殊名，无则退回当前语言的基础属性标签（四语取源站官方译名，站内只对中文保留
   「火/冰/电/风」短式）。
