@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { useLibrary } from '@/composables/useLibrary'
-import { computed, nextTick, watch } from 'vue'
+import { nextTick, watch } from 'vue'
 import { useUiText } from '@/composables/useUiText'
 import { RouterLink } from 'vue-router'
 import AsyncState from '@/components/state/AsyncState.vue'
@@ -47,18 +46,13 @@ watch(
   { flush: 'post' },
 )
 
-const { favorites, toggle, markRead, storageError } = useLibrary()
-const target = computed(() => props.recent ? props.recent.entry.path + '/' + props.recent.id() : '')
-const saved = computed(() => favorites.value.some(item => item.to === target.value))
 watch(
-  () => [props.recent, props.nav?.length, props.status] as const,
-  ([recent]) => {
-    if (!recent || props.status !== 'success') return
-    const label = recent.label()
-    if (label) {
-      recordRecentVisit(recent.entry.no, target.value, label)
-      markRead(target.value)
-    }
+  () => props.status === 'success' && props.recent?.label()
+    ? props.recent.entry.path + '/' + props.recent.id()
+    : '',
+  (path) => {
+    const recent = props.recent
+    if (path && recent) recordRecentVisit(recent.entry.no, path, recent.label())
   },
   { immediate: true, flush: 'post' },
 )
@@ -68,14 +62,7 @@ watch(
   <div class="wrap page">
     <div class="page-inner">
 
-      <div class="page-actions" data-vt-block data-vt-fade>
-        <RouterLink :to="backTo" class="back mono">← {{ backLabel ?? t.detail.back }}</RouterLink>
-        <div v-if="recent && status === 'success'" class="save-actions mono">
-          <button type="button" :aria-pressed="saved" @click="toggle(target, recent.label())">{{ saved ? t.library.remove : t.library.save }}</button>
-          <RouterLink to="/library">{{ t.library.title }} →</RouterLink>
-          <span v-if="storageError" role="status">{{ t.library.storage }}</span>
-        </div>
-      </div>
+      <RouterLink :to="backTo" class="back mono" data-vt-block data-vt-fade>← {{ backLabel ?? t.detail.back }}</RouterLink>
 
       <!-- 区块导航：宽屏左侧档案索引 / 窄屏吸顶横条（样式见 base.css .section-nav）。
           ref 挂在 .sn-list（窄屏**真正滚动的那个元素**）上，不是外层 nav：
@@ -94,7 +81,7 @@ watch(
                 class="sn-item mono"
                 :class="{ active: active === n.id || n.children.some((c) => c.id === active) }"
                 :aria-current="active === n.id || n.children.some((c) => c.id === active) ? 'location' : undefined"
-                :to="{ hash: '#' + n.id }"
+                :to="{ query: $route.query, hash: '#' + n.id }"
                 :title="n.label"
               >
                 <span class="no" aria-hidden="true">{{ n.no }}</span>
@@ -106,7 +93,7 @@ watch(
                     class="sn-child mono"
                     :class="{ active: active === c.id }"
                     :aria-current="active === c.id ? 'location' : undefined"
-                    :to="{ hash: '#' + c.id }"
+                    :to="{ query: $route.query, hash: '#' + c.id }"
                   >
                     <span>{{ c.label }}</span>
                   </RouterLink>
@@ -118,7 +105,7 @@ watch(
               class="sn-item mono"
               :class="{ active: active === n.id }"
               :aria-current="active === n.id ? 'location' : undefined"
-              :to="{ hash: '#' + n.id }"
+              :to="{ query: $route.query, hash: '#' + n.id }"
               :title="n.label"
             >
               <span class="no" aria-hidden="true">{{ n.no }}</span>
@@ -163,34 +150,8 @@ watch(
   padding-inline: var(--pad-page);
 }
 
-.save-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-inline-start: auto;
-  gap: 12px;
-  font-size: var(--fs-caption);
-  color: var(--ink-1);
-}
-.save-actions button, .save-actions a {
-  min-height: 36px;
-  display: inline-flex;
-  align-items: center;
-}
-.save-actions button[aria-pressed="true"], .save-actions :hover { color: var(--amber-hi); }
-.page-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-head);
-  margin-bottom: clamp(16px, 2.2vw, 34px);
-}
-
-.page-actions .back {
-  margin-bottom: 0;
-}
-
 .back {
+  margin-bottom: clamp(16px, 2.2vw, 34px);
   font-size: var(--fs-caption);
   color: var(--ink-2);
   letter-spacing: 0.12em;
@@ -213,7 +174,7 @@ watch(
     padding-top: var(--space-group);
   }
 
-  .page-actions .back {
+  .back {
     display: none;
   }
 }

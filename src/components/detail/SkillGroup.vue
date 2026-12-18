@@ -19,6 +19,8 @@ import { stripRichText } from '@/utils/text'
 import { useUiText } from '@/composables/useUiText'
 
 const props = defineProps<{
+  overridden?: boolean
+  hideMetrics?: boolean
   row: SkillRow
   glyph: string
   srcs: string[]
@@ -49,7 +51,7 @@ const level = computed<number>({
 })
 
 /** 展示版本：潜能（激发后，默认态）或基础（未激发）；大类无潜能技能时恒为潜能 */
-const variant = ref<'pot' | 'base'>('pot')
+const variant = defineModel<'pot' | 'base'>('variant', { default: 'pot' })
 
 /** 大类是否受潜能影像影响（存在任一门控/新增/双形态招式），决定是否显示切换 */
 const hasPot = computed(() =>
@@ -84,10 +86,11 @@ function extraValue(en: SkillDetail): string {
 const displayGroups = computed(() =>
   (props.row.groups ?? [])
     .filter((grp) => variant.value === 'pot' || grp.potentialType !== 'new')
+    .filter((grp) => !props.hideMetrics || grp.desc || grp.strongDesc)
     .map((grp) => ({
       grp,
       table:
-        props.transpose && grp.entries?.length
+        !props.hideMetrics && props.transpose && grp.entries?.length
           ? buildSkillMetricTable(grp, level.value)
           : null,
     })),
@@ -109,7 +112,7 @@ function potTag(grp: SkillGroup): string | null {
 </script>
 
 <template>
-  <div class="skill-group">
+  <div class="skill-group" :class="{ compact: hideMetrics }">
     <div class="skill-kind-row">
       <span class="key-glyph">
         <!-- 图标位：默认 HollowImage 候选链；邦布等可经 #glyph 插槽替换（如字母占位框） -->
@@ -125,12 +128,13 @@ function potTag(grp: SkillGroup): string | null {
         type="button"
         class="pot-switch mono"
         role="switch"
-        :aria-label="t.detail.potentialAwaken"
+        :aria-label="[row.label, t.detail.potentialAwaken].join(' ')"
         :aria-checked="variant === 'pot'"
         @click="variant = variant === 'pot' ? 'base' : 'pot'"
       >
         <span class="sw-track" :class="{ on: variant === 'pot' }"><span class="sw-thumb"></span></span>
         <span class="sw-label">{{ t.detail.potentialAwaken }}</span>
+        <span v-if="overridden" class="local-flag">{{ t.detail.localPreview }}</span>
       </button>
       <!-- 等级滑块与技能名同条，靠右对齐；窄屏允许换行 -->
       <div v-if="row.hasNumbers" class="level-row">
@@ -206,7 +210,7 @@ function potTag(grp: SkillGroup): string | null {
               </li>
             </ul>
           </template>
-          <ul v-else-if="grp.entries?.length" class="stat-list">
+          <ul v-else-if="!hideMetrics && grp.entries?.length" class="stat-list">
             <li v-for="(en, ei) in grp.entries" :key="en.name || 'e' + ei" class="stat-item">
               <span class="stat-name">{{ en.name }}</span>
               <span class="stat-val mono">{{ skillDetailValue(en, level) }}</span>
@@ -219,6 +223,10 @@ function potTag(grp: SkillGroup): string | null {
 </template>
 
 <style scoped>
+.local-flag {
+  color: var(--amber);
+  font-size: var(--fs-caption);
+}
 .skill-group {
   /* 招式行标签列宽度 + 间距 = 正文缩进，供水平对齐统一使用 */
   --label-col: 36px;
@@ -306,6 +314,10 @@ function potTag(grp: SkillGroup): string | null {
     justify-content: space-between;
     column-gap: clamp(28px, 4vw, 72px);
     align-items: start;
+  }
+  .compact .body {
+    display: block;
+    max-width: 76ch;
   }
   .body > .title {
     grid-column: 1 / -1;
@@ -440,7 +452,7 @@ function potTag(grp: SkillGroup): string | null {
 }
 .extra-name {
   min-width: 0;
-  flex: none;
+  overflow-wrap: anywhere;
 }
 /* 点线引导：名称与数值之间以「·」填充，对齐基线（dot leader，与 KeyValueGrid 同源弱化墨色） */
 .extra-leader {

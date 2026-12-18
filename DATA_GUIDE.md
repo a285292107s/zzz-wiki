@@ -360,10 +360,10 @@ nanoka 命名 = 游戏资源路径的**裸文件名** + `.webp`：
 
 ## 7. 运维命令
 
-重建前保留上一份完整的四语快照。更新页按相邻两次快照的名录和详情生成，合并四语修订，栏目变化不能推断游戏强度变化。无变化的同版本重建保留上一份记录。提交时带上 `src/data/changes.json`，避免收藏提醒和数据错版。部署后工作流核对 `/data/snapshot.json` 中的数据、字体与更新记录联合摘要，同一游戏版本的修订也必须匹配。
+重建前保留上一份完整的四语快照。更新页按相邻两次快照的名录和详情生成，合并四语修订，栏目变化不能推断游戏强度变化。无变化的同版本重建保留上一份记录。提交时带上 `src/data/changes.json`，确保版本变化页与数据快照一致。部署后工作流核对 `/data/snapshot.json` 中的数据、字体与更新记录联合摘要，同一游戏版本的修订也必须匹配。
 
 正式更新只走 `pnpm run sync`（GitHub Actions 每日触发；工作流随后重跑 `fonts:cjk`、`verify:data`、图标本地门禁、
-字体覆盖门禁与生日表对账，全过才 commit + push 到默认分支 `master`，JSON 与图标同次提交锁步）。本地改数据按
+字体覆盖门禁与生日表对账，随后生成社交卡，全过才 commit + push 到默认分支 `master`，JSON 与图标同次提交锁步）。本地改数据按
 `data` → `verify:data` →（可选）图标 → `pnpm test` → `pnpm run build`。
 
 ```bash
@@ -389,6 +389,7 @@ pnpm run fonts:cjk            # 上两步串联（字符集变化后跑这个）
 pnpm run verify:fonts:cjk     # CJK 分片完整性 + 字符集覆盖
 pnpm run build:ci             # 部署入口（完整链路以 package.json 为准）：资产门禁 → 数据 → 类型 → 构建 → sitemap/路由 HTML/预算/缓存头
 pnpm run sitemap              # 生成 dist/sitemap.xml；域名取 VITE_SITE_ORIGIN，部署环境缺该变量直接失败
+pnpm run og:cards             # 按输入和成品摘要增量生成代理人社交卡，追加 --force 全量重绘
 pnpm run route-html           # 逐路由静态 HTML（build:ci 内紧随 sitemap）
 pnpm run verify:budget        # 体积预算 + sitemap origin 一致性 + 路由 HTML 数量
 pnpm run verify:vercel        # 缓存策略与安全响应头不变量
@@ -396,6 +397,10 @@ pnpm run dev                  # http://localhost:5173
 pnpm run build                # 类型检查 + 构建
 pnpm run preview              # 预演产物
 ```
+
+本地 `sync` 在图标补齐后生成社交卡。定时任务用 `--defer-og` 将这一步推迟到字体重建和校验之后。
+同步时缺少素材或字形会告警并保留原卡，新角色暂用回退图。补齐后重跑 `pnpm run og:cards`，单独执行时缺少输入会报错。
+将 `public/og/agents/` 与 `scripts/build/og-cards-manifest.json` 一起提交。版式调整时递增生成器中的 `layoutVersion`。
 
 `route-html` 的产出契约：`og:image` 按类目选（角色=已入库的社交卡 `og/agents/{id}.webp`，缺图回落 `hero/card` 派生图；音擎/邦布=thumb 图标、名录/静态页=站点社交卡片 `og-card.png`），
 宽高由 sharp 读实际文件；Vercel 静态文件优先于 rewrites，故社交爬虫与搜索引擎拿到的是逐页元信息；生成器内置

@@ -32,6 +32,7 @@
     "subset:fonts:cjk": "node scripts/build/subset-cjk-fonts.mjs",
     "fonts:cjk": "pnpm run download:fonts:cjk && pnpm run subset:fonts:cjk",
     "verify:vercel": "node scripts/verify-vercel-config.mjs",
+    "og:cards": "tsx scripts/build/og-cards.mjs",
     "route-html": "node scripts/generate-route-html.mjs",
     "check:diff": "node scripts/check-diff.mjs",
     "check": "node scripts/check-diff.mjs --run",

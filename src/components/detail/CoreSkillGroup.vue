@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { richDesc } from '@/utils/rich'
 import { stripRichText } from '@/utils/text'
 import { fmt } from '@/domain/uiText'
@@ -17,6 +17,7 @@ import LevelSlider from './LevelSlider.vue'
 const { t } = useUiText()
 
 const props = defineProps<{
+  overridden?: boolean
   row: CoreSkill
   /** 核心技强化档位（extra_level，I-VI） */
   enhance?: CoreEnhanceLevel[]
@@ -27,7 +28,11 @@ const props = defineProps<{
 }>()
 
 /** 真实核心技等级（1..levelCount；两轮结构去重后仍为 7，而非 14 条记录数），默认满级 */
-const level = ref(Math.max(1, props.row.levelCount))
+const selectedLevel = defineModel<number>('level')
+const level = computed({
+  get: () => selectedLevel.value ?? maxLevel.value,
+  set: (value: number) => { selectedLevel.value = value },
+})
 
 const maxLevel = computed(() => Math.max(1, props.row.levelCount))
 
@@ -42,13 +47,13 @@ const potBoost = computed(() => {
 const canVary = computed(() => !!potBoost.value)
 
 /** 展示版本：潜能（默认态）或基础；无切换时固定为基础 */
-const variant = ref<'pot' | 'base'>(canVary.value ? 'pot' : 'base')
+const variant = defineModel<'pot' | 'base'>('variant', { default: 'pot' })
 
 /** 当前等级记录：两轮潜能在第二轮（levelCount 起），其余取第 1 轮；越界回退末级 */
 const current = computed(() => {
   const lv = Math.min(Math.max(1, level.value), maxLevel.value)
   const offset =
-    props.row.hasEnhance && variant.value === 'pot' ? props.row.levelCount : 0
+    canVary.value && props.row.hasEnhance && variant.value === 'pot' ? props.row.levelCount : 0
   return props.row.levels[offset + lv - 1] ?? props.row.levels[props.row.levels.length - 1]
 })
 
@@ -93,12 +98,13 @@ const unlockCount = computed(() =>
         type="button"
         class="pot-switch mono"
         role="switch"
-        :aria-label="t.detail.potentialAwaken"
+        :aria-label="[t.detail.coreSkill, t.detail.potentialAwaken].join(' ')"
         :aria-checked="variant === 'pot'"
         @click="variant = variant === 'pot' ? 'base' : 'pot'"
       >
         <span class="sw-track" :class="{ on: variant === 'pot' }"><span class="sw-thumb"></span></span>
         <span class="sw-label">{{ t.detail.potentialAwaken }}</span>
+        <span v-if="overridden" class="local-flag">{{ t.detail.localPreview }}</span>
       </button>
       <!-- 等级滑块与技能名同条，靠右对齐；窄屏允许换行 -->
       <div class="level-row">
@@ -114,6 +120,9 @@ const unlockCount = computed(() =>
       </div>
     </div>
 
+    <p v-if="enhance?.length && level > unlockCount + 1" class="preview-hint">
+      {{ fmt(t.detail.corePreview, { n: charLv, max: unlockCount + 1 }) }}
+    </p>
     <ol class="action-list">
       <li class="row">
         <span class="no mono" aria-hidden="true">01</span>
@@ -193,6 +202,17 @@ const unlockCount = computed(() =>
 </template>
 
 <style scoped>
+.preview-hint {
+  color: var(--ink-1);
+  border-left: 2px solid var(--amber);
+  padding-left: 12px;
+  font-size: var(--fs-small);
+  line-height: 1.65;
+}
+.local-flag {
+  color: var(--amber);
+  font-size: var(--fs-caption);
+}
 /* 与 SkillGroup 同源的展示语言（细线行 + 编号列 + 富文本描述），后续可抽公共 */
 .core-skill {
   --label-col: 36px;

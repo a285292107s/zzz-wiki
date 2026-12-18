@@ -120,7 +120,7 @@ export function useQuickSearchResults() {
 /* ---------- 最近访问档案 ---------- */
 
 const RECENT_KEY = 'zzz-wiki:recent-items'
-const RECENT_MAX = 100
+const RECENT_MAX = 6
 
 /**
  * 一条最近访问。
@@ -162,7 +162,7 @@ function loadRecent(): RecentItem[] {
   try {
     const raw = localStorage.getItem(RECENT_KEY)
     const arr = raw ? (JSON.parse(raw) as unknown[]) : []
-    return Array.isArray(arr) ? arr.map(normalizeRecent).filter((x): x is RecentItem => x !== null) : []
+    return Array.isArray(arr) ? arr.map(normalizeRecent).filter((x): x is RecentItem => x !== null).slice(0, RECENT_MAX) : []
   } catch {
     return []
   }
@@ -189,10 +189,10 @@ export function clearRecent() {
   try { localStorage.removeItem(RECENT_KEY) } catch {}
 }
 
-export function useRecentItems(limit = 6): ComputedRef<Array<{ to: string; catNo: string; label: string }>> {
+export function useRecentItems(): ComputedRef<Array<{ to: string; catNo: string; label: string }>> {
   return computed(() => {
     const byRoute = new Map(index.value.map((e) => [e.to, e.label]))
-    return recent.value.slice(0, limit).map((r) => ({
+    return recent.value.map((r) => ({
       to: r.to,
       catNo: r.catNo,
       label:

@@ -61,6 +61,7 @@ export const router = createRouter({
       if ('top' in savedPosition) restoreScrollTo(savedPosition.top ?? 0)
       return savedPosition
     }
+    if (to.path === from.path && to.hash === from.hash && to.fullPath !== from.fullPath) return false
     if (to.hash) {
       const id = to.hash.slice(1)
       const el = document.getElementById(id)
@@ -105,9 +106,13 @@ export const router = createRouter({
     },
     {
       path: '/library',
-      name: 'library',
-      component: () => import('@/views/LibraryView.vue'),
-      meta: { title: uiLoc('library.title') },
+      redirect: to => ({ path: to.query.tab === 'updates' ? '/updates' : '/', query: {}, hash: '' }),
+    },
+    {
+      path: '/updates',
+      name: 'updates',
+      component: () => import('@/views/UpdatesView.vue'),
+      meta: { title: uiLoc('updates.title') },
     },
     {
       path: '/settings',

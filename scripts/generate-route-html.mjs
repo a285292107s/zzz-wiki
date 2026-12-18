@@ -11,7 +11,7 @@
  *   - 运行时仍是同一个 SPA（客户端 usePageMeta 继续按路由覆写，值与此处一致）
  *
  * 图片选择（og:image 必须绝对 URL，多数爬虫不解析相对路径）：
- *   - 角色详情：构建期生成的社交卡 og/agents/{id}.webp（缺图回落 hero/card/{Mindscape_x_2}.webp）
+ *   - 角色详情：同步时生成的社交卡 og/agents/{id}.webp（缺图回落 hero/card/{Mindscape_x_2}.webp）
  *   - 音擎/邦布详情：{cat}/thumb/{icon}.webp（方形图标，卡片会加边）
  *   - 名录 / 静态页：站点社交卡片 og-card.png
  *   宽高由 sharp 读实际文件，避免声明与实际不符。
@@ -223,6 +223,7 @@ async function main() {
   const paths = [...xml.matchAll(/<loc>(?:https?:\/\/[^/]+)?(\/[^<]*)<\/loc>/g)].map((m) => m[1]).filter(Boolean)
   const buildManifest = readJson(path.join(DIST, '.vite', 'manifest.json'))
 
+  const gender = readJson('src/data/hero-gender-variants.json')
   const dataByCat = new Map()
   for (const c of CATS) {
     const list = readJson(`public/data/live/${DEFAULT_LANG}/${c.list}`)
@@ -262,6 +263,7 @@ async function main() {
       box.description = descFor(cat, name, detail)
       const icon = String(row?.icon ?? detail?.icon ?? '').split('/').pop()?.replace(/\.\w+$/, '') ?? ''
       const discPoster = `/data/img/disc-gif/poster/${seg[1]}.webp`
+      const heroBase = gender?.[seg[1]]?.defaultFile ?? `Mindscape_${seg[1]}_2`
       const socialCard = `/og/agents/${seg[1]}.webp`
       const bigArt =
         cat.kind === 'weapon' && detail?.code_name
@@ -273,7 +275,7 @@ async function main() {
         cat.kind === 'agent'
           ? fs.existsSync(path.join(DIST, socialCard.replace(/^\//, '')))
             ? socialCard
-            : `/data/img/hero/card/Mindscape_${seg[1]}_2.webp`
+            : `/data/img/hero/card/${heroBase}.webp`
           : cat.kind === 'disk' && fs.existsSync(path.join(DIST, discPoster.replace(/^\//, '')))
             ? discPoster
             : bigArt && fs.existsSync(path.join(DIST, bigArt.replace(/^\//, '')))
@@ -292,10 +294,6 @@ async function main() {
       }
       // 角色详情页另有整栏 hero 底图（LCP 元素）：按断点预载对应变体
       if (cat.kind === 'agent') {
-        // 双形态角色（如 1551）没有裸名文件，须取 hero-gender-variants.json 的默认形态
-        // （与 src/data/heroGenderVariants.ts 的 heroImageFile 同口径）
-        const gender = readJson('src/data/hero-gender-variants.json')
-        const heroBase = gender?.[String(seg[1])]?.defaultFile ?? `Mindscape_${seg[1]}_2`
         const mobile = `/data/img/hero/mobile/${heroBase}.webp`
         const full = `/data/img/hero/${heroBase}.webp`
         box.preloadImages = []

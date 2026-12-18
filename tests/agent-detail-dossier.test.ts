@@ -77,3 +77,66 @@ describe('AgentDetailView 档案详情承接封面细节', () => {
     expect(cell?.find('dd').text()).toBe('斩击')
   })
 })
+
+describe('AgentDetailView 查阅与分享', () => {
+  it('影画保留按键，收起剧情不隐藏效果，编号可以直接定位', async () => {
+    detailMock.mockResolvedValue({
+      ...detail,
+      talent: { 6: { name: '蓄能', desc: '长按<IconMap:Icon_Normal>进行蓄能', desc2: '剧情札记' } },
+    })
+    const w = await mountDetail()
+    expect(w.get('#talent-6 .rich-key').attributes('src')).toContain('Icon_Normal')
+    expect(w.get('#talent-6 .note').text()).toBe('剧情札记')
+    await w.get('#talents button').trigger('click')
+    expect(w.find('#talent-6 .note').exists()).toBe(false)
+    expect(w.get('#talent-6 .desc').text()).toContain('进行蓄能')
+    expect(w.get('#talents nav a').attributes('href')).toContain('#talent-6')
+    w.unmount()
+  })
+
+  it('统一切换潜能、局部对比和取消单独设置不丢失基础招式', async () => {
+    const block = { description: [
+      { name: '招式', desc: '普通版本', potential: [0] },
+      { name: '招式', desc: '强化版本', potential: [119100] },
+    ] }
+    detailMock.mockResolvedValue({
+      ...detail,
+      skill: { basic: block, special: block },
+      potential_detail: { 119100: { level: 1, desc: '强化', level_show_name: '测试 I' } },
+    })
+    const w = await mountDetail()
+    await w.get('#skills [role="group"] button').trigger('click')
+    expect(w.get('#skill-basic').text()).toContain('普通版本')
+    await w.get('#skill-basic .pot-switch').trigger('click')
+    expect(w.get('#skill-basic').text()).toContain('强化版本')
+    expect(w.get('#skill-special').text()).toContain('普通版本')
+    expect(w.get('#skill-basic .local-flag').text()).toBe('单独设置')
+    await w.get('#skills [role="group"] button:last-child').trigger('click')
+    expect(w.find('.local-flag').exists()).toBe(false)
+    expect(w.get('#skill-basic').text()).toContain('普通版本')
+    w.unmount()
+  })
+
+  it('同页等级变更双向同步，统一调级保留角色等级、其他参数和技能锚点', async () => {
+    const block = { description: [{ name: '招式', param: [{ name: '伤害', desc: '100%' }] }] }
+    detailMock.mockResolvedValue({ ...detail, skill: { basic: block, special: block, chain: block } })
+    const w = await mountDetail()
+    const router = w.vm.$router
+    await router.push('/agents/1091?lv=25&clv=4&source=test#skill-chain')
+    await flushPromises()
+    expect(w.get<HTMLInputElement>('#skill-chain input').element.value).toBe('4')
+    expect(w.get<HTMLSelectElement>('#skills select').element.value).toBe('')
+    await w.get('#skills select').setValue('8')
+    await flushPromises()
+    expect(router.currentRoute.value.query).toMatchObject({ lv: '25', clv: '8', blv: '8', slv: '8', source: 'test' })
+    expect(router.currentRoute.value.hash).toBe('#skill-chain')
+    await w.get('.sn-item[href*="#stats"]').trigger('click')
+    await flushPromises()
+    expect(router.currentRoute.value.hash).toBe('#stats')
+    expect(router.currentRoute.value.query.clv).toBe('8')
+    await w.get('#skills select').setValue('12')
+    await flushPromises()
+    expect(router.currentRoute.value.query).toEqual({ lv: '25', source: 'test' })
+    w.unmount()
+  })
+})

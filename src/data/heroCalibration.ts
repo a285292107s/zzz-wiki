@@ -1,6 +1,6 @@
 import type { FeaturedPool, Framing } from '@/domain/featuredPool'
 import type { FramingMode } from '@/utils/cameraRect'
-import poolJson from '@/data/featured-pool.json'
+import poolJson from './featured-pool.json'
 
 /** 校准表（防御性检查：非法/缺失则空表，调用方安全回落）。 */
 const CALIBRATED: Record<string, unknown> = (poolJson as FeaturedPool)?.calibrated ?? {}

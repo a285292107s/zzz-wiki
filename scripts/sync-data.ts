@@ -25,6 +25,7 @@
  *       pnpm run sync -- --allow-probe-failure   探测失败时沿用旧快照（排障用，默认不用）
  * ============================================================ */
 
+import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -187,6 +188,15 @@ async function main(): Promise<void> {
     `[sync] 名录图标小图：生成 ${thumbs.generated}，沿用 ${thumbs.skipped}，失败 ${thumbs.failed.length}（软失败，不阻断）`,
   )
   for (const f of thumbs.failed) console.warn(`  ⚠ ${f}`)
+
+  if (!process.argv.includes('--defer-og')) {
+    const result = execFileSync(process.execPath, ['--import', 'tsx', 'scripts/build/og-cards.mjs', '--soft'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'inherit'],
+    })
+    process.stdout.write(result)
+    if (/generated=[1-9]/.test(result)) changed = true
+  }
 
   // 契约校验（进程内执行，失败仅告警）
   try {

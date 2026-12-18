@@ -16,6 +16,7 @@ function include(path) {
 }
 include('data')
 include('fonts')
+include('og/agents')
 hash.update(readFileSync('src/data/changes.json'))
 const digest = hash.digest('hex')
 if (deploy) writeFileSync('dist/data/snapshot.json', JSON.stringify({ digest }))

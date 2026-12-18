@@ -69,7 +69,6 @@ function formShotSources(form: HeroForm) {
       <p class="page-sub">
         {{ t.settings.intro }}
       </p>
-      <RouterLink class="library-link mono" to="/library">{{ t.library.title }} → {{ t.library.saved }} · {{ t.library.history }} · {{ t.library.updates }}</RouterLink>
     </header>
 
     <section v-reveal="90" class="group">
@@ -162,8 +161,6 @@ function formShotSources(form: HeroForm) {
 </template>
 
 <style scoped>
-.library-link { display: inline-block; padding-block: 12px; color: var(--amber); }
-.library-link:hover { text-decoration: underline; }
 .group {
   margin-top: 34px;
 }

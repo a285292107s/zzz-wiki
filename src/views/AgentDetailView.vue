@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch, type Ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { detailFor, listFor } from '@/data/resources'
 import { iconSources, skillIconSources, type SkillSlot } from '@/data/icons'
 import { HIT_TYPES, type HitCode } from '@/domain/enums'
@@ -14,7 +14,8 @@ import { useRouteParam } from '@/composables/useRouteParam'
 import { useAsyncResource } from '@/composables/useAsyncResource'
 import { useDetailSections, type DetailSectionChild, type DetailSectionItem } from '@/composables/useDetailSections'
 import { usePageMeta } from '@/composables/usePageMeta'
-import { useEntityLevel } from '@/composables/useEntityLevel'
+import { useAgentPreview } from '@/composables/useAgentPreview'
+import { richDesc } from '@/utils/rich'
 import { useDetailPager } from '@/composables/useDetailPager'
 import { catalogEntry } from '@/domain/catalog'
 import { playLandingEntrance } from '@/utils/viewTransition'
@@ -48,8 +49,7 @@ import {
 interface SkillDisplay extends SkillRow {
   glyph: string
   srcs: string[]
-  /** 等级源：连携技/终结技共享同一槽位等级（== 游戏内链技/终结技共用一份升级），其余各自独立 */
-  level: Ref<number>
+  key: SkillSlotKey
 }
 import type { CharacterDetail, WEngineListItem } from '@/data/types'
 import { awakenArtSource, awakenCropPosition, awakenNameSource } from '@/data/awakenImageSources'
@@ -83,7 +83,7 @@ usePageMeta(
 
 /** 武器名录：用于解析当前代理人的专属音擎（domain/signatureEngine 命名约定 + 覆盖表）。
  *  作为独立资源加载，避免阻塞角色详情主链路。 */
-const { data: weapons } = useAsyncResource(() =>
+const { data: weapons, status: weaponStatus, reload: reloadWeapons } = useAsyncResource(() =>
   listFor<WEngineListItem>(catalogEntry('/w-engines'), lang.value),
 )
 
@@ -100,26 +100,15 @@ const hitText = computed<string | null>(() => {
 
 /* ---------- 基础属性：等级滑条 ---------- */
 
-/** 连携技/终结技共享的技能等级（同处 game 的 chain 槽，共用一个 material）；
- *  父级持有以便两个技能组同步，切换角色时重置。用 useEntityLevel 统一承接
- *  「默认值 + URL 深链（?clv=）」两条行为，避免手写第二份 ref/watch。
- *  上限走 SKILL_LEVEL_CAP（16，含影画加成），默认仍是 SKILL_LEVEL_DEFAULT（12）。 */
-const { level: chainShared } = useEntityLevel({
-  min: SKILL_LEVEL_MIN,
-  max: SKILL_LEVEL_CAP,
-  default: SKILL_LEVEL_DEFAULT,
-  queryKey: 'clv',
-})
-const chainLevel = chainShared
+/** 核心技（核心被动 + 额外能力，passive 数据源） */
+const coreSkill = computed<CoreSkill | null>(() => buildCoreSkill(detail.value?.passive, lang.value))
 
-/** 当前查看等级（默认满级，与技能滑块默认一致；切换角色时重置连携共享等级）+ 突破刻度 */
-const { level: charLevel, levelMarks } = useEntityLevel({
-  min: CHAR_LEVEL_MIN,
-  max: CHAR_LEVEL_MAX,
-  onReset: () => {
-    chainLevel.value = SKILL_LEVEL_DEFAULT
-  },
-})
+const {
+  charLevel, levelMarks, levels, uniformLevel, setAllLevels, variant, overrides, setVariant,
+} = useAgentPreview(() => coreSkill.value?.levelCount ?? 0)
+const hideMetrics = ref(false)
+const hideNotes = ref(false)
+const skillOptions = Array.from({ length: SKILL_LEVEL_CAP - SKILL_LEVEL_MIN + 1 }, (_, i) => i + SKILL_LEVEL_MIN)
 
 /** 该等级下的基础面板（等级 + 突破成长；潜能为独立养成系统，不随等级并入） */
 const stats = computed<StatItem[]>(() =>
@@ -146,20 +135,12 @@ const skills = computed<SkillDisplay[]>(() =>
     ...sk,
     glyph: SKILL_KEYS[sk.key as SkillSlotKey]?.glyph ?? '□',
     srcs: skillIconSources(sk.key as SkillSlot),
-    // chain/ultimate 共享 chainLevel（同一槽位等级）；其余槽位各自独立
-    //（切换角色时随 computed 重建，回到 defaultLevel = 12 级）
-    level:
-      sk.key === 'chain' || sk.key === 'ultimate'
-        ? chainLevel
-        : ref(SKILL_LEVEL_DEFAULT),
+    key: sk.key as SkillSlotKey,
   })),
 )
 
 const talents = computed<DetailRow[]>(() => dictToRows(detail.value?.talent))
 const skinList = computed<SkinRow[]>(() => buildSkinRows(detail.value?.skin))
-
-/** 核心技（核心被动 + 额外能力，passive 数据源） */
-const coreSkill = computed<CoreSkill | null>(() => buildCoreSkill(detail.value?.passive, lang.value))
 
 /** 核心技强化档位（extra_level 数据源，A-F） */
 const coreEnhance = computed<CoreEnhanceLevel[]>(() =>
@@ -257,13 +238,13 @@ const navItems = computed(() => {
   let n = 0
   const add = (id: string, label: string, children?: DetailSectionChild[]) =>
     items.push({ id, no: String(++n).padStart(2, '0'), label, children })
-  if (dossier.value.length) add('dossier', t.value.detail.profile)
-  if (profileParas.value.length) add('profile', t.value.detail.intro)
   add('stats', t.value.detail.baseProps)
-  if (skills.value.length) add('skills', t.value.detail.skills, skillChildren.value)
   if (coreSkill.value) add('core', t.value.detail.coreSkill)
+  if (skills.value.length) add('skills', t.value.detail.skills, skillChildren.value)
   if (talents.value.length) add('talents', t.value.detail.mindscape)
   if (potentialCinema.value.length) add('potential', t.value.detail.potentialFootage)
+  if (dossier.value.length) add('dossier', t.value.detail.profile)
+  if (profileParas.value.length) add('profile', t.value.detail.intro)
   if (skinList.value.length) add('skins', t.value.detail.skins)
   if (hasImpressions.value) add('impressions', t.value.detail.impressions)
   return items
@@ -307,24 +288,15 @@ watch(detail, (d) => {
 
     <template v-if="detail">
       <!-- 封面锚点：00 导航直达；scrollspy 亦观察此 id（滚动回顶时高亮 00） -->
-      <AgentHead id="head" :detail="detail" :signature-engine="signatureEngine" />
+      <AgentHead
+        id="head"
+        :detail="detail"
+        :signature-engine="signatureEngine"
+        :signature-status="weaponStatus"
+        @retry-signature="reloadWeapons"
+      />
 
-      <DetailSection v-if="dossier.length" v-reveal id="dossier" :no="noOf('dossier')" :title="t.detail.profile" en="Dossier">
-        <dl class="dossier mono">
-          <div v-for="d in dossier" :key="d.k" class="d-item">
-            <dt>{{ d.k }}</dt>
-            <dd>{{ d.v }}</dd>
-          </div>
-        </dl>
-      </DetailSection>
-
-      <DetailSection v-if="profileParas.length" v-reveal id="profile" :no="noOf('profile')" :title="t.detail.intro" en="Profile">
-        <div class="profile-body">
-          <p v-for="(para, pi) in profileParas" :key="pi" class="profile-desc">{{ para }}</p>
-        </div>
-      </DetailSection>
-
-      <DetailSection v-reveal seam id="stats" :no="noOf('stats')" :title="t.detail.baseProps" en="Vitals">
+      <DetailSection v-reveal id="stats" :no="noOf('stats')" :title="t.detail.baseProps" en="Vitals">
         <StatLevelPanel
           :lv-label="`Lv.${charLevel}`"
           :meta="
@@ -348,25 +320,6 @@ watch(detail, (d) => {
         </StatLevelPanel>
       </DetailSection>
 
-      <DetailSection v-if="skills.length" v-reveal id="skills" :no="noOf('skills')" :title="t.detail.skills" en="Skills">
-        <!-- 锚点 id 直接挂在 SkillGroup 根上（Vue 属性继承）：技能组必须互为兄弟，
-             组件内的 .skill-group + .skill-group 分隔规则才生效（勿再套包裹层） -->
-        <SkillGroup
-          v-for="sk in skills"
-          :key="sk.key"
-          :id="`skill-${sk.key}`"
-          :row="sk"
-          :glyph="sk.glyph"
-          :srcs="sk.srcs"
-          :level="sk.level.value"
-          :level-count="SKILL_LEVEL_CAP"
-          :default-level="SKILL_LEVEL_DEFAULT"
-          transpose
-          segmented
-          @update:level="sk.level.value = $event ?? sk.level.value"
-        />
-      </DetailSection>
-
       <!-- 核心技：passive 数据源，独立区块（含基础/潜能版本与核心技强化档）；
       char-level 同步角色等级滑块，核心技强化档位按角色等级门槛解锁 -->
       <DetailSection
@@ -379,22 +332,85 @@ watch(detail, (d) => {
       >
         <CoreSkillGroup
           :row="coreSkill"
+          v-model:level="levels.core.value"
           :enhance="coreEnhance"
           :cinema="potentialCinema"
           :char-level="charLevel"
+          :variant="overrides.core ?? variant"
+          :overridden="!!overrides.core"
+          @update:variant="setVariant($event, 'core')"
+        />
+      </DetailSection>
+
+      <DetailSection v-if="skills.length" v-reveal id="skills" :no="noOf('skills')" :title="t.detail.skills" en="Skills">
+        <div class="preview-tools">
+          <div v-if="potentialCinema.length" class="tool-group" role="group" :aria-label="t.detail.allPotential">
+            <span>{{ t.detail.allPotential }}</span>
+            <button type="button" :aria-pressed="variant === 'base'" @click="setVariant('base')">{{ t.detail.basePreview }}</button>
+            <button type="button" :aria-pressed="variant === 'pot'" @click="setVariant('pot')">{{ t.detail.potentialAwaken }}</button>
+            <button v-if="Object.keys(overrides).length" type="button" @click="setVariant(variant)">{{ t.detail.resetPreview }}</button>
+          </div>
+          <label class="tool-group">
+            {{ t.detail.allLevels }}
+            <select :value="uniformLevel ?? ''" class="mono" @change="setAllLevels(Number(($event.target as HTMLSelectElement).value))">
+              <option disabled value="">{{ t.detail.mixedLevels }}</option>
+              <option v-for="n in skillOptions" :key="n" :value="n">Lv.{{ n }}</option>
+            </select>
+          </label>
+          <button type="button" :aria-expanded="!hideMetrics" @click="hideMetrics = !hideMetrics">
+            {{ hideMetrics ? t.detail.showMetrics : t.detail.hideMetrics }}
+          </button>
+        </div>
+        <!-- 锚点 id 直接挂在 SkillGroup 根上（Vue 属性继承）：技能组必须互为兄弟，
+             组件内的 .skill-group + .skill-group 分隔规则才生效（勿再套包裹层） -->
+        <SkillGroup
+          v-for="sk in skills"
+          :key="sk.key"
+          :id="`skill-${sk.key}`"
+          :row="sk"
+          :glyph="sk.glyph"
+          :srcs="sk.srcs"
+          tabindex="-1"
+          :level="levels[sk.key].value"
+          :variant="overrides[sk.key] ?? variant"
+          :overridden="!!overrides[sk.key]"
+          :hide-metrics="hideMetrics"
+          @update:variant="setVariant($event, sk.key)"
+          :level-count="SKILL_LEVEL_CAP"
+          :default-level="SKILL_LEVEL_DEFAULT"
+          transpose
+          segmented
+          @update:level="levels[sk.key].value = $event ?? SKILL_LEVEL_DEFAULT"
         />
       </DetailSection>
 
       <DetailSection v-if="talents.length" v-reveal id="talents" :no="noOf('talents')" :title="t.detail.mindscape" en="Mindscape">
+        <div class="preview-tools">
+          <nav class="tool-group" :aria-label="t.detail.mindscape">
+            <RouterLink
+              v-for="row in talents"
+              :key="row.no"
+              :to="{ query: $route.query, hash: '#talent-' + row.no }"
+              class="mono"
+              :aria-current="$route.hash === '#talent-' + row.no ? 'location' : undefined"
+              :aria-label="[row.no, stripRichText(row.name)].join(' ')"
+            >{{ String(row.no).padStart(2, '0') }}</RouterLink>
+          </nav>
+          <button v-if="talents.some(row => row.desc2)" type="button" :aria-expanded="!hideNotes" @click="hideNotes = !hideNotes">
+            {{ hideNotes ? t.detail.showNotes : t.detail.hideNotes }}
+          </button>
+        </div>
         <ol class="talents-list">
           <!-- 循环变量改名 row：本组件模板里的 `t` 是界面文案树（useUiText） -->
           <DescRow
             v-for="row in talents"
             :key="row.no"
+            :id="'talent-' + row.no"
+            tabindex="-1"
             :no="String(row.no).padStart(2, '0')"
             :title="row.name ? stripRichText(row.name) : t.common.unnamed"
-            :text="stripRichText(row.desc)"
-            :text2="stripRichText(row.desc2)"
+            :html="richDesc(row.desc)"
+            :text2="hideNotes ? undefined : stripRichText(row.desc2)"
             variant="talent"
           />
         </ol>
@@ -417,7 +433,22 @@ watch(detail, (d) => {
         />
       </DetailSection>
 
-      <DetailSection v-if="skinList.length" v-reveal seam id="skins" :no="noOf('skins')" :title="t.detail.skins" en="Outfits">
+      <DetailSection v-if="dossier.length" v-reveal seam id="dossier" :no="noOf('dossier')" :title="t.detail.profile" en="Dossier">
+        <dl class="dossier mono">
+          <div v-for="d in dossier" :key="d.k" class="d-item">
+            <dt>{{ d.k }}</dt>
+            <dd>{{ d.v }}</dd>
+          </div>
+        </dl>
+      </DetailSection>
+
+      <DetailSection v-if="profileParas.length" v-reveal id="profile" :no="noOf('profile')" :title="t.detail.intro" en="Profile">
+        <div class="profile-body">
+          <p v-for="(para, pi) in profileParas" :key="pi" class="profile-desc">{{ para }}</p>
+        </div>
+      </DetailSection>
+
+      <DetailSection v-if="skinList.length" v-reveal id="skins" :no="noOf('skins')" :title="t.detail.skins" en="Outfits">
         <ul class="skin-list">
           <li v-for="(s, i) in skinList" :key="s.id" class="skin">
             <!-- figcaption 必须是 figure 的子元素（HTML 规范）；两栏栅格设在 figure 上 -->
@@ -467,6 +498,60 @@ watch(detail, (d) => {
 </template>
 
 <style scoped>
+.preview-tools,
+.tool-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.preview-tools {
+  gap: 8px 20px;
+  margin-bottom: var(--space-group);
+  padding: 8px 0;
+  border-block: var(--rule);
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+.preview-tools :is(button, a, select) {
+  min-height: 36px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-0);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.preview-tools select {
+  background: var(--bg-1);
+  border: var(--rule);
+}
+.preview-tools > button {
+  margin-inline-start: auto;
+  color: var(--amber);
+}
+.preview-tools :is(button, a):hover,
+.preview-tools [aria-pressed="true"],
+.preview-tools a[aria-current="location"] {
+  color: var(--amber-hi);
+  background: var(--amber-dim);
+}
+.preview-tools [aria-pressed="true"] {
+  border-bottom: 2px solid var(--amber);
+}
+.preview-tools nav {
+  gap: 2px;
+}
+.preview-tools nav a {
+  min-width: 36px;
+}
+@media (pointer: coarse) {
+  .preview-tools :is(button, a, select) {
+    min-height: 44px;
+  }
+}
+
 /* ---------- 档案详情：hairline 网格小表，键浅值深、等宽数字 ---------- */
 
 .dossier {

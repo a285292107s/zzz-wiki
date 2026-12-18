@@ -58,8 +58,11 @@ describe('CoreSkillGroup 核心技强化（解锁档位）', () => {
     ])
   })
 
-  it('角色等级低于首档门槛：0/6、全部弱化', () => {
+  it('角色等级低于首档门槛：0/6、全部弱化', async () => {
     const w = mount(CoreSkillGroup, { props: { row, enhance, charLevel: 14 } })
+    expect(w.get('.preview-hint').text()).toContain('Lv.14')
+    await w.get('input').setValue('1')
+    expect(w.find('.preview-hint').exists()).toBe(false)
     expect(w.find('.enhance-count').text()).toBe('0/6')
     expect(tierStates(w)).toEqual(
       Array.from({ length: 6 }, () => ({ unlocked: false, locked: true })),

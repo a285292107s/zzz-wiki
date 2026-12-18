@@ -6,13 +6,13 @@
 #       → 有新版本才重建 JSON + 图标 --soft 补差 → 重建 CJK 字体子集（新文本的新字形，否则部署
 #       构建会在字体校验处失败）→ 汇总变更集；随后过【四道门禁】：`pnpm run verify:data`（数据契约）、
 #       `verify-icons --local`（图标本地必须项）、`verify-cjk-fonts`（字体覆盖）、
-#       `generate-featured-birthdays --check`（首页生日表与详情一致）；全过后把【数据 + 图标 + 字体子集】
+#       `generate-featured-birthdays --check`（首页生日表与详情一致）；全过后把【数据 + 图标 + 字体子集 + 社交卡】
 #       放进同一次提交推到 master → 触发 Vercel 部署 → 最后对账线上版本。
 #       任一步失败 → job 失败，不提交（站点停留在上次提交的好数据），并写下 step summary +
 #       开（或评论）一条固定标题的 issue：静默失败比失败本身更贵。
 # ⚠ 字体子集（public/fonts、scripts/build/cjk-fonts-manifest.json）是**派生产物**，
 #   必须与数据进同一次提交：只提交数据会让部署在 verify:fonts:cjk 处失败，而只重算不提交
-#   等于白算。提交面因此显式列举三类路径，别把 fonts 漏在 git add 之外。
+#   等于白算。提交面因此显式列举各类路径，别把 fonts 漏在 git add 之外。
 # 附注：新角色 hero 落地后，/calibrate 网格自动出现（角色号由 live 名录派生，
 #       见 src/domain/heroCatalog.ts）；featured-pool.json 的 pos 入池仍须人工目检，本 workflow 不写它。
 #
@@ -87,7 +87,7 @@ jobs:
         id: sync
         run: |
           set -o pipefail
-          pnpm run sync 2>&1 | tee "$RUNNER_TEMP/sync.log"
+          pnpm run sync --defer-og 2>&1 | tee "$RUNNER_TEMP/sync.log"
 
       - name: Rebuild CJK font subset for updated text
         id: fonts
@@ -113,23 +113,27 @@ jobs:
         id: gate-birthdays
         run: node scripts/generate-featured-birthdays.mjs --check
 
-      - name: Commit and push if data, icons or fonts changed
+      - name: Generate agent social cards with updated fonts
+        id: cards
+        run: pnpm run og:cards --soft
+
+      - name: Commit and push if data, icons, cards or fonts changed
         id: commit
         run: |
-          TRACKED="src/data/changes.json public/data public/fonts scripts/build/cjk-fonts-manifest.json"
+          TRACKED="src/data/changes.json public/data public/fonts scripts/build/cjk-fonts-manifest.json public/og/agents scripts/build/og-cards-manifest.json"
           # porcelain 含未跟踪文件：纯新增的数据文件（新角色/新音擎）也必须触发提交
           if [ -z "$(git status --porcelain -- $TRACKED)" ]; then
-            echo "data/fonts unchanged — nothing to commit"
+            echo "data/fonts/cards unchanged — nothing to commit"
             exit 0
           fi
           git config user.name  "data-sync[bot]"
           git config user.email "data-sync[bot]@users.noreply.github.com"
           git add $TRACKED
-          git commit -m "chore: 同步 zzz live 数据与图标（含 CJK 字体子集）"
+          git commit -m "chore: 同步 zzz live 数据与图标（含 CJK 字体子集和社交卡）"
           # 竞态防护：本次运行期间 master 可能被推进，先 rebase 到最新再 push，避免 non-fast-forward
           git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
           git push
-          echo "Committed and pushed data/fonts update"
+          echo "Committed and pushed data/fonts/cards update"
 
       - name: Reconcile — deployed data version matches committed snapshot
         id: reconcile
@@ -152,7 +156,7 @@ jobs:
           {
             echo "## 对账失败：线上数据版本与已提交快照不一致"
             echo ""
-            echo "- 期望（本仓数据、字体和更新记录的摘要）：\`$expected\`"
+            echo "- 期望（本仓数据、字体、社交卡和更新记录的摘要）：\`$expected\`"
             echo "- 实际（$url）：\`${online:-<拉取失败>}\`"
             echo "- 含义：提交可能已到 master，但 Vercel 部署失败 / 未触发 / 被回滚；玩家仍看到旧数据。"
           } >> "$GITHUB_STEP_SUMMARY"
@@ -168,6 +172,7 @@ jobs:
           O_TESTS: ${{ steps.tests.outcome }}
           O_SYNC: ${{ steps.sync.outcome }}
           O_FONTS: ${{ steps.fonts.outcome }}
+          O_CARDS: ${{ steps.cards.outcome }}
           O_GATE_DATA: ${{ steps.gate-data.outcome }}
           O_GATE_ICONS: ${{ steps.gate-icons.outcome }}
           O_GATE_FONTS: ${{ steps.gate-fonts.outcome }}
@@ -189,6 +194,7 @@ jobs:
               "单元测试|$O_TESTS" \
               "数据同步（含版本探测）|$O_SYNC" \
               "CJK 字体子集|$O_FONTS" \
+              "代理人社交卡|$O_CARDS" \
               "门禁·数据契约|$O_GATE_DATA" \
               "门禁·图标本地|$O_GATE_ICONS" \
               "门禁·字体覆盖|$O_GATE_FONTS" \

@@ -1,18 +1,16 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
-import { useLibrary } from '@/composables/useLibrary'
 import { useRouter } from 'vue-router'
 import { CATALOG } from '@/domain/catalog'
 import { pickText } from '@/domain/lang'
 import { fmt } from '@/domain/uiText'
 import { highlightSegments } from '@/domain/search'
-import { useQuickSearch, useQuickSearchResults, useRecentItems } from '@/composables/useQuickSearch'
+import { clearRecent, useQuickSearch, useQuickSearchResults, useRecentItems } from '@/composables/useQuickSearch'
 import { useUiText } from '@/composables/useUiText'
 import { useLocale } from '@/composables/useLocale'
 import { latinDecor } from '@/utils/latinDecor'
 import HollowImage from '@/components/HollowImage.vue'
 
-const { updated } = useLibrary()
 const router = useRouter()
 const { phase, query, close } = useQuickSearch()
 const { results, overflow } = useQuickSearchResults()
@@ -165,6 +163,13 @@ function scrollActiveIntoView(): void {
   })
 }
 
+function clearVisits() {
+  if (!window.confirm(t.value.search.confirmClear)) return
+  clearRecent()
+  active.value = 0
+  document.getElementById('quick-search-input')?.focus()
+}
+
 function move(delta: number): void {
   // 扁平导航序 = [recent(负序，仅空查询时) ...] + results；wrap 环形移动。
   // 总数取 movable（与脚注提示同一处算法），不在这里另算一份
@@ -247,8 +252,6 @@ function onKeydown(e: KeyboardEvent): void {
       </button>
         </div>
 
-        <RouterLink v-if="!query.trim()" class="library-link mono" to="/library" @click="close()">{{ t.library.title }} · {{ updated.length ? t.library.updated + ' ' + updated.length : t.library.saved }} · {{ t.library.updates }} →</RouterLink>
-
         <!-- 命中规模实时提示（aria-live 让辅助技术感知结果集变化） -->
         <p v-if="!loading && query.trim() && results.length" class="qs-count mono" aria-live="polite">
           {{ fmt(t.search.resultCount, { n: results.length }) }}
@@ -314,6 +317,7 @@ function onKeydown(e: KeyboardEvent): void {
                 <span class="g-no">↺</span>
                 <span class="g-label">{{ t.search.recent }}</span>
                 <span class="g-en">RECENT</span>
+                <button type="button" class="clear-recent" @click="clearVisits">{{ t.search.clearRecent }}</button>
               </p>
               <button
                 v-for="(r, ri) in recent"
@@ -378,7 +382,6 @@ function onKeydown(e: KeyboardEvent): void {
 </template>
 
 <style scoped>
-.library-link { display: block; padding: 12px 20px; color: var(--amber); font-size: var(--fs-caption); }
 .qs-scrim {
   position: fixed;
   inset: 0;
@@ -482,6 +485,17 @@ function onKeydown(e: KeyboardEvent): void {
   padding: 8px 14px 5px;
   font-size: var(--fs-nano);
   letter-spacing: 0.18em;
+}
+
+.clear-recent {
+  margin-inline-start: auto;
+  min-height: 32px;
+  color: var(--ink-1);
+  font-size: var(--fs-caption);
+  letter-spacing: normal;
+}
+.clear-recent:hover {
+  color: var(--amber-hi);
 }
 
 .qs-group-head .g-no {

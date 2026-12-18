@@ -4,7 +4,6 @@ import { expect, it, vi } from 'vitest'
 import { LANGS } from '../src/domain/lang'
 import { CATALOG, HIDDEN_ITEM_IDS } from '../src/domain/catalog'
 import { buildSearchIndex, searchEntries } from '../src/domain/search'
-import report from '../src/data/changes.json'
 import { changedSections } from '../scripts/build/changes'
 
 it('keeps search closed when the first index finishes after cancellation', async () => {
@@ -82,26 +81,26 @@ it('finds every visible record by its localized name in the first search page', 
   }
 })
 
-it('keeps lists across reloads and marks an updated favorite read only on visit', async () => {
-  const to = Object.keys(report.items)[0]!
+it('keeps the six most recent distinct visits and clears them across reloads', async () => {
   const storage = new Map<string, string>()
   vi.stubGlobal('localStorage', {
     getItem: (key: string) => storage.get(key),
     setItem: (key: string, value: string) => storage.set(key, value),
+    removeItem: (key: string) => storage.delete(key),
   })
   try {
-    storage.set('zzz-wiki:library', JSON.stringify([{ to, label: 'A', list: '', seen: 'older' }]))
-    const first = (await import('../src/composables/useLibrary')).useLibrary()
-    expect(first.updated.value).toHaveLength(1)
-    first.assign(to, '  team  ')
-    first.markRead(to)
     vi.resetModules()
-    const next = (await import('../src/composables/useLibrary')).useLibrary()
-    expect(next.updated.value).toHaveLength(0)
-    expect(next.favorites.value[0]?.list).toBe('team')
-    next.toggle(to, 'A')
-    expect(next.favorites.value).toEqual([])
+    const search = await import('../src/composables/useQuickSearch')
+    for (let id = 1; id <= 7; id++) search.recordRecentVisit('01', '/agents/' + id, String(id))
+    search.recordRecentVisit('01', '/agents/3', '3')
+    vi.resetModules()
+    const restored = await import('../src/composables/useQuickSearch')
+    expect(restored.useRecentItems().value.map(item => item.label)).toEqual(['3', '7', '6', '5', '4', '2'])
+    restored.clearRecent()
+    vi.resetModules()
+    expect((await import('../src/composables/useQuickSearch')).useRecentItems().value).toEqual([])
   } finally {
     vi.unstubAllGlobals()
+    vi.resetModules()
   }
 })

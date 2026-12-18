@@ -13,6 +13,7 @@ import { heroDetailSources } from '@/data/heroImageSources'
 import { getCardFraming, getHeroFraming } from '@/data/heroCalibration'
 import type { Framing } from '@/domain/featuredPool'
 import { framingOriginX, framingTransform } from '@/utils/cameraRect'
+import type { AsyncStatus } from '@/composables/useAsyncResource'
 import { useHeroForm } from '@/composables/useHeroForm'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useLocale } from '@/composables/useLocale'
@@ -21,8 +22,10 @@ import { fmt } from '@/domain/uiText'
 import HollowImage from '@/components/HollowImage.vue'
 import SignatureRef from '@/components/detail/SignatureRef.vue'
 
+const emit = defineEmits<{ retrySignature: [] }>()
 const props = defineProps<{
   detail: CharacterDetail
+  signatureStatus?: AsyncStatus
   signatureEngine?: WEngineListItem | null
 }>()
 
@@ -211,8 +214,13 @@ const heroCalStyle = computed<Record<string, string> | undefined>(() => {
             <span v-else class="tag">{{ m.label }}</span>
           </template>
         </div>
+        <span v-if="signatureStatus === 'loading'" class="engine-status" role="status">{{ t.detail.engineLoading }}</span>
+        <span v-else-if="signatureStatus === 'error'" class="engine-status" role="status">
+          {{ t.detail.engineError }}
+          <button type="button" @click="emit('retrySignature')">{{ t.state.retry }}</button>
+        </span>
         <SignatureRef
-          v-if="signature"
+          v-else-if="signature"
           :to="signatureTo"
           :name="signatureName"
           :icon-srcs="signatureIconSrcs"
@@ -224,6 +232,15 @@ const heroCalStyle = computed<Record<string, string> | undefined>(() => {
 </template>
 
 <style scoped>
+.engine-status {
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+.engine-status button {
+  color: var(--amber);
+  text-decoration: underline;
+}
+
 .ahead {
   position: relative;
   overflow: hidden;

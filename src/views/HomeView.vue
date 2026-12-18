@@ -39,7 +39,9 @@ const issueDate = [date.getFullYear(), date.getMonth() + 1, date.getDate()]
         <div class="edition mono">
           <span>{{ t.home.clientData }}</span>
           <span>{{ t.home.unofficial }}</span>
-          <span class="hero-ver">{{ currentVersionLabel || 'VER ···' }}</span>
+          <RouterLink class="hero-ver" to="/updates">
+            {{ currentVersionLabel || 'VER ···' }} · {{ t.updates.title }} →
+          </RouterLink>
         </div>
       </div>
 
@@ -133,14 +135,23 @@ const issueDate = [date.getFullYear(), date.getMonth() + 1, date.getDate()]
   color: var(--ink-1);
 }
 
-.edition span + span {
+.edition > * + * {
   border-left: 1px solid var(--line-2);
   padding-left: 12px;
 }
 
 .hero-ver {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   color: var(--amber);
   letter-spacing: 0.1em;
+}
+
+.hero-ver:hover {
+  color: var(--amber-hi);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .feature-heading {
@@ -198,7 +209,7 @@ const issueDate = [date.getFullYear(), date.getMonth() + 1, date.getDate()]
     letter-spacing: 0.2em;
   }
 
-  .edition span:not(.hero-ver) {
+  .edition span {
     display: none;
   }
 

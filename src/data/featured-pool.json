@@ -4,7 +4,8 @@
       "id": 1011,
       "pos": "12%",
       "zoom": 1,
-      "originY": 50
+      "originY": 50,
+      "flipH": true
     },
     {
       "id": 1021,
@@ -382,7 +383,8 @@
       "id": 1661,
       "pos": "18%",
       "zoom": 1.2385,
-      "originY": 34.5
+      "originY": 34.5,
+      "flipH": true
     }
   ],
   "calibrated": {
@@ -393,7 +395,8 @@
           "pos": "12%",
           "posY": "50%",
           "zoom": 1,
-          "originY": 50
+          "originY": 50,
+          "flipH": true
         },
         "3:4": {
           "pos": "7%",
@@ -3000,7 +3003,8 @@
           "pos": "18%",
           "posY": "50%",
           "zoom": 1.2385,
-          "originY": 34.5
+          "originY": 34.5,
+          "flipH": true
         },
         "hero": {
           "pos": "50%",
